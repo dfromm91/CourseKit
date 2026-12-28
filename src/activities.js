@@ -12,7 +12,8 @@ export function register(id, descriptor) {
     isText(view) && whole(version,1,100), 'invalid capability manifest')
   const fields=descriptor.fields??['answer']
   guard(Array.isArray(fields)&&fields.every(isText),'invalid public fields')
-  registry.set(id, {view, validate, grade, generate, version, fields, summary:descriptor.summary, reference:descriptor.reference})
+  guard(descriptor.artifact===undefined||typeof descriptor.artifact==='function','invalid artifact handler')
+  registry.set(id, {view, validate, grade, generate, version, fields, summary:descriptor.summary, reference:descriptor.reference, artifact:descriptor.artifact})
 }
 export function manifests(){
   return Array.from(registry,([id,{version,view,fields,summary}])=>({id,version,view,fields,summary}))

@@ -28,6 +28,8 @@ The program model wraps unsigned 32-bit arithmetic. It cannot run native code. T
 
 See [groups.json](../modules/groups.json). A module is a lesson with integer v. Reference it as `"groups@1"` inside a unit's lessons list. Include its source record in the host course. The compiler expands the pinned lesson, records its unit, flattens lessons and locks activity versions. The runtime validates this .coursekit JSON before rendering it. No filesystem or plugin download is needed.
 
+See the [Academy field guide](academy.md) for structured JSON repair, step walkthroughs and projects that export a playable course.
+
 ## Extensions
 
 Use the [plugin author guide](plugins.md) to add a trusted grader, reuse an existing view or supply a custom renderer. The walkthrough installs a palindrome validator without editing core files.

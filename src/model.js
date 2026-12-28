@@ -16,6 +16,7 @@ function publicData(c,lock){
   const units=c.units.map(u=>pickFields(u,['id','title']))
   const lessons=c.lessons.map(l=>{
     const lesson=pickFields(l,['id','unit','title','body','goal','example','needs','teaches','boss','graph','v','kind','assesses','ref','locator'])
+    if(l.flow)lesson.flow=l.flow.map(step=>pickFields(step,['name','detail','sample']))
     if(l.claims)lesson.claims=l.claims.map(cl=>({text:cl.text,...cite(cl)}))
     lesson.tasks=l.tasks.map(a=>{
       const out=pickFields(a,['id','type','q','why',...registry.get(a.type).fields])
@@ -58,6 +59,9 @@ export function validateCourse(c) {
       deps.set(l.id,l.needs)
       if(l.ref!==undefined||l.locator!==undefined)guard(cited(l),'broken source reference')
       if(l.claims!==undefined)guard(sequence(l.claims)&&l.claims.every(x=>cited(x)&&isText(x.text)),'invalid claim or source')
+      if(l.flow!==undefined)guard(Array.isArray(l.flow)&&whole(l.flow.length,2,8)&&
+        l.flow.every(s=>s&&isText(s.name)&&s.name.length<=60&&isText(s.detail)&&
+        (s.sample===undefined||isText(s.sample))),'invalid flow')
       if(l.graph!==undefined){
         guard(sequence(l.graph)&&l.graph.every(e=>typeof e==='string'&&/^[A-Z]{2}$/.test(e)&&e[0]!==e[1])&&
           distinct(l.graph.map(e=>[...e].sort().join('')))&&new Set(l.graph.join('')).size<=12,'invalid simple graph')

@@ -97,10 +97,12 @@ Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/m
 
 | Pilot | Lessons | Try this |
 | --- | ---: | --- |
-| CourseKit Academy | 6 | Check an answer key and put a release in order |
+| [CourseKit Academy](docs/academy.md) | 26 | Trace the compiler, player and plugins, then ship your own mini-course |
 | ArmQuest | 6 | Write a short program for a four-register teaching model |
 | Discrete mathematics | 9 | Work through logic, counting and graph problems |
 | Plant Powered | 8 | Assemble a grocery basket within a budget using mock prices |
+
+**Explore the interfaces.** Choose **Read any lesson** and jump to the workshop, **Studio · Ship your own mini-course**. Choose **Try without credit** to experiment before completing the prerequisites. Repair the key, run both test cases, download the resulting package and import it back into your library. The [Academy field guide](docs/academy.md) links each unit to its implementation.
 
 The gear switches themes and saves or restores progress. Local file storage varies between browsers. Save a backup before moving the file. Imported courses stay in the current session. Keep the .coursekit file for next time.
 

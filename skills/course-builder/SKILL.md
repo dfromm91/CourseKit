@@ -12,6 +12,10 @@ description: Create or revise compact CourseKit JSON courses from a topic, local
 5. Check the answer independently, including an incorrect alternative. Run `node tools/ck.js check FILE`. On CK07 supply the missing competency or correct its ID. On CK10 check the exact module revision. On CK06 inspect only the named lesson and task. Repair the smallest failing field and repeat. Run `verify` for indexed sources.
 6. Build with `node tools/ck.js build FILE`. Open the generated exercise when available. Report changed IDs, reused IDs, validation results and unresolved evidence. Preserve unrelated units and learner IDs. Only publish with permission. Record actual usage if available, otherwise mark it unknown.
 
+## Worked examples and projects
+
+Use lesson flow steps when a process is easier to follow in stages. For an exact JSON payload use data.contract. For a project that produces a one-task course, use author.course. Read just the corresponding section of docs/academy.md. Keep alternative valid responses in mind when selecting a grader.
+
 ## Scoped authoring
 
 For an existing course request only `node tools/ck.js scope FILE UNIT_ID`. A new ID gives an empty unit. Supply the goal and relevant source hits alongside this context. Generate only a JSON object with the unchanged base and one complete unit including its id, title and lessons. Keep the requested unit ID. Inspect named templates individually if needed. Save this as patch.json. Run `node tools/ck.js patch FILE patch.json next.json`. Reject any unintended ID or competency change in the diff. Validate and build next.json. CK13 means the input changed, so inspect fresh scope before any retry. Never replace unrelated units from memory.

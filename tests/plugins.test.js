@@ -36,3 +36,37 @@ test('Plugin Lab package is current, pinned and portable',()=>{
  c.lock['math.fraction']=2
  assert.throws(()=>readPackage(JSON.stringify(c)),/CK09/)
 })
+
+test('contract diagnostics identify nested paths and reject wrong types and extras',()=>{
+ const t={type:'data.contract',answer:'{"rows":[{"count":2}],"ok":true}',why:'yes'}
+ assert.ok(assess(t,'{"ok":true,"rows":[{"count":2}]}').correct)
+ assert.match(assess(t,'{"rows":[{"count":"2"}],"ok":true}').feedback,/rows\[0\].count expects number/)
+ for(const s of ['null','{','{"rows":[]}','{"rows":[{}]}','{"rows":[{"count":2}],"ok":true,"extra":0}',
+  '{"rows":[{"count":2}],"ok":true,"__proto__":1}','['.repeat(14)+']'.repeat(14)])assert.equal(assess(t,s).correct,false)
+})
+test('workshop can teach other subjects and rejects invalid or circular drafts',()=>{
+ const a={type:'author.course'},p=registry.get(a.type)
+ const draft={id:'music',title:'Intervals',goal:'Count semitones.',body:'An octave spans twelve semitones.',
+  task:{type:'number',q:'How many semitones are in an octave?',answer:12,why:'Count the twelve steps.'},pass:12,fail:11}
+ const raw=JSON.stringify(draft)
+ assert.ok(assess(a,raw).correct)
+ const c=readPackage(JSON.stringify(p.artifact(a,raw)))
+ assert.equal(c.id,'music')
+ assert.ok(assess(c.lessons[0].tasks[0],'12').correct)
+ assert.ok(!assess(c.lessons[0].tasks[0],'11').correct)
+ for(const bad of [{pass:11},{fail:12},{id:'../local'},{task:{type:'author.course'}},{task:{type:'choice',options:['a','b'],answer:5}}])
+   assert.equal(assess(a,JSON.stringify({...draft,...bad})).correct,false)
+})
+test('walkthroughs are bounded, projected onto public fields and escaped',async()=>{
+ const {flowView}=await import('../web/views.js')
+ const c=JSON.parse(readFileSync('examples/minimal.json'))
+ const l=c.units[0].lessons[0]
+ l.flow=[{name:'<x>',detail:'<script>',privateNote:'hidden'},{name:'Step two',detail:'Read',sample:'<img>'}]
+ const flow=compile(c).lessons[0].flow
+ assert.equal(flow[0].privateNote,undefined)
+ assert.match(flowView(flow),/&lt;script&gt;/)
+ assert.doesNotMatch(flowView(flow),/<x>|<img>/)
+ l.flow=[l.flow[0]]
+ assert.throws(()=>compile(c),/invalid flow/)
+})
+

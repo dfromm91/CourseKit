@@ -1,6 +1,14 @@
 {
-  "release": "0.1.0-alpha.2",
+  "release": "0.1.0-alpha.3",
   "plugins": {
+    "author.course": {
+      "version": 1,
+      "sha256": "87fe0e236e60f4b1ca98437907bcc49eef8fd2b831b4e5abdf317764f1b6a1bd"
+    },
+    "data.contract": {
+      "version": 1,
+      "sha256": "0dab4b82eb2da4e10bb572510109cdb772abdd0766b3f9417cfda3bd7b70cb32"
+    },
     "math.fraction": {
       "version": 1,
       "sha256": "eaae4822056a313b54ba4071daa0a99e96bd1f337c3f6b4f0db8ebe214701c87"
@@ -15,16 +23,22 @@
   },
   "courses": {
     "academy": {
-      "version": 2,
+      "version": 3,
       "lock": {
+        "author.course": 1,
         "choice": 1,
         "cloze": 1,
+        "data.contract": 1,
+        "match": 1,
+        "math.fraction": 1,
         "math.scale": 1,
+        "multi": 1,
         "number": 1,
         "order": 1,
+        "sets.intersection": 1,
         "text": 1
       },
-      "sha256": "4f7b1196c3932d665e9d14b19c05bb64d76178649187404bf61ddcc76edcf4c7"
+      "sha256": "4d7388d0d7149d96fab939b6fc3d34117f8ae9516bf628ceda62e4b7b8b360a0"
     },
     "armquest": {
       "version": 2,
@@ -65,5 +79,5 @@
       "sha256": "3e2f9327e06f88c7252b4e5127232c9b70b19a4315460b2fbd98ac3e9939ebc7"
     }
   },
-  "player": "1cd1f61c83ae72b6d40f98f6f36cc2ac3b3e2e28dbbe6c2d3dcffdd30a191b9e"
+  "player": "bdb765299cfce1baaecf09ae9ab0a522624917d5982b2216c0da3a8c861a1c3e"
 }

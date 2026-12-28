@@ -93,7 +93,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [ ] H08 Review each pilot across all themes and breakpoints.
 
 ## I • Courses — D, E, F, G
-- [ ] I01 Academy learner authors, validates and publishes a course.
+- [x] I01 Academy learner authors, validates and publishes a course. · Local .coursekit export and reimport in tests/build.test.js
 - [x] I02 ArmQuest covers registers, memory, progressive projects and code validation. · tests/views.test.js and courses/
 - [ ] I03 Discrete math covers logic through graph theory with an independent assessment.
 - [ ] I04 Plant Powered covers nutrition, cooking and a weekly plan with reviewed data.

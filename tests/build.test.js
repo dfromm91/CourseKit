@@ -52,7 +52,7 @@ test('standalone player starts, grades the first lesson, restores and unlocks th
  function boot(hash){
   const elements=new Map()
   const el=k=>{
-   if(!elements.has(k))elements.set(k,{classList:{add(){}},firstChild:{focus(){}},focus(){},querySelectorAll(){return []}})
+   if(!elements.has(k))elements.set(k,{classList:{add(){}},insertAdjacentHTML(){},replaceChildren(){},firstChild:{focus(){}},focus(){},querySelectorAll(){return []}})
    return elements.get(k)
   }
   const context={location:{hash},document:{body:{dataset:{}},querySelector:el,querySelectorAll:()=>[]},
@@ -171,7 +171,7 @@ test('new validator installs through the manifest alone and runs offline',t=>{
  const script=get('dist/index.html').split('<script type="module">')[1].split('</script>')[0]
  const nodes=new Map()
  const el=k=>{
-   if(!nodes.has(k))nodes.set(k,{classList:{add(){}},firstChild:{focus(){}},focus(){},querySelectorAll:()=>[]})
+   if(!nodes.has(k))nodes.set(k,{classList:{add(){}},insertAdjacentHTML(){},replaceChildren(){},firstChild:{focus(){}},focus(){},querySelectorAll:()=>[]})
    return nodes.get(k)
  }
  const ctx={document:{querySelector:el,querySelectorAll:()=>[],body:{dataset:{}}},
@@ -183,4 +183,95 @@ test('new validator installs through the manifest alone and runs offline',t=>{
    el('#exercise').onsubmit({preventDefault(){}})
    assert.match(el('.feedback').textContent,feedback)
  }
+})
+
+// Run the generated modules through a minimal DOM adapter. This exercises
+// the actual router, readers, form callbacks, download and import logic.
+test('all Academy activities, no-credit preview, course export and reimport',async t=>{
+ const {run,get}=project(t)
+ run('build')
+ const c=readPackage(get('dist/academy.coursekit'))
+ const script=get('dist/index.html').split('<script type="module">')[1].split('</script>')[0]
+ const saved=new Map(),location={hash:''},elements=new Map()
+ let render,blob,downloaded,fields,selected,buttons
+ const el=k=>{
+  if(!elements.has(k))elements.set(k,{
+   classList:{add(){},toggle(){}},focus(){},firstChild:{focus(){}},style:{},
+   querySelector:el,insertAdjacentHTML(){},replaceChildren(){},prepend(child){this.save=child},
+   querySelectorAll(sel){
+    if(sel===':checked')return selected
+    if(sel==='select')return fields
+    if(sel==='button')return buttons
+    if(sel==='input')return [{value:'3'},{value:'4'}]
+    return []
+   }
+  })
+  return elements.get(k)
+ }
+ const ctx={location,document:{body:{dataset:{}},querySelector:el,querySelectorAll:()=>[],
+   createElement:()=>({click(){downloaded=this.download}})},
+   window:{addEventListener:(event,cb)=>{render=cb},scrollTo(){}},
+   Blob,URL:{createObjectURL(b){blob=b;return 'blob:test'}},setTimeout(){},
+   alert:msg=>assert.fail(msg),localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)}}
+ runInNewContext(script,ctx,{timeout:2000})
+ function go(hash){location.hash=hash;render()}
+ function submit(){el('#exercise').onsubmit({preventDefault(){}})}
+ function complete(l,preview=false){
+   buttons=[{},{}]
+   go('#'+(preview?'preview':'course')+'/academy/'+l.id)
+   assert.match(el('main').innerHTML,/Check answer/)
+   for(const [j,a] of l.tasks.entries()){
+    selected=[];fields=[]
+    const controls=el('#controls')
+    if(a.type==='choice')selected=[{value:String(a.answer)}]
+    else if(a.type==='multi')selected=a.answer.map(value=>({value}))
+    else if(a.type==='sets.intersection')selected=[{value:'1'},{value:'2'}]
+    else if(['order','match'].includes(a.type))fields=a.answer.map(value=>({value}))
+    else if(['data.contract','author.course'].includes(a.type)){
+      assert.equal(el('textarea').value,a.starter)
+      submit()
+      assert.match(el('.feedback').textContent,/Try again/)
+      el('textarea').value=a.answer
+      if(a.type==='author.course'){
+        buttons[0].onclick()
+        assert.match(el('output').textContent,/Compiled/)
+        assert.deepEqual(JSON.parse(el('pre').textContent).lock,{choice:1})
+      }
+    }else controls.firstChild.value=String(a.type==='math.scale'?6:a.type==='math.fraction'?'9/12':
+      Array.isArray(a.answer)?a.answer[0]:a.answer)
+    submit()
+    assert.match(el('.feedback').textContent,/Correct!/,l.id+' '+a.id+' '+el('.feedback').textContent)
+    if(preview)assert.doesNotMatch(el('.feedback').textContent,/XP/)
+    if(j+1<l.tasks.length)el('.actions button').onclick()
+   }
+ }
+ go('#guide/academy/publish')
+ assert.match(el('main').innerHTML,/Try without credit/)
+ complete(c.lessons.at(-1),true)
+ assert.equal(saved.size,0)
+ go('#course/academy/publish')
+ assert.match(el('main').innerHTML,/Learning path/)
+ for(const l of c.lessons)complete(l)
+ assert.match(el('.feedback').textContent,/Course complete/)
+ const n=c.lessons.reduce((count,l)=>count+l.tasks.length,0)
+ assert.equal(Object.keys(JSON.parse(saved.get('ck.progress.1')).academy).length,n)
+ assert.ok(el('#points').innerHTML.endsWith(n*10+' XP'))
+ el('.actions').save.onclick()
+ assert.equal(downloaded,'my-trays.coursekit')
+ const pkg=readPackage(await blob.text())
+ assert.deepEqual(pkg.lock,{choice:1})
+ assert.ok(!Object.hasOwn(pkg,'pass'))
+ go('#library')
+ const upload=el('#upload')
+ upload.click=()=>{}
+ el('#open').onclick()
+ upload.files=[blob]
+ await upload.onchange()
+ assert.equal(location.hash,'course/my-trays')
+ go('#course/my-trays/intro')
+ assert.match(el('main').innerHTML,/How many tiles fill two trays/)
+ selected=[{value:'0'}];submit()
+ assert.match(el('.feedback').textContent,/Try again/)
+ selected=[{value:'1'}];submit()
+ assert.match(el('.feedback').textContent,/Course complete/)
 })

@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "version": 2,
+  "version": 3,
   "id": "academy",
   "title": "CourseKit Academy",
   "category": "Authoring",
-  "description": "Turn an idea into a playable course, one reusable lesson at a time.",
+  "description": "Trace a lesson from JSON to the player. Repair interface bugs and build a course you can share.",
   "level": "Beginner",
-  "minutes": 24,
+  "minutes": 135,
   "author": "CourseKit",
   "rights": "Original pilot • license pending",
   "cover": "castle",
@@ -14,22 +14,127 @@
   "sources": [
     {
       "id": "kit",
-      "title": "CourseKit author guide",
-      "edition": "Format 1",
-      "rights": "Project documentation"
+      "title": "CourseKit · docs/authoring.md",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/docs/authoring.md"
+    },
+    {
+      "id": "model",
+      "title": "CourseKit · src/model.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/src/model.js"
+    },
+    {
+      "id": "cli",
+      "title": "CourseKit · tools/ck.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/ck.js"
+    },
+    {
+      "id": "act",
+      "title": "CourseKit · src/activities.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/src/activities.js"
+    },
+    {
+      "id": "app",
+      "title": "CourseKit · web/app.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/web/app.js"
+    },
+    {
+      "id": "view",
+      "title": "CourseKit · web/views.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/web/views.js"
+    },
+    {
+      "id": "plug",
+      "title": "CourseKit · src/plugins.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/src/plugins.js"
+    },
+    {
+      "id": "loader",
+      "title": "CourseKit · tools/plugins.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/plugins.js"
+    },
+    {
+      "id": "sdk",
+      "title": "CourseKit · docs/plugins.md",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/docs/plugins.md"
+    },
+    {
+      "id": "frac",
+      "title": "CourseKit · plugins/math.fraction.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/math.fraction.js"
+    },
+    {
+      "id": "sets",
+      "title": "CourseKit · plugins/sets.intersection.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/sets.intersection.js"
+    },
+    {
+      "id": "source",
+      "title": "CourseKit · tools/source.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/source.js"
+    },
+    {
+      "id": "author",
+      "title": "CourseKit · tools/author.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/author.js"
+    },
+    {
+      "id": "release",
+      "title": "CourseKit · tools/release.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/release.js"
+    },
+    {
+      "id": "lab",
+      "title": "CourseKit · plugins/author.course.js",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/author.course.js"
+    },
+    {
+      "id": "guide",
+      "title": "CourseKit · examples/packing.txt",
+      "edition": "Alpha 3",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/examples/packing.txt"
     }
   ],
   "units": [
     {
       "id": "make",
-      "title": "From idea to lesson",
+      "title": "01 · Follow one question",
       "lessons": [
         {
           "id": "goal",
-          "title": "Make it observable",
-          "goal": "Choose an outcome you can actually test.",
-          "body": "Start with the decision your learner will make. A useful goal names an action and the evidence you expect. A quiz that only checks vocabulary cannot establish that someone can design a project.",
-          "example": "Vague → Understand course files.\nObservable → Repair a broken course reference and pass validation.",
+          "title": "What should a learner be able to do?",
+          "goal": "Turn a learning goal into a checkable action.",
+          "body": "By the end you will ship a small course from inside this one. Our running example is a packing guide. Each tray holds six tiles. A learner who can calculate a two-tray order has shown more than someone who can repeat the word “tray.” Decide what counts as success before choosing the control.",
           "ref": "kit",
           "locator": "Plan the outcome",
           "tasks": [
@@ -43,18 +148,36 @@
                 "Fix an invalid answer key in a supplied file",
                 "Name two plugins"
               ],
-              "id": "try"
+              "id": "try",
+              "cite": {
+                "ref": "kit",
+                "locator": "Plan the outcome"
+              }
+            }
+          ],
+          "example": "Goal     Calculate a full order.\nPrompt   How many tiles fill two trays?\nPass     12\nFail     6, the size of just one tray.",
+          "flow": [
+            {
+              "name": "Author",
+              "detail": "Choose a task whose output you can check. Give the common mistake a useful explanation. You can also use Read any lesson from the course page to explore the reference without earning XP."
+            },
+            {
+              "name": "Compiler",
+              "detail": "Turn the author’s nested file into a package. A well-formed answer can still be factually wrong."
+            },
+            {
+              "name": "Player",
+              "detail": "Present a question, collect a response and send it to a grader. Record the result separately from the lesson."
             }
           ]
         },
         {
           "id": "identity",
-          "title": "Stable identities",
-          "goal": "Keep progress when lessons move.",
-          "body": "A title is for people. An ID lets software match a lesson across edits. Preserve the ID for wording fixes. Give a materially different assessment a new task ID.",
-          "example": "{\"id\":\"count\",\"title\":\"Counting outcomes\"}",
-          "ref": "kit",
-          "locator": "Identity",
+          "title": "Names that survive an edit",
+          "goal": "Predict which edits preserve progress.",
+          "body": "An interface is an agreement between components about what they exchange. The player and progress store agree on identifiers. The course ID selects a record. Within it a lesson ID and task ID form a key. Titles, unit names and screen positions can change independently. Reusing an ID for a different skill can accidentally give credit for work never done.",
+          "ref": "model",
+          "locator": "status, record and checkSave",
           "tasks": [
             {
               "type": "cloze",
@@ -64,7 +187,11 @@
                 "identifier"
               ],
               "why": "Progress uses stable IDs. Positions change when lessons move.",
-              "id": "try"
+              "id": "try",
+              "cite": {
+                "ref": "model",
+                "locator": "status, record and checkSave"
+              }
             },
             {
               "type": "choice",
@@ -76,55 +203,863 @@
                 "Only the theme",
                 "Only the course title"
               ],
-              "id": "apply"
+              "id": "apply",
+              "cite": {
+                "ref": "model",
+                "locator": "status, record and checkSave"
+              }
             }
           ],
+          "example": "Course ID   packing\nLesson ID   trays\nTask ID     pair\n\nstore.packing[\"trays/pair\"]",
           "needs": [
             "goal"
           ]
         },
         {
           "id": "choices",
-          "title": "Write an answer key",
-          "goal": "Check a zero-based choice index.",
-          "body": "List plausible mistakes alongside the correct answer and explain the underlying reasoning. CourseKit starts counting options at zero.",
-          "example": "{\"type\":\"choice\",\"options\":[\"6\",\"8\",\"10\"],\"answer\":1}\nThe second option is correct.",
-          "ref": "kit",
-          "locator": "Activities",
+          "title": "What comes back from the control?",
+          "goal": "Separate display labels from submitted values.",
+          "body": "Suppose a choice control shows 6, 12 and 18 tiles. A learner clicks 12. The control returns the numeric position 1. A number exercise for the same question reads text from a field instead. Its grader parses that text and compares the result with 12. The two controls need different answer keys.",
+          "ref": "view",
+          "locator": "choices and the input view",
           "tasks": [
             {
               "type": "number",
               "q": "For options [3, 5, 7], which index points to 7?",
               "answer": 2,
               "why": "The first option is 0, the second 1, and the third 2.",
-              "id": "try"
+              "id": "try",
+              "cite": {
+                "ref": "act",
+                "locator": "choice · idx"
+              }
+            },
+            {
+              "use": "repair",
+              "q": "Repair this choice fragment. Keep the labels in order and make 12 the correct label.",
+              "answer": "{\n  \"options\": [\n    \"6\",\n    \"12\",\n    \"18\"\n  ],\n  \"answer\": 1\n}",
+              "why": "The key is an integer index. The second label is index 1.",
+              "starter": "{\n  \"options\": [\n    \"6\",\n    \"12\",\n    \"18\"\n  ],\n  \"answer\": \"12\"\n}",
+              "id": "lab-2",
+              "cite": {
+                "ref": "view",
+                "locator": "choices and the input view"
+              }
+            }
+          ],
+          "example": "choice → options [\"6\",\"12\",\"18\"] → answer 1\nnumber → typed \"12\"             → answer 12",
+          "needs": [
+            "identity"
+          ]
+        },
+        {
+          "id": "boundary",
+          "title": "Three files, three consumers",
+          "goal": "Identify which data belongs on each side of a build.",
+          "body": "The author edits nested JSON. The compiler places all lessons in one list and records a unit ID on each. A .coursekit file carries that compiled data. The larger HTML player includes the code, controls, artwork and catalog. A learner’s backup is a fourth object that belongs to the person using the player.",
+          "ref": "cli",
+          "locator": "buildCourse and build",
+          "tasks": [
+            {
+              "use": "pairs",
+              "q": "Match each file to its consumer.",
+              "answer": [
+                "compile(input, modules)",
+                "readPackage(raw)",
+                "checkSave(data)",
+                "Web browser"
+              ],
+              "why": "Each boundary expects a different shape. A .json extension alone tells you very little.",
+              "left": [
+                "Author JSON",
+                "Compiled .coursekit",
+                "Progress JSON",
+                "Standalone HTML"
+              ],
+              "id": "lab-1",
+              "cite": {
+                "ref": "cli",
+                "locator": "buildCourse and build"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "A friend only has a .coursekit file. What else do they need?",
+              "answer": 1,
+              "why": "The package carries data. The player supplies the installed implementations.",
+              "options": [
+                "The original PDF",
+                "A compatible player",
+                "Your progress backup"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "cli",
+                "locator": "buildCourse and build"
+              }
+            }
+          ],
+          "example": "Try these from the repository root.\nnode tools/ck.js inspect examples/packing.json\nnode tools/ck.js build examples/packing.json",
+          "flow": [
+            {
+              "name": "Input · nested",
+              "detail": "Each unit owns its lesson definitions or module references.",
+              "sample": "units[0].lessons[0].id → \"trays\""
+            },
+            {
+              "name": "Output · flattened",
+              "detail": "The player can find a lesson by ID without reconstructing the author’s nested structure.",
+              "sample": "lessons[0].unit → \"first\""
+            },
+            {
+              "name": "Runtime · checked",
+              "detail": "A compatible version must exist for each used type.",
+              "sample": "lock → {\"number\":1}"
             }
           ],
           "needs": [
-            "identity"
+            "choices"
           ]
         }
       ]
     },
     {
       "id": "build",
-      "title": "Reuse and release",
+      "title": "02 · Compile a reusable lesson",
       "lessons": [
         {
+          "id": "reuse",
+          "title": "Share a lesson by revision",
+          "goal": "Resolve a module reference without copying the lesson.",
+          "body": "Discrete Mathematics uses multiplication to count routes. Plant Powered uses it to scale food labels. Both import the equal-groups lesson. The CLI indexes module files in a map keyed by the lesson ID and its integer revision. The compiler verifies that the key matches the module. It embeds the resolved lesson so the learner needs no module folder.",
+          "ref": "model",
+          "locator": "compile · module lookup and CK10",
+          "tasks": [
+            {
+              "type": "text",
+              "q": "Type the import for version 1 of groups.",
+              "answer": [
+                "groups@1"
+              ],
+              "why": "The number after @ pins the module revision.",
+              "id": "try",
+              "cite": {
+                "ref": "model",
+                "locator": "compile · module lookup and CK10"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "The host course has groups@1 but omits the source named groups. What happens?",
+              "answer": 2,
+              "why": "The module is expanded before source validation. Declare its source metadata in the host.",
+              "options": [
+                "The citation is silently removed",
+                "The source is fetched automatically",
+                "The compiled lesson fails the source check"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "model",
+                "locator": "validateCourse · source reference"
+              }
+            }
+          ],
+          "example": "modules/groups.json → {\"id\":\"groups\",\"v\":1,…}\nUnit fragment → {\"lessons\":[\"groups@1\"]}",
+          "needs": [
+            "boundary"
+          ]
+        },
+        {
+          "id": "templates",
+          "title": "Defaults, templates and overrides",
+          "goal": "Calculate the expanded task sent to a validator.",
+          "body": "Use a module for a complete lesson. Use a template for fields shared by multiple tasks. Expansion is a shallow merge. A later field replaces the whole earlier value, even when the value is an array. Each use supplies its own stable task ID. This is how Academy reuses the JSON editor you are using now.",
+          "ref": "model",
+          "locator": "compile · expand",
+          "tasks": [
+            {
+              "use": "repair",
+              "q": "Return only type, max and why after the three layers above merge. The task uses the named template times. Drop the author-only use field.",
+              "answer": "{\n  \"type\": \"math.scale\",\n  \"max\": 4,\n  \"why\": \"Multiply.\"\n}",
+              "why": "The task wins on max. The template supplies the type and defaults supply why.",
+              "starter": "{\n  \"use\": \"times\",\n  \"max\": 9,\n  \"why\": \"Multiply.\"\n}",
+              "id": "lab-1",
+              "cite": {
+                "ref": "model",
+                "locator": "compile · expand"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "Why can a template not supply id?",
+              "answer": 0,
+              "why": "Repeated IDs inside a lesson would collapse separate attempts into one key.",
+              "options": [
+                "Each use must identify its own progress record",
+                "IDs are assigned randomly",
+                "Templates run after grading"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "model",
+                "locator": "compile · expand"
+              }
+            }
+          ],
+          "example": "defaults   {\"max\":6,\"why\":\"Multiply.\"}\ntemplate   {\"type\":\"math.scale\",\"max\":9}\ntask       {\"id\":\"a\",\"use\":\"times\",\"max\":4}",
+          "needs": [
+            "reuse"
+          ]
+        },
+        {
+          "id": "deps",
+          "title": "Which lessons can open?",
+          "goal": "Trace prerequisite resolution and diagnose two failures.",
+          "body": "Lessons publish competencies in teaches and consume them in needs. If teaches is omitted, the lesson ID becomes its one competency. The compiler checks that every required name exists, then repeatedly adds the skills reachable from unlocked lessons. The player makes a separate decision from skills the learner has actually earned.",
+          "ref": "model",
+          "locator": "validateCourse · CK07 and CK08, status",
+          "tasks": [
+            {
+              "type": "multi",
+              "q": "Only A is complete. Select all lessons available now, including replays.",
+              "answer": [
+                0,
+                1
+              ],
+              "why": "A remains replayable. B has its prerequisite. C still needs scale.",
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "id": "lab-1",
+              "cite": {
+                "ref": "model",
+                "locator": "validateCourse · CK07 and CK08, status"
+              }
+            },
+            {
+              "use": "pairs",
+              "q": "Diagnose the dependency error.",
+              "answer": [
+                "CK07 · missing competency",
+                "CK08 · cycle",
+                "CK06 · duplicate competency"
+              ],
+              "why": "An existing skill can still be unreachable. Following the chain distinguishes a cycle from a missing name.",
+              "left": [
+                "C now requires absent skill tax",
+                "A now requires quote",
+                "B also teaches count"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "model",
+                "locator": "validateCourse · CK07 and CK08, status"
+              }
+            }
+          ],
+          "example": "A   needs []       teaches [count]\nB   needs [count]  teaches [scale]\nC   needs [scale]  teaches [quote]",
+          "flow": [
+            {
+              "name": "Build · pass one",
+              "detail": "Collect every skill and reject ambiguous providers.",
+              "sample": "count → A, scale → B, quote → C"
+            },
+            {
+              "name": "Build · reachability",
+              "detail": "Add all skills whose needs are met until no new skill appears. An unresolved cycle cannot bootstrap itself."
+            },
+            {
+              "name": "Study · individual progress",
+              "detail": "Recompute from tasks whose passed flag is true. A course that compiles still requires practice."
+            }
+          ],
+          "needs": [
+            "templates"
+          ]
+        },
+        {
+          "id": "lock",
+          "title": "Two kinds of version check",
+          "goal": "Distinguish a build requirement from a portable lock.",
+          "body": "An author can declare requires to check the installed implementation before expansion. The compiler computes lock from the types actually used. The importing player recomputes that mapping and compares it to the package. Module revisions, course versions and plugin versions describe different things.",
+          "ref": "model",
+          "locator": "compile CK12 and validateCourse CK09",
+          "tasks": [
+            {
+              "use": "repair",
+              "q": "Repair the lock for the example. Keep exactly the types needed for playback.",
+              "answer": "{\n  \"choice\": 1,\n  \"number\": 1\n}",
+              "why": "Repeated uses share one lock entry. An unused requirement does not enter the lock.",
+              "starter": "{\n  \"number\": 2,\n  \"math.fraction\": 1\n}",
+              "id": "lab-1",
+              "cite": {
+                "ref": "model",
+                "locator": "compile CK12 and validateCourse CK09"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "A player supports version 1. A package needs version 2. Which is a sound repair?",
+              "answer": 1,
+              "why": "Changing metadata alone cannot restore behavior.",
+              "options": [
+                "Edit the lock to say 1",
+                "Use a compatible player or rebuild and retest against 1",
+                "Delete the version"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "model",
+                "locator": "validateCourse · CK09"
+              }
+            }
+          ],
+          "example": "Installed   choice 1, number 1, math.fraction 1\nRequired    math.fraction 1\nUsed        choice, number, number",
+          "needs": [
+            "deps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "03 · Source material and AI authoring",
+      "lessons": [
+        {
+          "id": "retrieve",
+          "title": "From a document to a passage",
+          "goal": "Explain how a passage gets its address.",
+          "body": "The author can search a local text file, Markdown file or text-based PDF. The index fingerprints the original bytes. It splits extracted text into pages, collapses whitespace and makes overlapping windows. A locator such as p2-3 identifies a window on a physical page. It does not identify a sentence permanently across editions.",
+          "ref": "source",
+          "locator": "indexSource and search",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "How many characters do two full adjacent windows share?",
+              "answer": 80,
+              "why": "The window is 800 characters long and advances by 720.",
+              "id": "lab-1",
+              "cite": {
+                "ref": "source",
+                "locator": "indexSource and search"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "A page is inserted at the beginning of the PDF. What should the author do?",
+              "answer": 1,
+              "why": "A changed digest signals a new source edition. Old locations must be checked again.",
+              "options": [
+                "Keep the old locator and replace only the digest",
+                "Re-index and review all affected citations",
+                "Use the file name as proof"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "source",
+                "locator": "indexSource and search"
+              }
+            }
+          ],
+          "example": "node tools/ck.js find examples/packing.txt trays\n\nWindow 1 starts at 0. Window 2 starts at 720.\nEach full window spans 800 characters.",
+          "flow": [
+            {
+              "name": "Extract",
+              "detail": "A text layer is required. A scanned page may need transcription first."
+            },
+            {
+              "name": "Address",
+              "detail": "Count pages and windows from one. Keep the digest with the source metadata.",
+              "sample": "{\"ref\":\"manual\",\"locator\":\"p2-3\"}"
+            },
+            {
+              "name": "Retrieve",
+              "detail": "Search counts distinct query terms found in each passage and returns up to four hits. A high rank does not prove a claim."
+            }
+          ],
+          "needs": [
+            "lock"
+          ]
+        },
+        {
+          "id": "evidence",
+          "title": "Where did the answer come from?",
+          "goal": "Separate source existence from factual support.",
+          "body": "The packing guide states that a full tray has six tiles and two full trays hold twelve. The lesson goal can reference one passage. A material claim and an exercise answer can cite their own passages. The audit reports each separately. It cannot decide whether “six trays hold two tiles” reverses the meaning.",
+          "ref": "source",
+          "locator": "references, evidence and verifyRefs",
+          "tasks": [
+            {
+              "use": "repair",
+              "q": "Repair an answer citation. Use source ID guide, page 1, window 1. Include only ref and locator under cite.",
+              "answer": "{\n  \"cite\": {\n    \"ref\": \"guide\",\n    \"locator\": \"p1-1\"\n  }\n}",
+              "why": "The answer has its own cite object. Claims carry ref and locator directly.",
+              "starter": "{\n  \"cite\": {\n    \"source\": \"guide\",\n    \"locator\": \"page 1\"\n  }\n}",
+              "id": "lab-1",
+              "cite": {
+                "ref": "source",
+                "locator": "references, evidence and verifyRefs"
+              }
+            },
+            {
+              "type": "multi",
+              "q": "A locator is verified. What still needs human review?",
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "why": "The index established existence. Meaning, instructional fit and distribution rights are separate decisions.",
+              "options": [
+                "The passage supports the claim",
+                "The question tests the stated objective",
+                "The right to redistribute the excerpt",
+                "Whether this locator exists in the supplied index"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "source",
+                "locator": "references, evidence and verifyRefs"
+              }
+            }
+          ],
+          "example": "node tools/ck.js evidence examples/packing.json guide examples/packing.txt",
+          "flow": [
+            {
+              "name": "Objective",
+              "detail": "The goal points to the passage that motivates the lesson.",
+              "sample": "lesson.ref + lesson.locator"
+            },
+            {
+              "name": "Claim",
+              "detail": "State one independently checkable assertion.",
+              "sample": "claims[0] → {text, ref, locator}"
+            },
+            {
+              "name": "Answer",
+              "detail": "Cite the source behind the correct response. The player reveals this link after an attempt.",
+              "sample": "tasks[0].cite → {ref, locator}"
+            }
+          ],
+          "needs": [
+            "retrieve"
+          ],
+          "claims": [
+            {
+              "text": "A full tray contains six tiles. Two trays hold twelve.",
+              "ref": "guide",
+              "locator": "Training edition · first two lines of the exercise"
+            }
+          ]
+        },
+        {
+          "id": "patch",
+          "title": "Ask for one unit, validate the whole",
+          "goal": "Apply a small AI edit safely.",
+          "body": "A course can be much larger than the change you want. Scope emits one unit, available competencies and identifiers for sources, modules and templates. Its base fingerprint identifies the current parsed author file. Send this context and the relevant evidence to the authoring agent. The patch command checks the fingerprint and compiles the whole result before writing a new file.",
+          "ref": "author",
+          "locator": "scope, revision and applyUnit",
+          "tasks": [
+            {
+              "type": "order",
+              "q": "Put a targeted revision in order.",
+              "answer": [
+                "Read fresh scope",
+                "Draft the complete target unit",
+                "Apply the patch to a new file",
+                "Review the diff and play the result"
+              ],
+              "why": "A partial unit would replace the whole target. Inspect its unchanged lesson IDs before adopting it.",
+              "id": "lab-1",
+              "cite": {
+                "ref": "author",
+                "locator": "scope, revision and applyUnit"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "A teammate changes the course before you apply your patch. CK13 appears. What next?",
+              "answer": 2,
+              "why": "The base protects a specific input revision. Fresh scope lets you see what changed.",
+              "options": [
+                "Replace the base value blindly",
+                "Delete the other units",
+                "Get fresh scope and reconcile the changes"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "author",
+                "locator": "scope, revision and applyUnit"
+              }
+            },
+            {
+              "id": "payload",
+              "use": "repair",
+              "q": "Keep the base token abc and only the unit object from this abbreviated patch. Its ID must remain shop. Drop the surrounding course metadata.",
+              "starter": "{\"base\":\"abc\",\"course\":\"food\",\"unit\":{\"id\":\"shop\",\"title\":\"Pantry\"}}",
+              "answer": "{\"base\":\"abc\",\"unit\":{\"id\":\"shop\",\"title\":\"Pantry\"}}",
+              "why": "The agent returns base plus unit. A real patch must also include the full lessons list in that unit.",
+              "cite": {
+                "ref": "author",
+                "locator": "applyUnit"
+              }
+            }
+          ],
+          "example": "node tools/ck.js scope courses/academy.json extra > draft.json\nnode tools/ck.js patch courses/academy.json draft.json next.json",
+          "needs": [
+            "evidence"
+          ]
+        },
+        {
+          "id": "usage",
+          "title": "What counts as a token saving?",
+          "goal": "Avoid double-counting usage and compare equivalent work.",
+          "body": "A provider may include cached input in its total input and reasoning in total output. CourseKit expects normalized inclusive totals with one unique ID per request. Add all calls, including failed attempts. Compare cost per accepted learning objective under the same quality criteria. A small JSON file on its own measures bytes.",
+          "ref": "author",
+          "locator": "usage",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "How many total tokens did these two requests consume?",
+              "answer": 1150,
+              "why": "800 + 200 + 100 + 50. Both subsets are already counted.",
+              "id": "lab-1",
+              "cite": {
+                "ref": "author",
+                "locator": "usage"
+              }
+            },
+            {
+              "type": "number",
+              "q": "How many input tokens were uncached across the two requests?",
+              "answer": 400,
+              "why": "Subtract 500 cached tokens from the 900 input tokens.",
+              "id": "lab-2",
+              "cite": {
+                "ref": "author",
+                "locator": "usage"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "A generator produces 24 variations of one multiplication rule. How many distinct objectives did it establish?",
+              "answer": 1,
+              "why": "Practice volume and objective coverage measure different things.",
+              "options": [
+                "24",
+                "One, assuming the objective meets the review criteria",
+                "One per seed"
+              ],
+              "id": "lab-3",
+              "cite": {
+                "ref": "author",
+                "locator": "usage"
+              }
+            }
+          ],
+          "example": "Call A   input 800, cached 500, output 200, reasoning 80\nRepair   input 100, cached 0, output 50, reasoning 10",
+          "needs": [
+            "patch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plugins",
+      "title": "04 · Build and test an extension",
+      "lessons": [
+        {
+          "id": "registry",
+          "title": "Who is allowed to add behavior?",
+          "goal": "Find the boundary between data and trusted code.",
+          "body": "A task names a capability such as math.fraction. The name is a lookup key, never a file path. Maintainers explicitly enable trusted files in plugins/enabled.json. The CLI loads those factories, registers the returned descriptors and embeds the same functions into the offline player. An imported course can select an installed implementation. It cannot install one.",
+          "ref": "loader",
+          "locator": "Manifest loading, bundledPlugins and testPlugins",
+          "tasks": [
+            {
+              "use": "pairs",
+              "q": "Which component owns each decision?",
+              "answer": [
+                "Maintainer manifest",
+                "Task type",
+                "Activity registry",
+                "View registry"
+              ],
+              "why": "A descriptor connects an activity ID to a view and a grader. The two registries solve different problems.",
+              "left": [
+                "Approve a plugin version",
+                "Choose an installed activity",
+                "Look up validation and grading",
+                "Find an input control"
+              ],
+              "id": "lab-1",
+              "cite": {
+                "ref": "loader",
+                "locator": "Manifest loading, bundledPlugins and testPlugins"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "A downloaded course asks for ./local-code.js. What should happen?",
+              "answer": 1,
+              "why": "Course content has no authority to execute a new implementation.",
+              "options": [
+                "Load it relative to the package",
+                "Reject the unknown capability",
+                "Ask the browser to fetch it"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "loader",
+                "locator": "Manifest loading, bundledPlugins and testPlugins"
+              }
+            }
+          ],
+          "example": "node tools/ck.js capabilities\nnode tools/ck.js plugins math.fraction",
+          "flow": [
+            {
+              "name": "Approve",
+              "detail": "Review the code before running the CLI. Plugins execute with the privileges of the build process.",
+              "sample": "\"math.fraction\": 1"
+            },
+            {
+              "name": "Install",
+              "detail": "The factory receives trusted helpers. Its returned ID and version must match the manifest.",
+              "sample": "install(id, version, factory)"
+            },
+            {
+              "name": "Distribute",
+              "detail": "The HTML contains executable implementations. The course package carries fields, activity IDs and version locks."
+            }
+          ],
+          "needs": [
+            "usage"
+          ]
+        },
+        {
+          "id": "fields",
+          "title": "What survives serialization?",
+          "goal": "Design a public field list and validate the result.",
+          "body": "A plugin declares the extra fields it needs. The compiler selects these plus standard task fields such as id, q, why, type and cite. That prevents an unrelated scratch field from traveling with a course. It cannot remove sensitive information from an allowed field. A second check of the serialized package can expose an accidentally omitted required field.",
+          "ref": "model",
+          "locator": "publicData, pickFields and readPackage",
+          "tasks": [
+            {
+              "use": "repair",
+              "q": "Keep the standard fields and minimum. Remove the private note and convert the minimum to a number.",
+              "answer": "{\n  \"id\": \"word\",\n  \"type\": \"text.palindrome\",\n  \"q\": \"A palindrome?\",\n  \"why\": \"Read backward.\",\n  \"minimum\": 5\n}",
+              "why": "Projection removes undeclared fields. The author must supply a correctly typed value before validation.",
+              "starter": "{\n  \"id\": \"word\",\n  \"type\": \"text.palindrome\",\n  \"q\": \"A palindrome?\",\n  \"why\": \"Read backward.\",\n  \"minimum\": \"5\",\n  \"editorNote\": \"review later\"\n}",
+              "id": "lab-1",
+              "cite": {
+                "ref": "model",
+                "locator": "publicData, pickFields and readPackage"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "The original task passes validation but the serialized one loses minimum. Where should you look first?",
+              "answer": 1,
+              "why": "A required custom field must be both declared and validated.",
+              "options": [
+                "The theme palette",
+                "The plugin fields declaration",
+                "The progress backup"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "model",
+                "locator": "publicData, pickFields and readPackage"
+              }
+            }
+          ],
+          "example": "Public fields = [\"minimum\"]\nTask also carries editorNote and a local transcript.\nThe validator requires minimum to be a positive integer.",
+          "needs": [
+            "registry"
+          ]
+        },
+        {
+          "id": "renderer",
+          "title": "A renderer returns a reader",
+          "goal": "Trace the value passed from the DOM into the grader.",
+          "body": "The player resolves an activity’s view, calls it with the generated task and a container, and keeps the function it returns. That function reads the controls when the learner submits. Reading the selection only during initial rendering would capture an empty answer. A plugin with a custom renderer follows this same contract.",
+          "ref": "view",
+          "locator": "choices, views and returned readers",
+          "tasks": [
+            {
+              "type": "order",
+              "q": "Trace a submission.",
+              "answer": [
+                "Resolve the registered view",
+                "Mount the controls and retain the reader",
+                "Let the learner select an option",
+                "Call the reader",
+                "Assess the returned value"
+              ],
+              "why": "The reader runs after interaction. A renderer that returns a snapshot loses later changes.",
+              "id": "lab-1",
+              "cite": {
+                "ref": "view",
+                "locator": "choices, views and returned readers"
+              }
+            },
+            {
+              "use": "pairs",
+              "q": "Match each control with its response.",
+              "answer": [
+                "One zero-based integer",
+                "List of selected indices",
+                "Text from the field",
+                "Ordered labels"
+              ],
+              "why": "The view defines what reaches the grader. Even a numeric input may deliver a string.",
+              "left": [
+                "choice",
+                "multi",
+                "input",
+                "list"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "view",
+                "locator": "choices, views and returned readers"
+              }
+            }
+          ],
+          "example": "const read = views.get(cap.view)(task, box)\n// The learner changes the controls.\nconst response = read()\nconst result = assess(task, response)",
+          "flow": [
+            {
+              "name": "Mount",
+              "detail": "A renderer can use the existing input view or supply a new control. Escape untrusted labels or assign textContent."
+            },
+            {
+              "name": "Read",
+              "detail": "Choice inputs have string values in the DOM. The built-in reader converts an index to a number.",
+              "sample": "\"1\" → 1"
+            },
+            {
+              "name": "Grade",
+              "detail": "The grader receives the current instance and the response, separate from DOM elements.",
+              "sample": "grade(task, 1) → true"
+            }
+          ],
+          "needs": [
+            "fields"
+          ]
+        },
+        {
+          "id": "fraction",
+          "title": "A validator for equivalent answers",
+          "goal": "Test a rule that accepts more than one correct representation.",
+          "body": "The fraction plugin validates its answer key at build time and grades a learner’s string at runtime. It accepts signed integers of up to six digits on each side of a slash. A zero denominator is rejected. Cross multiplication lets 1/2 and 4/8 match without rounding.",
+          "ref": "frac",
+          "locator": "pair, validate and grade",
+          "tasks": [
+            {
+              "type": "math.fraction",
+              "q": "Write a fraction equivalent to 3/4. Try using 12 as the denominator.",
+              "answer": "3/4",
+              "why": "9/12 works. So do 6/8 and 3/4. This grader checks value rather than spelling.",
+              "id": "lab-1",
+              "cite": {
+                "ref": "frac",
+                "locator": "pair, validate and grade"
+              }
+            },
+            {
+              "type": "multi",
+              "q": "Which responses must the shipped grader reject for the key 3/4?",
+              "answer": [
+                0,
+                2,
+                3
+              ],
+              "why": "A decimal falls outside the input contract. Two negative signs cancel. A zero denominator is invalid and 3/5 has a different value.",
+              "options": [
+                "0.75",
+                "-3/-4",
+                "3/0",
+                "3/5"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "frac",
+                "locator": "pair, validate and grade"
+              }
+            }
+          ],
+          "example": "Target 3/4, submission 6/8\n3 × 8 = 24\n4 × 6 = 24",
+          "needs": [
+            "renderer"
+          ]
+        },
+        {
+          "id": "partial",
+          "title": "From score to mastery",
+          "goal": "Interpret feedback, partial credit and progress.",
+          "body": "A grader may return a boolean, a score from zero to one or an object with score and feedback. The shared assess function normalizes it. Only a score of exactly one is correct. In the intersection plugin, a proper subset receives proportional credit while an extra element gives zero. Partial feedback guides a retry. The progress store records the correctness flag.",
+          "ref": "sets",
+          "locator": "render and grade",
+          "tasks": [
+            {
+              "id": "shared",
+              "type": "sets.intersection",
+              "left": [
+                "reader",
+                "grader",
+                "diagram"
+              ],
+              "right": [
+                "reader",
+                "grader",
+                "timer"
+              ],
+              "q": "Select the components shared by both lesson designs. Try a single correct choice first.",
+              "why": "Reader and grader appear in both. Diagram and timer appear only once.",
+              "cite": {
+                "ref": "sets",
+                "locator": "render and grade"
+              }
+            },
+            {
+              "use": "repair",
+              "q": "A grader returns 0.5 without a message. The task’s why is \"Compare both lists.\" Repair the normalized result.",
+              "answer": "{\n  \"score\": 0.5,\n  \"correct\": false,\n  \"feedback\": \"Compare both lists.\"\n}",
+              "why": "assess preserves the score, requires full credit and uses the task explanation when the grader provides no feedback.",
+              "starter": "{\n  \"score\": 0.5,\n  \"correct\": true,\n  \"feedback\": \"\"\n}",
+              "id": "lab-2",
+              "cite": {
+                "ref": "act",
+                "locator": "assess · normalized result"
+              }
+            }
+          ],
+          "example": "Goal = {reader, grader}\nSubmitted = {reader}\nResult = {score: 0.5, correct: false, …}",
+          "needs": [
+            "fraction"
+          ]
+        },
+        {
           "id": "generate",
-          "title": "One family, many questions",
-          "goal": "Decide when a generator fits.",
-          "body": "A generator makes fresh instances from a compact definition. Use one when the rule stays constant across inputs. For questions about intent or interpretation, write each example and rationale with care.",
-          "example": "math.scale replaces {x} and {y} with bounded whole numbers and checks their product.",
-          "ref": "kit",
-          "locator": "Activities",
+          "title": "One generator, many instances",
+          "goal": "Reproduce an exercise from parameters and a seed.",
+          "body": "A generator accepts a task and an integer seed. It returns overrides such as a rendered question and an answer. The stored template remains unchanged. The player uses the saved attempt count as the seed when it opens a task. Retrying on the same screen keeps the current instance. Leaving and coming back can generate a new one.",
+          "ref": "act",
+          "locator": "instance and math.scale.generate",
           "tasks": [
             {
               "type": "math.scale",
               "max": 12,
               "q": "Try it. If {x} units each contain {y} lessons, how many lessons are there?",
               "why": "Multiply the number of groups by the amount per group.",
-              "id": "try"
+              "id": "try",
+              "cite": {
+                "ref": "act",
+                "locator": "instance and math.scale.generate"
+              }
             },
             {
               "type": "choice",
@@ -136,44 +1071,373 @@
                 "Sort a list of dates",
                 "Find the number of objects in equal boxes"
               ],
-              "id": "apply"
+              "id": "apply",
+              "cite": {
+                "ref": "act",
+                "locator": "instance and math.scale.generate"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "What should a reproducible bug report include?",
+              "answer": 1,
+              "why": "A seed is meaningful relative to the generator and parameters that interpret it.",
+              "options": [
+                "Only the final XP",
+                "Generator version, seed, parameters and actual output",
+                "Only the theme"
+              ],
+              "id": "lab-3",
+              "cite": {
+                "ref": "act",
+                "locator": "instance and math.scale.generate"
+              }
             }
           ],
+          "example": "math.scale with max 12 at seed 0\nx = 1 + (0 × 7 + 2) mod 12 = 3\ny = 1 + (0 + 0 × 3 + 1) mod 12 = 2\nanswer = 6",
           "needs": [
-            "choices"
+            "partial"
           ]
         },
         {
-          "id": "reuse",
-          "title": "Share a lesson",
-          "goal": "Pin a reusable module.",
-          "body": "Insert a versioned reference in a unit. The compiler includes the lesson in the resulting package so it can travel without its source folder.",
-          "example": "\"lessons\": [\"groups@1\"]",
-          "ref": "kit",
-          "locator": "Modules",
+          "id": "conformance",
+          "title": "Break a validator on purpose",
+          "goal": "Distinguish invalid course configuration from a wrong response.",
+          "body": "A conformance fixture supplies a task, accepted and rejected responses, and invalid overrides. The runner compiles the fixture, checks rejection of bad configuration, reproduces seed zero and grades the examples. That leaves more work for variable seeds, limits, accessibility and real interactions.",
+          "ref": "loader",
+          "locator": "testPlugins",
           "tasks": [
             {
-              "type": "text",
-              "q": "Type the import for version 1 of groups.",
+              "use": "pairs",
+              "q": "Classify cases for a fraction exercise keyed to 1/2.",
               "answer": [
-                "groups@1"
+                "Invalid configuration",
+                "Rejected response",
+                "Accepted alternative",
+                "Reproducibility failure"
               ],
-              "why": "The number after @ pins the module revision.",
-              "id": "try"
+              "why": "The same string can be a build error or a rejected response depending on who supplied it.",
+              "left": [
+                "Key is 1/0",
+                "Learner enters 1/0",
+                "Learner enters 20/40",
+                "Same seed gives two different prompts"
+              ],
+              "id": "lab-1",
+              "cite": {
+                "ref": "loader",
+                "locator": "testPlugins"
+              }
+            },
+            {
+              "type": "multi",
+              "q": "Which tests should you add beyond the example runner?",
+              "answer": [
+                0,
+                1,
+                3
+              ],
+              "why": "Conformance is a baseline. It does not replace boundary, renderer and accessibility tests.",
+              "options": [
+                "Check upper bounds across many seeds",
+                "Test keyboard interaction with a custom control",
+                "Assume seed zero covers all cases",
+                "Try labels containing markup"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "loader",
+                "locator": "testPlugins"
+              }
+            },
+            {
+              "id": "manifest",
+              "use": "repair",
+              "q": "A reviewed file named math.fraction.js declares version 1. Repair this enabled.json fragment. Keep only that plugin.",
+              "starter": "{\"math.fraction.js\":\"1\"}",
+              "answer": "{\"math.fraction\":1}",
+              "why": "The key is the namespaced ID. The version is an integer. The loader adds the file extension.",
+              "cite": {
+                "ref": "loader",
+                "locator": "enabled.json and version checks"
+              }
+            }
+          ],
+          "example": "node tools/ck.js plugins\nnpm test\nnpm run build",
+          "needs": [
+            "generate",
+            "registry",
+            "fields",
+            "renderer",
+            "fraction",
+            "partial"
+          ],
+          "assesses": [
+            "registry",
+            "fields",
+            "renderer",
+            "fraction",
+            "partial",
+            "generate"
+          ],
+          "boss": true,
+          "kind": "assessment"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "title": "05 · Trace the player and its state",
+      "lessons": [
+        {
+          "id": "routing",
+          "title": "A URL is a request",
+          "goal": "Predict the screen a route can open.",
+          "body": "The player parses the URL fragment, finds a course and looks up a lesson by stable ID. A practice route checks the learner’s earned skills before rendering a task. An unavailable lesson sends the learner to the course path. Reading mode exposes the explanations and walkthroughs. Try without credit opens a separate preview where a learner can practice ahead without changing saved scores.",
+          "ref": "app",
+          "locator": "render, landing and guide",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "With no completed lessons, what does the practice route for choices display?",
+              "answer": 0,
+              "why": "Choices needs identity. The practice route respects the prerequisite check.",
+              "options": [
+                "The course learning path",
+                "The completed badge",
+                "An unlocked quiz"
+              ],
+              "id": "lab-1",
+              "cite": {
+                "ref": "app",
+                "locator": "render, landing and guide"
+              }
+            },
+            {
+              "type": "text",
+              "q": "Enter the fragment for reading Academy’s choices explanation directly.",
+              "answer": [
+                "#guide/academy/choices"
+              ],
+              "why": "The guide route opens the reference view and does not award XP.",
+              "id": "lab-2",
+              "cite": {
+                "ref": "app",
+                "locator": "render, landing and guide"
+              }
+            }
+          ],
+          "example": "#course/academy/choices   Practice if available\n#guide/academy/choices    Read without submitting",
+          "needs": [
+            "conformance"
+          ]
+        },
+        {
+          "id": "record",
+          "title": "One wrong attempt, one good retry",
+          "goal": "Trace how a result affects storage and rewards.",
+          "body": "On submission the player assesses the response and calls record with a task key, correctness and time. The first flag stays tied to the first attempt. Passed stays true after a success even if a later review is wrong. The XP display counts solved records once. Progress summaries count finished lessons only when every task in the lesson has passed.",
+          "ref": "model",
+          "locator": "record, checkSave and status",
+          "tasks": [
+            {
+              "use": "repair",
+              "q": "After those attempts, repair only tries, first and passed.",
+              "answer": "{\n  \"tries\": 3,\n  \"first\": false,\n  \"passed\": true\n}",
+              "why": "Three submissions. The first was wrong. The successful retry still counts.",
+              "starter": "{\n  \"tries\": 1,\n  \"first\": true,\n  \"passed\": false\n}",
+              "id": "lab-1",
+              "cite": {
+                "ref": "model",
+                "locator": "record, checkSave and status"
+              }
+            },
+            {
+              "type": "number",
+              "q": "How much total XP does that task contribute after all three attempts?",
+              "answer": 10,
+              "why": "A task contributes ten XP once it has passed.",
+              "id": "lab-2",
+              "cite": {
+                "ref": "app",
+                "locator": "points"
+              }
+            }
+          ],
+          "example": "Only task pair in lesson trays\nAttempts in order → false, true, false",
+          "flow": [
+            {
+              "name": "Assess",
+              "detail": "A response becomes a normalized result.",
+              "sample": "{score:1, correct:true, feedback:\"…\"}"
+            },
+            {
+              "name": "Record",
+              "detail": "The attempt key combines lesson and task. The surrounding object identifies the course.",
+              "sample": "store.packing[\"trays/pair\"]"
+            },
+            {
+              "name": "Persist",
+              "detail": "The browser stores serialized records locally. A backup is a separate file from the course.",
+              "sample": "ck.progress.1"
+            },
+            {
+              "name": "Derive",
+              "detail": "The player recomputes XP, available lessons and first-attempt counts from the records."
             }
           ],
           "needs": [
-            "generate"
+            "routing"
+          ]
+        },
+        {
+          "id": "review",
+          "title": "When is a review due?",
+          "goal": "Predict how timing and correctness interact.",
+          "body": "Review stages use intervals of 1, 3, 7, 14 and 30 days. A first success starts at stage zero. A success at or after the due time advances one stage, up to four. An early correct replay keeps the original deadline. An incorrect attempt schedules a one-day retry and resets the stage. The practice list sorts lessons by their earliest recorded due time.",
+          "ref": "model",
+          "locator": "record · stage and due",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "On day 4 the learner answers correctly when due. On what day is the next review due?",
+              "answer": 11,
+              "why": "Stage two adds seven days to day four.",
+              "id": "lab-1",
+              "cite": {
+                "ref": "model",
+                "locator": "record · stage and due"
+              }
+            },
+            {
+              "type": "number",
+              "q": "Instead, the learner misses the review on day 4. On what day is the retry due?",
+              "answer": 5,
+              "why": "A miss resets the interval to one day.",
+              "id": "lab-2",
+              "cite": {
+                "ref": "model",
+                "locator": "record · stage and due"
+              }
+            }
+          ],
+          "example": "Day 0  correct → due day 1\nDay 1  correct when due → due day 4\nDay 2  early correct → still due day 4",
+          "needs": [
+            "record"
+          ]
+        },
+        {
+          "id": "migration",
+          "title": "Move a course to another device",
+          "goal": "Separate portable curriculum, browser preferences and progress.",
+          "body": "The library bundles pilot courses, while an imported package joins the current session. Progress lives under stable course and task IDs in local storage. Moving the HTML file or changing browser can change the storage location. Export a backup before moving. Restoring replaces current progress after confirmation. The backup does not include imported course content.",
+          "ref": "app",
+          "locator": "upload, download, persist and render",
+          "tasks": [
+            {
+              "type": "multi",
+              "q": "To move a custom course and your progress to an offline laptop, take which items?",
+              "answer": [
+                0,
+                1,
+                2
+              ],
+              "why": "Keep all three files. Reimport the custom course after a fresh launch.",
+              "options": [
+                "A compatible HTML player",
+                "The custom .coursekit file",
+                "The progress backup",
+                "A model API key"
+              ],
+              "id": "lab-1",
+              "cite": {
+                "ref": "app",
+                "locator": "upload, download, persist and render"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "You renamed a course title without changing its ID. What happens to its task records?",
+              "answer": 1,
+              "why": "The progress store does not index by the title.",
+              "options": [
+                "The title becomes the new storage key",
+                "The same stable IDs still locate the records",
+                "Every answer is regraded"
+              ],
+              "id": "lab-2",
+              "cite": {
+                "ref": "app",
+                "locator": "upload, download, persist and render"
+              }
+            }
+          ],
+          "example": "Download course → curriculum and capability lock\nSave progress file → attempt records\nTheme choice → browser preference",
+          "needs": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "title": "06 · Debug and publish a tiny course",
+      "lessons": [
+        {
+          "id": "diagnose",
+          "title": "Find the first broken interface",
+          "goal": "Use a diagnostic to choose the smallest repair.",
+          "body": "Start with the component that rejected the input. An authoring error belongs in editable source. A missing runtime capability requires a compatible build. A passing build with a wrong answer is a content or grader problem. Repair the first failing boundary and rerun that check before regenerating anything.",
+          "ref": "model",
+          "locator": "compile and validateCourse · diagnostics",
+          "tasks": [
+            {
+              "use": "pairs",
+              "q": "Route each error to its most useful first check.",
+              "answer": [
+                "Inspect the named task",
+                "Check the module ID and revision",
+                "Check the use name",
+                "Inspect the installed capability versions"
+              ],
+              "why": "These failures have different owners. A lesson rewrite cannot install a plugin.",
+              "left": [
+                "CK06 · invalid answer",
+                "CK10 · missing module",
+                "CK11 · unknown template",
+                "CK12 · missing implementation"
+              ],
+              "id": "lab-1",
+              "cite": {
+                "ref": "model",
+                "locator": "compile and validateCourse · diagnostics"
+              }
+            },
+            {
+              "use": "repair",
+              "q": "The lesson needs a single skill called scale. Fix the shape and remove its duplicate.",
+              "answer": "{\n  \"needs\": [\n    \"scale\"\n  ]\n}",
+              "why": "needs is a list of distinct competency IDs, even for a single prerequisite.",
+              "starter": "{\n  \"needs\": \"scale,scale\"\n}",
+              "id": "lab-2",
+              "cite": {
+                "ref": "model",
+                "locator": "compile and validateCourse · diagnostics"
+              }
+            }
+          ],
+          "example": "node tools/ck.js check examples/packing.json\nnode tools/ck.js inspect examples/packing.json\nnode tools/ck.js build examples/packing.json",
+          "needs": [
+            "migration"
           ]
         },
         {
           "id": "final",
-          "title": "Ship a tiny lesson",
-          "goal": "Sequence a release and catch a grading error.",
-          "body": "A release needs both structural checks and subject review. Use the included minimal example to try the whole workflow locally. Public release is a separate decision.",
-          "example": "node tools/ck.js new demo.json\nnode tools/ck.js check demo.json\nnode tools/ck.js build demo.json",
-          "ref": "kit",
-          "locator": "Release",
+          "title": "Check a release candidate",
+          "goal": "Combine source review, grading and version checks.",
+          "body": "The release tool rebuilds in a temporary directory. It compares the player, the optional Plugin Lab package and the manifest with tracked files. The manifest records source digests for enabled plugins and shared modules alongside package locks and hashes. A byte match shows reproducibility. It does not establish authorship or the quality of an answer.",
+          "ref": "release",
+          "locator": "Temporary build and artifact comparison",
           "tasks": [
             {
               "type": "order",
@@ -186,14 +1450,22 @@
                 "Release the reviewed version"
               ],
               "why": "Validate the file before trial use. Review the playable result before sharing.",
-              "id": "try"
+              "id": "try",
+              "cite": {
+                "ref": "release",
+                "locator": "Temporary build and artifact comparison"
+              }
             },
             {
               "type": "number",
               "q": "Your demo asks 2 × 3 and lists [4, 6, 8]. Enter the correct answer index.",
               "answer": 1,
               "why": "The product is 6. The second choice has index 1.",
-              "id": "apply"
+              "id": "apply",
+              "cite": {
+                "ref": "release",
+                "locator": "Temporary build and artifact comparison"
+              }
             },
             {
               "id": "pin",
@@ -202,21 +1474,113 @@
               "answer": [
                 "groups@1"
               ],
-              "why": "Pin the exact revision so newer revisions cannot change this release."
+              "why": "Pin the exact revision so newer revisions cannot change this release.",
+              "cite": {
+                "ref": "model",
+                "locator": "compile · module lookup"
+              }
+            }
+          ],
+          "example": "npm run plugins\nnpm test\nnpm run release:check\n\nUse release:refresh only for an intentional update.",
+          "needs": [
+            "diagnose",
+            "choices",
+            "reuse"
+          ],
+          "assesses": [
+            "choices",
+            "reuse",
+            "diagnose"
+          ],
+          "boss": true,
+          "kind": "assessment"
+        },
+        {
+          "id": "publish",
+          "title": "Studio · Ship your own mini-course",
+          "goal": "Write a task, test its behavior and export a playable package.",
+          "body": "The workshop below adapts a compact draft into one unit, one lesson and one fixed task. A pass response must succeed. A fail response must be a valid attempt that the grader rejects. These tests can catch a structurally valid but wrong key. They cannot judge your explanation. Edit the draft, test it, inspect the package and check your answer to unlock the download.",
+          "ref": "lab",
+          "locator": "build, render, grade and artifact",
+          "tasks": [
+            {
+              "id": "preflight",
+              "type": "choice",
+              "q": "A draft with options 6, 12, 18 uses key 0. It compiles. Which pair will expose the wrong key for two trays of six?",
+              "options": [
+                "pass 0 and fail 1",
+                "pass 1 and fail 0",
+                "pass 12 and fail 6"
+              ],
+              "answer": 1,
+              "why": "Both 0 and 1 are valid indices. An independent example must expect the second option to pass and the first to fail.",
+              "cite": {
+                "ref": "lab",
+                "locator": "build · choice indices and assess calls"
+              }
+            },
+            {
+              "type": "author.course",
+              "q": "Repair the key so 12 passes and 6 fails, or build your own example.",
+              "answer": "{\n  \"id\": \"my-trays\",\n  \"title\": \"Packing tiles\",\n  \"goal\": \"Calculate the size of a full order.\",\n  \"body\": \"Each full tray holds six tiles. Multiply the number of trays by six.\",\n  \"task\": {\n    \"type\": \"choice\",\n    \"q\": \"How many tiles fill two trays?\",\n    \"options\": [\n      \"6\",\n      \"12\",\n      \"18\"\n    ],\n    \"answer\": 1,\n    \"why\": \"Two groups of six give twelve tiles.\"\n  },\n  \"pass\": 1,\n  \"fail\": 0\n}",
+              "why": "Your package passed compilation and both tests. Download it now, then import it from the library.",
+              "id": "studio",
+              "starter": "{\n  \"id\": \"my-trays\",\n  \"title\": \"Packing tiles\",\n  \"goal\": \"Calculate the size of a full order.\",\n  \"body\": \"Each full tray holds six tiles. Multiply the number of trays by six.\",\n  \"task\": {\n    \"type\": \"choice\",\n    \"q\": \"How many tiles fill two trays?\",\n    \"options\": [\n      \"6\",\n      \"12\",\n      \"18\"\n    ],\n    \"answer\": 0,\n    \"why\": \"Two groups of six give twelve tiles.\"\n  },\n  \"pass\": 1,\n  \"fail\": 0\n}",
+              "cite": {
+                "ref": "lab",
+                "locator": "build, render, grade and artifact"
+              }
+            }
+          ],
+          "example": "For a choice, pass and fail are option indices.\nFor a number, use JSON numbers.\nFor text, use strings and an array of accepted aliases.\n\nSave your download before leaving this screen.",
+          "flow": [
+            {
+              "name": "Design",
+              "detail": "Keep the packing exercise or replace it with a question about your own subject. Pick a unique lowercase course ID. The default key is deliberately wrong."
+            },
+            {
+              "name": "Compile",
+              "detail": "Test draft calls the same compiler as the CLI. Expand Inspect compiled package after a successful test and find the lesson and lock."
+            },
+            {
+              "name": "Check behavior",
+              "detail": "Try making fail equal to pass. Notice how the check catches a mistake that normal shape validation cannot detect. Restore the wrong response and submit."
+            },
+            {
+              "name": "Publish locally",
+              "detail": "Download the .coursekit file and choose Library → Import course. Open your course and try both examples. Only the compiled course travels. Only share data you intend to disclose. No draft or test response is uploaded."
             }
           ],
           "needs": [
-            "choices",
-            "reuse"
+            "final",
+            "lock",
+            "renderer",
+            "conformance",
+            "migration"
+          ],
+          "assesses": [
+            "lock",
+            "renderer",
+            "conformance",
+            "migration",
+            "final"
           ],
           "boss": true,
-          "kind": "assessment",
-          "assesses": [
-            "choices",
-            "reuse"
-          ]
+          "kind": "project"
         }
       ]
     }
-  ]
+  ],
+  "requires": {
+    "data.contract": 1,
+    "author.course": 1
+  },
+  "templates": {
+    "repair": {
+      "type": "data.contract"
+    },
+    "pairs": {
+      "type": "match"
+    }
+  }
 }

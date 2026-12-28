@@ -1,5 +1,5 @@
 import {paint} from './art.js'
-import {esc,views,graphLab,arrayLab,traceView} from './views.js'
+import {esc,views,graphLab,arrayLab,traceView,flowView} from './views.js'
 import {registry,instance,assess,machine} from '../src/activities.js'
 import {checkSave,record,status,readPackage} from '../src/model.js'
 const $=sel=>document.querySelector(sel),main=$('main')
@@ -83,7 +83,7 @@ function landing(c){
  const st=status(c,data(c))
  main.innerHTML=`<div class="cols"><div>${card(c,true)}
  <p><small>${esc(c.level)} · No prior study required<br>${esc(c.author)} · v${c.version}<br>${esc(c.rights)}</small></p>
- <button id="save">↓ Download course</button></div><section>
+ <div class="workbar"><a class="btn" href="#guide/${c.id}/${c.lessons[0].id}">Read any lesson</a><button id="save">↓ Download course</button></div></div><section>
  <a href="#library">← Library</a><h1 class="unit">Learning path</h1>
  ${c.units.map(u=>`<h3 class="unit">${esc(u.title)}</h3>${c.lessons.filter(l=>l.unit===u.id).map(l=>{
  const open=st.available(l)
@@ -99,18 +99,38 @@ function reference(c,citation,label){
  const name=src.url?`<a target="_blank" rel="noreferrer" href="${esc(src.url)}">${esc(src.title)} ↗</a>`:esc(src.title)
  return `<details class="evidence"><summary>${esc(label)}</summary><p>${name}<br>${esc(citation.locator)} · ${esc(src.edition)}<br>${esc(src.rights)}</p></details>`
 }
-function lesson(c,l,index){
+function reading(c,l){
+ const claims=(l.claims||[]).map(cl=>'<aside>'+esc(cl.text)+reference(c,cl,'Claim source')+'</aside>').join('')
+ return `<h1>${esc(l.title)}</h1><p>${esc(l.body)}</p>${l.example?'<pre>'+esc(l.example)+'</pre>':''}
+ ${flowView(l.flow)}${claims}${reference(c,l,'Source & reference')}`
+}
+function guide(c,l){
+ const index=c.lessons.indexOf(l),link=i=>'#guide/'+c.id+'/'+c.lessons[i].id
+ const available=status(c,data(c)).available(l)
+ main.innerHTML=`<section class="content"><div class="row"><a href="#${path(c)}">← ${esc(c.title)}</a><small>Reading mode · ${index+1} of ${c.lessons.length}</small></div>
+ <select id="jump" aria-label="Jump to a lesson">${c.units.map(u=>`<optgroup label="${esc(u.title)}">${c.lessons.filter(x=>x.unit===u.id).map(x=>`<option value="${x.id}" ${x===l?'selected':''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}</select>
+ <section class="panel"><div class="eyebrow">${esc(c.units.find(u=>u.id===l.unit).title)}</div>${reading(c,l)}
+ ${l.graph?'<section class="lab"></section>':''}
+ <hr><div class="row">${index?`<a href="${link(index-1)}">← Previous</a>`:''}
+ ${available?`<a href="#${path(c,l)}">Practice this lesson</a>`:`<a href="#preview/${c.id}/${l.id}">Try without credit</a>`}
+ ${index+1<c.lessons.length?`<a class="btn primary" href="${link(index+1)}">Next topic →</a>`:''}</div></section></section>`
+ $('#jump').onchange=e=>{location.hash='guide/'+c.id+'/'+e.target.value}
+ if(l.graph)graphLab($('.lab'),l.graph)
+}
+
+function lesson(c,l,index,preview=false){
  if(index===undefined)index=Math.max(0,l.tasks.findIndex(t=>!data(c)[l.id+'/'+t.id]?.passed))
- const t=l.tasks[index],key=l.id+'/'+t.id,state=data(c),a=instance(t,state[key]?.tries||0)
+ const t=l.tasks[index],key=l.id+'/'+t.id,state=preview?{}:data(c),a=instance(t,state[key]?.tries||0)
  const explored=l.graph||a.type==='math.scale'
  const tested=(l.assesses||[]).map(k=>c.lessons.find(other=>other.teaches.includes(k)).title)
- const claims=(l.claims||[]).map(cl=>'<aside>'+esc(cl.text)+reference(c,cl,'Claim source')+'</aside>').join('')
- main.innerHTML=`<section class="content"><div class="row"><a href="#${path(c)}">← ${esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
+
+ main.innerHTML=`<section class="content"><div class="row"><a href="#${preview?'guide/'+c.id+'/'+l.id:path(c)}">← ${preview?'Reading mode':esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
  <div class="panel"><div class="eyebrow">${l.kind==='project'?'★ Project':l.kind==='assessment'?'★ Assessment':l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
- <h1>${esc(l.title)}</h1><p>${esc(l.body)}</p>${l.example?'<pre>'+esc(l.example)+'</pre>':''}
+ ${preview?'<p><strong>Preview · No XP or progress is saved.</strong></p>':''}
+ ${reading(c,l)}
  ${explored?'<section class="lab"></section>':''}
  ${tested.length?'<p><small>Brings together · '+esc(tested.join(' · '))+'</small></p>':''}
- ${claims}${reference(c,l,'Source & reference')}
+
  <hr><h3>${esc(a.q)}</h3><form id="exercise"><div id="controls"></div>
  <div role="status" class="feedback"></div><div class="actions"><button class="primary">Check answer</button></div></form></div></section>`
  if(l.graph)graphLab($('.lab'),l.graph)
@@ -121,9 +141,12 @@ function lesson(c,l,index){
   e.preventDefault()
   try{
    const v=read(), result=assess(a,v), fresh=!state[key]?.passed
-   record(state,key,result.correct,Date.now());persist()
-   note.textContent=(result.correct?fresh?'Correct! +10 XP':'Correct!':'Try again.')+' '+result.feedback
-   if(a.cite)note.insertAdjacentHTML('afterend',document.querySelector('#answer-source')?'':'<div id="answer-source">'+reference(c,a.cite,'Answer source')+'</div>')
+   const produce=registry.get(a.type).artifact
+   const artifact=result.correct&&produce?readPackage(JSON.stringify(produce(a,v))):null
+   if(artifact&&catalog.some(item=>item.id===artifact.id))throw Error('Choose a unique course ID before exporting this project.')
+   if(!preview){record(state,key,result.correct,Date.now());persist()}
+   note.textContent=(result.correct?fresh&&!preview?'Correct! +10 XP':'Correct!':'Try again.')+' '+result.feedback
+   if(a.cite&&!document.querySelector('#answer-source'))note.insertAdjacentHTML('afterend','<div id="answer-source">'+reference(c,a.cite,'Answer source')+'</div>')
    if(a.type==='arm.words'){
     let trace=$('#trace')
     if(!trace){
@@ -136,14 +159,21 @@ function lesson(c,l,index){
    }
    if(!result.correct)return
    note.classList.add('good')
-   $('#controls').querySelectorAll('input,select,textarea').forEach(n=>n.disabled=true)
+   $('#controls').querySelectorAll('input,select,textarea,button').forEach(n=>n.disabled=true)
    const st=status(c,state)
    const next=index+1<l.tasks.length
-   if(!next&&!st.next)note.textContent+='\n★ Course complete! You earned the '+c.title+' badge.'
+   if(!preview&&!next&&!st.next)note.textContent+='\n★ Course complete! You earned the '+c.title+' badge.'
    $('.actions').innerHTML=next?'<button type="button" class="primary">Continue →</button>':
+     preview?button('guide/'+c.id+'/'+l.id,'Return to reading')+'<a href="#library">Library</a>':
      button(path(c,st.next),st.next?'Next lesson':'See progress')+'<a href="#library">Library</a>'
    $('#exercise').onsubmit=e=>e.preventDefault()
-   if(next)$('.actions button').onclick=()=>{lesson(c,l,index+1);main.focus();window.scrollTo(0,0)}
+   if(next)$('.actions button').onclick=()=>{lesson(c,l,index+1,preview);main.focus();window.scrollTo(0,0)}
+   if(artifact){
+     const save=document.createElement('button')
+     save.type='button';save.textContent='Download '+artifact.id+'.coursekit'
+     save.onclick=()=>download(artifact.id+'.coursekit',artifact)
+     $('.actions').prepend(save)
+   }
    $('.actions').firstChild.focus()
   }catch(err){if($('#trace'))$('#trace').replaceChildren();note.textContent=err.message}
  }
@@ -163,12 +193,14 @@ function overview(practice){
 }
 function render(){
  const [page,id,lid]=location.hash.slice(1).split('/')
- const c=page==='course'&&catalog.find(x=>x.id===id)
+ const c=!page&&catalog.length===1?catalog[0]:['course','guide','preview'].includes(page)&&catalog.find(x=>x.id===id)
  const l=c&&c.lessons.find(x=>x.id===lid)
  document.body.dataset.theme=theme==='auto'?(c?.theme||'adventure'):theme
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(c?'library':page||'library')))
  points()
- if(l&&status(c,data(c)).available(l))lesson(c,l)
+ if(l&&page==='guide')guide(c,l)
+ else if(l&&page==='preview')lesson(c,l,0,true)
+ else if(l&&status(c,data(c)).available(l))lesson(c,l)
  else if(c)landing(c)
  else if(['progress','practice'].includes(page))overview(page==='practice')
  else library()

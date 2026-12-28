@@ -38,7 +38,7 @@ This walkthrough is exercised in [the build tests](../tests/build.test.js). Work
 
 ## API 1
 
-A plugin file contains one self-contained `export default function` declaration. Put helpers inside the factory and omit top-level imports, surrounding statements and trailing semicolons. The offline builder embeds the same function. It supplies guard(condition, message), whole(number, lower, upper), isText(value) and esc(text). Use esc for HTML text or quoted attributes, or create DOM nodes with textContent. Never interpret course or learner text as code.
+A plugin file contains one self-contained `export default function` declaration. Put helpers inside the factory and omit top-level imports, surrounding statements and trailing semicolons. The offline builder embeds the same function. The factory also receives compile, readPackage, instance and assess for activities that need to validate real course artifacts. See [Academy projects](academy.md#a-learner-created-project). It supplies guard(condition, message), whole(number, lower, upper), isText(value) and esc(text). Use esc for HTML text or quoted attributes, or create DOM nodes with textContent. Never interpret course or learner text as code.
 
 | Member | Contract |
 | --- | --- |
@@ -49,6 +49,7 @@ A plugin file contains one self-contained `export default function` declaration.
 | grade(task, response) | Return a boolean, a score from 0 to 1, or an object with score and feedback. Reject malformed input. |
 | generate(task, seed) | Optional deterministic overrides for practice variants |
 | reference(task) | Optional function producing a valid response for test coverage when there is no answer field |
+| artifact(task, response) | Optional synchronous hook returning a compiled course for an explicit download after success |
 | example | A task fixture, accept and reject arrays, plus invalid overrides that must fail validation |
 
 Run `node tools/ck.js plugins` to exercise every enabled example. Include alternate valid answers, malformed attempts, boundary cases and incorrect configurations. Add project-specific tests for custom controls, accessibility and generated variants. The fixture runner checks seed zero and cannot establish full correctness.

@@ -89,3 +89,11 @@ export function traceView(program,start,run){
  <thead><tr><th>Instruction</th><th>w0</th><th>w1</th><th>w2</th><th>w3</th></tr></thead><tbody>
  ${trace.map((values,i)=>`<tr><th scope="row">${esc(lines[i])}</th>${values.map((v,r)=>`<td>${v===(i?trace[i-1][r]:r?0:start)?v:'<strong>'+v+'</strong>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 }
+
+export function flowView(steps){
+ if(!steps)return ''
+ return `<section class="flow" aria-label="Step-by-step walkthrough">
+ <div class="eyebrow">Walkthrough · ${steps.length} steps</div>
+ ${steps.map((s,i)=>`<details ${i===0?'open':''}><summary><span>${i+1}</span>${esc(s.name)}</summary>
+ <p>${esc(s.detail)}</p>${s.sample?'<pre>'+esc(s.sample)+'</pre>':''}</details>`).join('')}</section>`
+}
