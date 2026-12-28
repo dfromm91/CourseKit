@@ -68,7 +68,20 @@ export function readPackage(raw) {
   return validateCourse(c)
 }
 export function compile(input,modules=new Map()) {
-  const {units,defaults={},...rest}=input
+  const {units,defaults={},templates={},requires={},...rest}=input
+  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+  guard(object(defaults)&&object(templates)&&object(requires),'CK11 invalid authoring options')
+  for(const [name,t] of Object.entries(templates)){
+    guard(validKey(name)&&object(t)&&!('use' in t)&&!('id' in t),'CK11 invalid template '+name)
+  }
+  for(const [name,v] of Object.entries(requires)){
+    guard(registry.has(name)&&registry.get(name).version===v,'CK12 incompatible capability '+name)
+  }
+  function expand({use,...task}){
+    if(use===undefined)return {...defaults,...task}
+    guard(validKey(use)&&Object.hasOwn(templates,use),'CK11 unknown template '+String(use))
+    return {...defaults,...templates[use],...task}
+  }
   guard(sequence(units),'CK03 expected units')
   const lessons=[]
   for(const u of units) {
@@ -76,7 +89,7 @@ export function compile(input,modules=new Map()) {
     for(const item of u.lessons) {
       const l=typeof item==='string'?modules.get(item):item
       guard(l&&(typeof item!=='string'||item===l.id+'@'+l.v),'CK10 missing module '+String(item))
-      lessons.push({needs:[],teaches:[l.id],...l,unit:u.id,tasks:l.tasks.map(t=>({...defaults,...t}))})
+      lessons.push({needs:[],teaches:[l.id],...l,unit:u.id,tasks:l.tasks.map(expand)})
     }
   }
   const c=validateCourse({sources:[],...rest,units:units.map(({title,id})=>({title,id})),lessons})

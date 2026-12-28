@@ -99,3 +99,18 @@ test('all shipped activities accept their reference answers and have resolvable 
   }
   assert.ok(count>=29&&uses>=2)
 })
+
+test('template precedence, independent IDs, pinned capabilities and expansion',()=>{
+  const c=minimal()
+  c.defaults={max:8,why:'default'}
+  c.templates={product:{type:'math.scale',max:9,q:'{x} times {y}?'}}
+  c.requires={'math.scale':1}
+  c.units[0].lessons[0].tasks=[{id:'one',use:'product'},{id:'two',use:'product',max:11}]
+  const pkg=compile(c)
+  assert.deepEqual(pkg.lessons[0].tasks.map(t=>[t.max,t.why,t.use]),[[9,'default',undefined],[11,'default',undefined]])
+  assert.ok(!pkg.templates&&!pkg.requires&&!pkg.defaults)
+  assert.deepEqual(pkg.lock,{'math.scale':1})
+  for(const requires of [{'math.scale':2},{'absent.type':1}])assert.throws(()=>compile({...c,requires}),/CK12/)
+  for(const templates of [{},{product:{use:'product'}},{product:{id:'bad'}}])assert.throws(()=>compile({...c,templates}),/CK11/)
+  assert.throws(()=>register('unsafe..name',{}),/invalid capability/)
+})

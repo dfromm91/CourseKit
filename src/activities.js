@@ -6,11 +6,14 @@ export const registry = new Map()
 export const isText = s => typeof s === 'string' && !!s.trim() && s.length <= 5000
 export const whole = (n, low, high) => Number.isSafeInteger(n) && n >= low && n <= high
 export function register(id, descriptor) {
-  guard(/^[a-z][a-z0-9.-]+$/.test(id) && !registry.has(id), 'duplicate/invalid capability')
+  guard(typeof id==='string' && /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)*$/.test(id) && !registry.has(id), 'duplicate/invalid capability')
   const {view, validate, grade, version = 1, generate = a => a} = descriptor
   guard([validate, grade, generate].every(fn => typeof fn === 'function') &&
     isText(view) && whole(version,1,100), 'invalid capability manifest')
   registry.set(id, {view, validate, grade, generate, version})
+}
+export function manifests(){
+  return Array.from(registry,([id,{version,view}])=>({id,version,view}))
 }
 export function assess(a, value) {
   const {grade} = registry.get(a.type)

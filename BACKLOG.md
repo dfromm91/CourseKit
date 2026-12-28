@@ -16,7 +16,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [ ] B03 Model units, lessons, objectives, exercises, assessments and projects.
 - [x] B04 Preserve identity across reordering. · src/ and tests/core.test.js
 - [x] B05 Resolve versioned reusable modules in multiple courses. · courses/ and tests/core.test.js
-- [ ] B06 Apply defaults and reusable activity templates.
+- [x] B06 Apply defaults and reusable activity templates. · src/model.js and tests/core.test.js
 - [x] B07 Declare module competencies required and taught. · src/ and tests/core.test.js
 - [x] B08 Reject missing, cyclic and incompatible dependencies. · src/ and tests/core.test.js
 - [x] B09 Record source versions, rights and locators. · src/model.js and tests/build.test.js
@@ -34,7 +34,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] C09 Failed builds preserve previous valid output. · src/model.js and tests/build.test.js
 
 ## D • Extensions — A05, B01
-- [ ] D01 Resolve compatible namespaced capability manifests.
+- [x] D01 Resolve compatible namespaced capability manifests. · src/model.js and tests/core.test.js
 - [x] D02 Reproduce an exercise from seed and parameters. · src/ and tests/core.test.js
 - [x] D03 Standardize grading, feedback and partial credit. · src/ and tests/core.test.js
 - [x] D04 Dispatch trusted interactive renderers by capability. · web/ and tests/build.test.js
@@ -50,11 +50,11 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] E02 Load only relevant workflow references. · skills/course-builder/SKILL.md and tools/ck.js
 - [x] E03 Discover installed capabilities and reusable modules. · skills/course-builder/SKILL.md and tools/ck.js
 - [x] E04 Plan objectives and prerequisites before drafting. · skills/course-builder/SKILL.md and tools/ck.js
-- [ ] E05 Generate one unit from scoped context.
-- [ ] E06 Add or revise content without regenerating unrelated units.
+- [x] E05 Generate one unit from scoped context. · tools/author.js and tests/build.test.js
+- [x] E06 Add or revise content without regenerating unrelated units. · tools/author.js and tests/build.test.js
 - [x] E07 Check for reusable equivalents before writing. · skills/course-builder/SKILL.md and tools/ck.js
 - [x] E08 Repair a broken course using targeted diagnostics. · skills/course-builder/SKILL.md and tools/ck.js
-- [ ] E09 Count available usage without double-counting cached or reasoning tokens.
+- [x] E09 Count available usage without double-counting cached or reasoning tokens. · tools/author.js and tests/build.test.js
 - [ ] E10 Test topic, document and module prompts with a fresh agent.
 
 ## F • Documents — B09, C05

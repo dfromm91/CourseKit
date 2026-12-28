@@ -58,3 +58,13 @@ Declare a source with id guide, title, rights and edition equal to the digest. A
 ## Release
 
 Run check, tests and build as in the [README](../README.md). Review for factual support, incorrect but accepted answers, accessible controls and private data. A build validates before writing and replaces files individually. Remove obsolete packages from staging before distributing. Review the generated HTML and packages before sharing them. The preview server reads the bundle at startup.
+
+## Templates and capability manifests
+
+`node tools/ck.js capabilities` lists trusted implementations, versions and controls. To require a compatible implementation before compilation, add `"requires":{"math.scale":1}` at course level. CK12 identifies a missing or incompatible implementation. Every used implementation is pinned in the package lock automatically.
+
+Set `"templates":{"times":{"type":"math.scale","max":8,"q":"{x} times {y}?","why":"Multiply the factors."}}` at course level. Two compact task entries can then be `[{"id":"small","use":"times"},{"id":"large","use":"times","max":25}]`. Fields are merged in order from course defaults to the named template to the specific task. Templates cannot carry IDs or refer to other templates. CK11 flags bad references. Unused templates stay out of the player.
+
+## One unit at a time
+
+`node tools/ck.js scope courses/academy.json extra > draft.json` exports a scaffold for a new unit. Change extra to make to edit Academy’s existing first unit. Edit only the unit object, then run `node tools/ck.js patch courses/academy.json draft.json next.json`. An existing unit ID replaces that whole unit. A new ID appends a unit. The compiler checks the complete result, increments the version on change and refuses to overwrite an existing destination. Review the diff before adopting the file. See the [builder workflow](../skills/course-builder/SKILL.md).

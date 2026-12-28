@@ -70,3 +70,40 @@ test('standalone player starts, grades the first lesson, restores and unlocks th
  assert.ok(next('main').innerHTML.includes(second.title))
  assert.match(next('main').innerHTML,/Check answer/)
 })
+
+test('scope and patch generate a new unit and revise only that unit',t=>{
+ const {run,get,put}=project(t)
+ const file='courses/academy.json'
+ const initial=JSON.parse(get(file))
+ const patch=JSON.parse(run('scope',file,'practice'))
+ assert.ok(!JSON.stringify(patch).includes(initial.units[0].lessons[0].body))
+ patch.unit.title='Practice'
+ patch.unit.lessons=[{id:'product',goal:'Compute a total',title:'Stacks',body:'Count equal groups.',
+  needs:['final'],tasks:[{id:'count',type:'math.scale',q:'{x} groups of {y}?',max:8,why:'Multiply.'}]}]
+ put('patch.json',JSON.stringify(patch))
+ run('patch',file,'patch.json','next.json')
+ const next=JSON.parse(get('next.json'))
+ assert.deepEqual(next.units.slice(0,-1),initial.units)
+ assert.equal(next.version,initial.version+1)
+ assert.throws(()=>run('patch','next.json','patch.json','stale.json'),/CK13/)
+ const revised=JSON.parse(run('scope','next.json','practice'))
+ revised.unit.title='Review'
+ put('patch.json',JSON.stringify(revised))
+ run('patch','next.json','patch.json','updated.json')
+ assert.deepEqual(JSON.parse(get('updated.json')).units.at(-1),revised.unit)
+ assert.throws(()=>run('patch','next.json','patch.json','updated.json'),/EEXIST/)
+ revised.unit.lessons[0].needs=['oops']
+ put('patch.json',JSON.stringify(revised))
+ assert.throws(()=>run('patch','next.json','patch.json','bad.json'),/CK07/)
+ assert.throws(()=>get('bad.json'),/ENOENT/)
+ run('build','updated.json')
+})
+import {usage} from '../tools/author.js'
+test('inclusive usage totals count cached and reasoning subsets once',()=>{
+ const row={id:'one',input:100,output:50,cached:60,reasoning:25}
+ assert.deepEqual(usage([row,{...row,id:'two'}]),{requests:2,input:200,output:100,cached:120,
+  reasoning:50,uncached:80,total:300})
+ assert.equal(usage([row,{id:'two',input:5,output:8}]).uncached,null)
+ for(const bad of [[row,row],[{...row,input:10}],[{...row,reasoning:70}],[{}],[]])
+   assert.throws(()=>usage(bad),/CK14/)
+})

@@ -1,8 +1,9 @@
+import {scope,applyUnit,usage} from './author.js'
 import {indexSource,search,verifyRefs} from './source.js'
 import {readFileSync as read, writeFileSync as write, readdirSync, mkdirSync, renameSync} from 'node:fs'
 import {createServer} from 'node:http'
 import {compile,readPackage} from '../src/model.js'
-import {registry} from '../src/activities.js'
+import {registry,manifests} from '../src/activities.js'
 
 const load=file=>read(file,'utf8')
 const json=file=>JSON.parse(load(file))
@@ -20,9 +21,15 @@ try {
     if(mods.has(k))throw Error('duplicate module '+k)
     mods.set(k,m)
   }
-  if(cmd==='find')console.log(JSON.stringify(search(indexSource(file),process.argv.slice(4).join(' '))))
+  if(cmd==='scope')console.log(JSON.stringify(scope(json(file),process.argv[4],mods)))
+  else if(cmd==='patch'){
+    const output=applyUnit(json(file),json(process.argv[4]),mods)
+    write(process.argv[5],JSON.stringify(output,null,2)+'\n',{flag:'wx'})
+  }
+  else if(cmd==='usage')console.log(JSON.stringify(usage(json(file))))
+  else if(cmd==='find')console.log(JSON.stringify(search(indexSource(file),process.argv.slice(4).join(' '))))
   else if(cmd==='verify')console.log(verifyRefs(indexSource(file),buildCourse(process.argv[4]),process.argv[5]),'verified lesson references')
-  else if(cmd==='capabilities')console.log(JSON.stringify({types:[...registry.keys()],modules:[...mods.keys()]}))
+  else if(cmd==='capabilities')console.log(JSON.stringify({types:[...registry.keys()],manifests:manifests(),modules:[...mods.keys()]}))
   else if(cmd==='new')write(file,load('examples/minimal.json'),{flag:'wx'})
   else if(cmd==='preview') {
     const html=load('dist/index.html')
@@ -51,7 +58,7 @@ try {
         renameSync('dist/'+f+'.tmp','dist/'+f)
       }
     }
-  } else throw Error('Usage: node tools/ck.js new|check|inspect|build|capabilities|preview|find|verify [path]')
+  } else throw Error('Usage: node tools/ck.js new|check|inspect|build|capabilities|preview|find|verify|scope|patch|usage [path]')
 } catch(e) {
   console.error('CourseKit:',e.message)
   process.exitCode=1

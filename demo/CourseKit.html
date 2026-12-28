@@ -99,11 +99,14 @@ const registry = new Map()
 const isText = s => typeof s === 'string' && !!s.trim() && s.length <= 5000
 const whole = (n, low, high) => Number.isSafeInteger(n) && n >= low && n <= high
 function register(id, descriptor) {
-  guard(/^[a-z][a-z0-9.-]+$/.test(id) && !registry.has(id), 'duplicate/invalid capability')
+  guard(typeof id==='string' && /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)*$/.test(id) && !registry.has(id), 'duplicate/invalid capability')
   const {view, validate, grade, version = 1, generate = a => a} = descriptor
   guard([validate, grade, generate].every(fn => typeof fn === 'function') &&
     isText(view) && whole(version,1,100), 'invalid capability manifest')
   registry.set(id, {view, validate, grade, generate, version})
+}
+function manifests(){
+  return Array.from(registry,([id,{version,view}])=>({id,version,view}))
 }
 function assess(a, value) {
   const {grade} = registry.get(a.type)
@@ -278,7 +281,20 @@ function readPackage(raw) {
   return validateCourse(c)
 }
 function compile(input,modules=new Map()) {
-  const {units,defaults={},...rest}=input
+  const {units,defaults={},templates={},requires={},...rest}=input
+  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+  guard(object(defaults)&&object(templates)&&object(requires),'CK11 invalid authoring options')
+  for(const [name,t] of Object.entries(templates)){
+    guard(validKey(name)&&object(t)&&!('use' in t)&&!('id' in t),'CK11 invalid template '+name)
+  }
+  for(const [name,v] of Object.entries(requires)){
+    guard(registry.has(name)&&registry.get(name).version===v,'CK12 incompatible capability '+name)
+  }
+  function expand({use,...task}){
+    if(use===undefined)return {...defaults,...task}
+    guard(validKey(use)&&Object.hasOwn(templates,use),'CK11 unknown template '+String(use))
+    return {...defaults,...templates[use],...task}
+  }
   guard(sequence(units),'CK03 expected units')
   const lessons=[]
   for(const u of units) {
@@ -286,7 +302,7 @@ function compile(input,modules=new Map()) {
     for(const item of u.lessons) {
       const l=typeof item==='string'?modules.get(item):item
       guard(l&&(typeof item!=='string'||item===l.id+'@'+l.v),'CK10 missing module '+String(item))
-      lessons.push({needs:[],teaches:[l.id],...l,unit:u.id,tasks:l.tasks.map(t=>({...defaults,...t}))})
+      lessons.push({needs:[],teaches:[l.id],...l,unit:u.id,tasks:l.tasks.map(expand)})
     }
   }
   const c=validateCourse({sources:[],...rest,units:units.map(({title,id})=>({title,id})),lessons})
