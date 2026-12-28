@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.private/
+*.pdf
+*.log
+*.progress.json
+.DS_Store
+__pycache__/
