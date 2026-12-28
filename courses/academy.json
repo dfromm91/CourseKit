@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 1,
+  "version": 2,
   "id": "academy",
   "title": "CourseKit Academy",
   "category": "Authoring",
@@ -194,12 +194,27 @@
               "answer": 1,
               "why": "The product is 6. The second choice has index 1.",
               "id": "apply"
+            },
+            {
+              "id": "pin",
+              "type": "text",
+              "q": "A release must keep using revision 1 of groups. Enter the module reference.",
+              "answer": [
+                "groups@1"
+              ],
+              "why": "Pin the exact revision so newer revisions cannot change this release."
             }
           ],
           "needs": [
+            "choices",
             "reuse"
           ],
-          "boss": true
+          "boss": true,
+          "kind": "assessment",
+          "assesses": [
+            "choices",
+            "reuse"
+          ]
         }
       ]
     }

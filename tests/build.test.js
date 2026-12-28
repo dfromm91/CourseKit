@@ -1,3 +1,4 @@
+import '../tools/plugins.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdtempSync,cpSync,rmSync} from 'node:fs'
@@ -10,7 +11,7 @@ import {readPackage} from '../src/model.js'
 function project(t){
  const cwd=mkdtempSync(join(tmpdir(),'coursekit-'))
  t.after(()=>rmSync(cwd,{recursive:true,force:true}))
- for(const f of ['web','src','tools','modules','examples','courses','package.json'])cpSync(f,join(cwd,f),{recursive:true})
+ for(const f of ['plugins','web','src','tools','modules','examples','courses','package.json'])cpSync(f,join(cwd,f),{recursive:true})
  return {run:(...args)=>execFileSync(process.execPath,['tools/ck.js',...args],{cwd,stdio:'pipe'}),
   get:f=>readFileSync(join(cwd,f),'utf8'),put:(f,v)=>writeFileSync(join(cwd,f),v)}
 }
@@ -141,4 +142,45 @@ test('evidence report catches missing and stale references and excludes private 
  l.claims[0].ref='missing'
  put(file,JSON.stringify(c))
  assert.throws(()=>run('build',file),/CK06/)
+})
+
+test('new validator installs through the manifest alone and runs offline',t=>{
+ const {run,get,put}=project(t)
+ const enabled=JSON.parse(get('plugins/enabled.json'))
+ const original=get('tools/ck.js')
+ const course=JSON.parse(get('examples/minimal.json'))
+ const id='text.palindrome'
+ course.requires={[id]:1}
+ const l=course.units[0].lessons[0]
+ l.tasks=[{id:'word',type:id,minimum:5,q:'Enter a palindrome.',why:'Read the same both ways.'}]
+ put('words.json',JSON.stringify(course))
+ put('plugins/'+id+'.js',get('examples/text.palindrome.js'))
+ assert.throws(()=>run('build','words.json'),/CK12/)
+ const pin=(name,v)=>put('plugins/enabled.json',JSON.stringify({...enabled,[name]:v}))
+ pin('../untrusted',1)
+ assert.throws(()=>run('plugins'),/CK15 invalid plugin name/)
+ pin(id,2)
+ assert.throws(()=>run('plugins'),/CK15 plugin identity/)
+ pin(id,1)
+ assert.match(String(run('plugins',id)),/text.palindrome@1 passed/)
+ run('build','words.json')
+ assert.equal(get('tools/ck.js'),original)
+ const pkg=JSON.parse(get('dist/stacks.coursekit'))
+ assert.deepEqual(pkg.lock,{[id]:1})
+ assert.doesNotMatch(get('dist/stacks.coursekit'),/function palindrome/)
+ const script=get('dist/index.html').split('<script type="module">')[1].split('</script>')[0]
+ const nodes=new Map()
+ const el=k=>{
+   if(!nodes.has(k))nodes.set(k,{classList:{add(){}},firstChild:{focus(){}},focus(){},querySelectorAll:()=>[]})
+   return nodes.get(k)
+ }
+ const ctx={document:{querySelector:el,querySelectorAll:()=>[],body:{dataset:{}}},
+   location:{hash:'#course/stacks/count'},window:{addEventListener(){},scrollTo(){}},
+   localStorage:{getItem(){},setItem(){}}}
+ runInNewContext(script,ctx,{timeout:1000})
+ for(const [value,feedback] of [['eye',/longer/],['level',/Correct! \+10 XP/]]){
+   el('#controls').firstChild.value=value
+   el('#exercise').onsubmit({preventDefault(){}})
+   assert.match(el('.feedback').textContent,feedback)
+ }
 })

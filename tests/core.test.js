@@ -1,3 +1,4 @@
+import '../tools/plugins.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -89,7 +90,7 @@ test('all shipped activities accept their reference answers and have resolvable 
       if(l.id==='groups')uses++
       assert.ok(l.ref&&l.locator)
       for(const t of l.tasks){
-        const a=instance(t,1),v=['cloze','text'].includes(t.type)?t.answer[0]:a.answer
+        const a=instance(t,1),v=registry.get(t.type).reference?.(a)??(['cloze','text'].includes(t.type)?t.answer[0]:a.answer)
         assert.ok(assess(a,v).correct,l.id+' '+a.q)
         record(state,l.id+'/'+a.id,true,1)
       }

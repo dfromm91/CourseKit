@@ -1,3 +1,4 @@
+import {bundledPlugins,testPlugins} from './plugins.js'
 import {scope,applyUnit,usage} from './author.js'
 import {indexSource,search,verifyRefs,evidence} from './source.js'
 import {readFileSync as read, writeFileSync as write, readdirSync, mkdirSync, renameSync} from 'node:fs'
@@ -21,7 +22,8 @@ try {
     if(mods.has(k))throw Error('duplicate module '+k)
     mods.set(k,m)
   }
-  if(cmd==='evidence'){
+  if(cmd==='plugins')testPlugins(file)
+  else if(cmd==='evidence'){
     const args=process.argv.slice(4),indexes=new Map()
     if(args.length%2)throw Error('Specify source ID and file in pairs')
     for(let i=0;i<args.length;i+=2)indexes.set(args[i],indexSource(args[i+1]))
@@ -55,18 +57,19 @@ try {
     }
     if(cmd==='build') {
       // Trusted project modules only. Keep imports single-line and named exports.
-      const js=['src/activities.js','src/model.js','web/art.js','web/views.js','web/app.js']
+      const js=['src/activities.js','src/model.js','web/art.js','web/views.js','src/plugins.js']
         .map(f=>load(f).replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n')
+      const player=js+'\n'+bundledPlugins+'\n'+load('web/app.js').replace(/^import .*$/gm,'')
       const payload=JSON.stringify(JSON.stringify(courses)).replaceAll('<','\\u003c')
       const html=load('web/shell.html').replace('/*STYLES*/',()=>load('web/style.css'))
-        .replace('/*APP*/',()=>'const catalog=JSON.parse('+payload+');\n'+js)
+        .replace('/*APP*/',()=>'const catalog=JSON.parse('+payload+');\n'+player)
       mkdirSync('dist',{recursive:true})
       for(const [f,data] of [...courses.map(c=>[c.id+'.coursekit',JSON.stringify(c)]),['index.html',html]]) {
         write('dist/'+f+'.tmp',data)
         renameSync('dist/'+f+'.tmp','dist/'+f)
       }
     }
-  } else throw Error('Usage: node tools/ck.js new|check|inspect|build|capabilities|preview|find|verify|scope|patch|usage|evidence [path]')
+  } else throw Error('Usage: node tools/ck.js new|check|inspect|build|capabilities|preview|find|verify|scope|patch|usage|evidence|plugins [path]')
 } catch(e) {
   console.error('CourseKit:',e.message)
   process.exitCode=1

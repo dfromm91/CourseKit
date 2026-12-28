@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 1,
+  "version": 2,
   "id": "armquest",
   "title": "ArmQuest",
   "category": "Programming",
@@ -182,7 +182,8 @@
           ],
           "needs": [
             "sub"
-          ]
+          ],
+          "kind": "project"
         },
         {
           "id": "memory",
@@ -252,9 +253,15 @@
             }
           ],
           "needs": [
+            "double",
             "memory"
           ],
-          "boss": true
+          "boss": true,
+          "kind": "project",
+          "assesses": [
+            "double",
+            "memory"
+          ]
         }
       ]
     }

@@ -1,3 +1,4 @@
+import '../tools/plugins.js'
 // Measure serialization only. Inference usage requires provider records.
 import {readFileSync} from 'node:fs'
 import {instance} from '../src/activities.js'

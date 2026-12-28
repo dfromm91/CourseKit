@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 1,
+  "version": 2,
   "id": "plant",
   "title": "Plant Powered",
   "category": "Everyday skills",
@@ -153,6 +153,13 @@
               "answer": 3,
               "why": "Six portions need three batches of the original dressing.",
               "id": "try"
+            },
+            {
+              "id": "ratio",
+              "type": "math.fraction",
+              "q": "Write the ratio of lemon juice to tahini as a fraction a/b.",
+              "answer": "1/2",
+              "why": "One tablespoon of lemon juice for two of tahini gives 1/2. Four portions give the equivalent ratio 2/4."
             }
           ],
           "needs": [
@@ -287,11 +294,20 @@
             }
           ],
           "needs": [
+            "scale",
             "basket"
           ],
-          "boss": true
+          "boss": true,
+          "kind": "project",
+          "assesses": [
+            "scale",
+            "basket"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "requires": {
+    "math.fraction": 1
+  }
 }

@@ -2,7 +2,7 @@
 
 **Turn a topic or source document into a course people can practice, share and improve.** CourseKit gives authors a common player, a compact JSON format and a growing set of reusable lessons and exercise types. A learner can download the result and study offline.
 
-[Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
+[Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
 ## Why this project exists
 
@@ -49,7 +49,11 @@ A register exercise should accept different programs that compute the same resul
 | Interactive control | A code editor or quantity selector | An input method shared across courses |
 | Theme | Adventure, Terminal or Academia | A different visual treatment without rewriting lessons |
 
-Today, developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
+**Try the plugins.** Download the [Plugin Lab package](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/plugin-lab.coursekit) and choose **Import course** in the downloaded player. Enter an equivalent fraction or check an incomplete set to see how the validators respond.
+
+**Write your own.** The [plugin tutorial](docs/plugins.md) installs a third validator with one JavaScript file and a manifest entry. The same code runs in the CLI and offline player. Study [math.fraction](plugins/math.fraction.js) for a grading rule that reuses the text input or [sets.intersection](plugins/sets.intersection.js) for a plugin that supplies its own control and partial-credit feedback.
+
+Developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
 
 ### 4. Make source-based courses open to inspection
 

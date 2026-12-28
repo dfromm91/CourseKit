@@ -35,3 +35,57 @@ export const views=new Map([
  }]
 ])
 
+
+export function graphView(edges,highlight=''){
+ const nodes=[...new Set(edges.join(''))].sort()
+ const coords=new Map(nodes.map((v,i)=>{
+  const angle=2*Math.PI*i/nodes.length-Math.PI/2
+  return [v,[125+94*Math.cos(angle),125+94*Math.sin(angle)]]
+ }))
+ const lines=edges.map(e=>{
+  const [x,y]=coords.get(e[0]),[a,b]=coords.get(e[1])
+  const lit=highlight&&e.includes(highlight)
+  return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${lit?'var(--accent)':'var(--tone)'}" stroke-width="${lit?6:2}"/>`
+ }).join('')
+ const labels=nodes.map(v=>{
+  const [x,y]=coords.get(v),on=v===highlight
+  return `<g transform="translate(${x} ${y})"><circle r="18" stroke="var(--accent)" stroke-width="2" fill="${on?'var(--accent)':'var(--sheet)'}"/><text text-anchor="middle" y="6" fill="${on?'var(--on)':'var(--ink)'}">${esc(v)}</text></g>`
+ }).join('')
+ return `<svg role="img" aria-label="Undirected edges ${esc(edges.join(', '))}" viewBox="0 0 250 250">${lines}${labels}</svg>`
+}
+
+export function graphLab(box,edges){
+ const nodes=[...new Set(edges.join(''))].sort()
+ box.innerHTML=`<div class="diagram"></div><div><h3>Explore the graph</h3><p>Pick a vertex to highlight its edges.</p>
+ ${nodes.map(v=>`<button type="button" aria-pressed="false">${esc(v)}</button>`).join(' ')}<output></output></div>`
+ const buttons=box.querySelectorAll('button')
+ box.querySelector('.diagram').innerHTML=graphView(edges)
+ for(const b of buttons)b.onclick=()=>{
+  for(const x of buttons)x.setAttribute('aria-pressed',String(x===b))
+  const v=b.textContent
+  box.querySelector('.diagram').innerHTML=graphView(edges,v)
+  box.querySelector('output').textContent='Touches '+edges.filter(e=>e.includes(v)).join(', ')
+ }
+}
+
+export function arrayLab(box){
+ box.innerHTML=`<div class="diagram"></div><div><h3>Explore equal groups</h3>
+ <label>Groups <input type="range" min="1" max="12" value="3"></label>
+ <label>Items per group <input type="range" min="1" max="12" value="4"></label>
+ <output></output></div>`
+ box.oninput=()=>{
+  const [x,y]=[...box.querySelectorAll('input')].map(el=>Number(el.value))
+  const dots=box.querySelector('.diagram')
+  dots.style.gridTemplateColumns='repeat('+y+',1fr)'
+  dots.innerHTML='<i></i>'.repeat(x*y)
+  box.querySelector('output').textContent=x+' × '+y+' = '+x*y+' items'
+ }
+ box.oninput()
+}
+
+export function traceView(program,start,run){
+ const trace=run(program,start), lines=program.trim().split('\n')
+ return `<div class="trace"><table><caption>Register trace · input ${start}</caption>
+ <thead><tr><th>Instruction</th><th>w0</th><th>w1</th><th>w2</th><th>w3</th></tr></thead><tbody>
+ ${trace.map((values,i)=>`<tr><th scope="row">${esc(lines[i])}</th>${values.map((v,r)=>`<td>${v===(i?trace[i-1][r]:r?0:start)?v:'<strong>'+v+'</strong>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+}

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 1,
+  "version": 2,
   "id": "discrete",
   "title": "Discrete Mathematics",
   "category": "Mathematics",
@@ -167,6 +167,23 @@
               "answer": 2,
               "why": "The common elements are 2 and 4.",
               "id": "try"
+            },
+            {
+              "id": "intersection",
+              "type": "sets.intersection",
+              "q": "Select all members of A ∩ B.",
+              "left": [
+                "1",
+                "2",
+                "4",
+                "5"
+              ],
+              "right": [
+                "2",
+                "3",
+                "4"
+              ],
+              "why": "Both sets contain 2 and 4."
             }
           ],
           "needs": [
@@ -218,7 +235,8 @@
             }
           ],
           "needs": [
-            "groups"
+            "groups",
+            "function"
           ]
         },
         {
@@ -275,14 +293,37 @@
                 "2, 2, 2"
               ],
               "id": "apply"
+            },
+            {
+              "id": "challenge",
+              "type": "choice",
+              "q": "A guide claims that if every trail has three exits, then four trails yield 12 distinct trail–exit pairs. Which situation would be a counterexample to that implication?",
+              "options": [
+                "Every trail has three exits and the count is 12.",
+                "One trail has two exits and the count is 11.",
+                "Every trail has three exits and the count is 11."
+              ],
+              "answer": 2,
+              "why": "A counterexample needs the condition to hold and the conclusion to fail. Multiplication rules this situation out, so the implication holds."
             }
           ],
           "needs": [
-            "graph"
+            "graph",
+            "paths",
+            "implication"
           ],
-          "boss": true
+          "boss": true,
+          "kind": "assessment",
+          "assesses": [
+            "graph",
+            "paths",
+            "implication"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "requires": {
+    "sets.intersection": 1
+  }
 }

@@ -1,0 +1,60 @@
+# Write a CourseKit plugin
+
+Start with a grading rule. If the learner can answer with one number or a short string, reuse the input control. If the interaction itself matters, ship a renderer in the same file. The same plugin runs in validation, practice and the offline player.
+
+## Try the sample
+
+Open [the player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) locally, then use **Import course** to load the downloaded [Plugin Lab package](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/plugin-lab.coursekit). It exercises both examples without any prerequisites. Its [source](../examples/plugin-lab.json) contains only the two activities and metadata.
+
+## Install a third validator
+
+This walkthrough is exercised in [the build tests](../tests/build.test.js). Work in a trusted checkout with Node 22 or newer.
+
+1. Copy [text.palindrome.js](../examples/text.palindrome.js) into `plugins/`. Review the file before enabling it.
+2. Add `"text.palindrome": 1` alongside the existing entries in [enabled.json](../plugins/enabled.json).
+3. Run `node tools/ck.js plugins text.palindrome`, then `node tools/ck.js capabilities`.
+4. Run `node tools/ck.js new words.json`. Edit the lesson title and explanation to teach palindromes. Replace its tasks array with the following activity.
+
+```json
+[{
+  "id": "word",
+  "type": "text.palindrome",
+  "minimum": 5,
+  "q": "Enter a palindrome of at least five letters.",
+  "why": "Reading the letters in reverse gives the same sequence."
+}]
+```
+
+5. Add `"requires":{"text.palindrome":1}` at the root of words.json. Run `node tools/ck.js build words.json` and open dist/index.html. Try `eye`, then `level`. The first response should explain the length constraint. The second earns XP.
+6. Run `npm test`. Rebuild the combined catalog with `npm run build`. Keep words.json outside courses/ unless you intend to include it in the catalog.
+
+## Reuse a control
+
+[math.fraction](../plugins/math.fraction.js) uses the ordinary input renderer. It accepts signed integer fractions up to six digits per component. It validates the course answer before build, checks learner input independently and compares cross products exactly within those bounds. Zero denominators receive a specific hint. Plant Powered uses the same rule to teach ratios.
+
+## Provide a control
+
+[sets.intersection](../plugins/sets.intersection.js) renders checkboxes and computes the correct set from two supplied lists. It accepts any order, awards fractional credit for a proper nonempty subset and flags extraneous selections. Only a full solution earns XP. The same renderer supports math problems and course-planning examples. The current validator requires at least one common member.
+
+## API 1
+
+A plugin file contains one self-contained `export default function` declaration. Put helpers inside the factory and omit top-level imports, surrounding statements and trailing semicolons. The offline builder embeds the same function. It supplies guard(condition, message), whole(number, lower, upper), isText(value) and esc(text). Use esc for HTML text or quoted attributes, or create DOM nodes with textContent. Never interpret course or learner text as code.
+
+| Member | Contract |
+| --- | --- |
+| id, version, summary | A namespaced ID matching the filename and manifest, exact integer version, short description |
+| fields | Extra task properties to distribute. Validate each one. Standard id, type, q, why and cite travel automatically. |
+| validate(task) | Throw on invalid configuration, including bad keys, impossible constraints or unbounded parameters |
+| view or render | Choose an existing view such as input, or implement render(task, box) returning a zero-argument answer reader |
+| grade(task, response) | Return a boolean, a score from 0 to 1, or an object with score and feedback. Reject malformed input. |
+| generate(task, seed) | Optional deterministic overrides for practice variants |
+| reference(task) | Optional function producing a valid response for test coverage when there is no answer field |
+| example | A task fixture, accept and reject arrays, plus invalid overrides that must fail validation |
+
+Run `node tools/ck.js plugins` to exercise every enabled example. Include alternate valid answers, malformed attempts, boundary cases and incorrect configurations. Add project-specific tests for custom controls, accessibility and generated variants. The fixture runner checks seed zero and cannot establish full correctness.
+
+## Trust and compatibility
+
+Enabled plugins run with the privileges of the build process and of the browser player. They are trusted project code. The manifest is a selection mechanism, not a sandbox or a signature. Review all changes before running the CLI on a new checkout. No submitted package can choose a filesystem path or fetch a plugin. Project maintainers choose the enabled implementations. A course can only refer to registered identifiers.
+
+The compiler records the exact activity versions it used. An older player rejects a package with a missing type or mismatched version. Preserve an older player build for incompatible changes. Bump versions when grading semantics or public fields change. One player supports a single implementation per identifier. Never put secrets in a plugin or its test fixtures.

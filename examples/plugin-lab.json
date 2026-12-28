@@ -1,0 +1,22 @@
+{
+  "id":"plugin-lab","version":1,"format":1,"title":"Plugin Lab",
+  "category":"Authoring","theme":"adventure","cover":"chip","minutes":5,
+  "description":"Make a validator work for more than one correct answer. Then explore partial credit.",
+  "level":"Beginner","author":"CourseKit","rights":"Original pilot • license pending",
+  "requires":{"math.fraction":1,"sets.intersection":1},
+  "sources":[{"id":"sdk","title":"CourseKit plugin guide","edition":"API 1","rights":"Project documentation",
+    "url":"https://github.com/dfromm91/CourseKit/blob/main/docs/plugins.md"}],
+  "units":[{"id":"lab","title":"Two approaches to grading","lessons":[
+    {"id":"ratio","title":"Same value, different answer","goal":"Recognize equivalent fractions.",
+     "body":"An exact text check would reject 2/4 when the key says 1/2. This plugin reads two integers and compares products. Try a zero denominator first to see the validator explain the error.",
+     "example":"For a/b and c/d, compare a × d with b × c. Both denominators must be nonzero.",
+     "ref":"sdk","locator":"Reuse a control",
+     "tasks":[{"id":"try","type":"math.fraction","q":"Enter a fraction equivalent to 3/4. Try a different denominator.","answer":"3/4","why":"For example, 6/8 works because 6 × 4 equals 8 × 3."}]},
+    {"id":"overlap","title":"Grade a selection","goal":"Find the features shared by two courses.",
+     "body":"The intersection plugin provides its own checkboxes. It computes the shared items directly from two lists. Try selecting just one shared item and check the feedback before completing the set.",
+     "ref":"sdk","locator":"Provide a control",
+     "tasks":[{"id":"try","type":"sets.intersection","q":"Which features appear in both course plans?",
+       "left":["Projects","Hints","Code editor","Review"],"right":["Review","Hints","Diagrams"],
+       "why":"Both plans include hints and review. An incomplete selection can earn partial credit but full mastery needs both."}]}
+  ]}]
+}

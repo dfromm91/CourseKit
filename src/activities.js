@@ -12,16 +12,19 @@ export function register(id, descriptor) {
     isText(view) && whole(version,1,100), 'invalid capability manifest')
   const fields=descriptor.fields??['answer']
   guard(Array.isArray(fields)&&fields.every(isText),'invalid public fields')
-  registry.set(id, {view, validate, grade, generate, version, fields})
+  registry.set(id, {view, validate, grade, generate, version, fields, summary:descriptor.summary, reference:descriptor.reference})
 }
 export function manifests(){
-  return Array.from(registry,([id,{version,view}])=>({id,version,view}))
+  return Array.from(registry,([id,{version,view,fields,summary}])=>({id,version,view,fields,summary}))
 }
 export function assess(a, value) {
   const {grade} = registry.get(a.type)
-  const score = Number(grade(a,value))
+  const result=grade(a,value)
+  const raw=result?.score??result
+  guard(typeof raw==='boolean'||typeof raw==='number','invalid grade')
+  const score=Number(raw)
   guard(Number.isFinite(score) && score >= 0 && score <= 1, 'invalid grade')
-  return {score, correct:score===1, feedback:a.why}
+  return {score, correct:score===1, feedback:isText(result?.feedback)?result.feedback:a.why}
 }
 export function instance(a, seed=0) {
   guard(whole(seed,0,2147483647), 'bad seed')

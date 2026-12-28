@@ -1,5 +1,5 @@
 import {paint} from './art.js'
-import {esc,views} from './views.js'
+import {esc,views,graphLab,arrayLab,traceView} from './views.js'
 import {registry,instance,assess,machine} from '../src/activities.js'
 import {checkSave,record,status,readPackage} from '../src/model.js'
 const $=sel=>document.querySelector(sel),main=$('main')
@@ -102,13 +102,19 @@ function reference(c,citation,label){
 function lesson(c,l,index){
  if(index===undefined)index=Math.max(0,l.tasks.findIndex(t=>!data(c)[l.id+'/'+t.id]?.passed))
  const t=l.tasks[index],key=l.id+'/'+t.id,state=data(c),a=instance(t,state[key]?.tries||0)
+ const explored=l.graph||a.type==='math.scale'
+ const tested=(l.assesses||[]).map(k=>c.lessons.find(other=>other.teaches.includes(k)).title)
  const claims=(l.claims||[]).map(cl=>'<aside>'+esc(cl.text)+reference(c,cl,'Claim source')+'</aside>').join('')
  main.innerHTML=`<section class="content"><div class="row"><a href="#${path(c)}">← ${esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
- <div class="panel"><div class="eyebrow">${l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
+ <div class="panel"><div class="eyebrow">${l.kind==='project'?'★ Project':l.kind==='assessment'?'★ Assessment':l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
  <h1>${esc(l.title)}</h1><p>${esc(l.body)}</p>${l.example?'<pre>'+esc(l.example)+'</pre>':''}
+ ${explored?'<section class="lab"></section>':''}
+ ${tested.length?'<p><small>Brings together · '+esc(tested.join(' · '))+'</small></p>':''}
  ${claims}${reference(c,l,'Source & reference')}
  <hr><h3>${esc(a.q)}</h3><form id="exercise"><div id="controls"></div>
  <div role="status" class="feedback"></div><div class="actions"><button class="primary">Check answer</button></div></form></div></section>`
+ if(l.graph)graphLab($('.lab'),l.graph)
+ else if(a.type==='math.scale')arrayLab($('.lab'))
  const read=views.get(registry.get(a.type).view)(a,$('#controls'))
  const note=$('.feedback')
  $('#exercise').onsubmit=e=>{
@@ -116,9 +122,18 @@ function lesson(c,l,index){
   try{
    const v=read(), result=assess(a,v), fresh=!state[key]?.passed
    record(state,key,result.correct,Date.now());persist()
-   note.textContent=(result.correct?fresh?'Correct! +10 XP':'Correct!':'Try again.')+' '+a.why
+   note.textContent=(result.correct?fresh?'Correct! +10 XP':'Correct!':'Try again.')+' '+result.feedback
    if(a.cite)note.insertAdjacentHTML('afterend',document.querySelector('#answer-source')?'':'<div id="answer-source">'+reference(c,a.cite,'Answer source')+'</div>')
-   if(a.type==='arm.words')note.textContent+='\n'+a.cases.map(([x,y])=>'Input '+x+' → '+machine(v,x).at(-1)[0]+' (expected '+y+')').join('\n')
+   if(a.type==='arm.words'){
+    let trace=$('#trace')
+    if(!trace){
+     note.insertAdjacentHTML('afterend','<div id="trace"></div>')
+     trace=$('#trace')
+    }
+    const sample=a.cases.find(([x,y])=>machine(v,x).at(-1)[0]!==y)??a.cases.at(-1)
+    trace.innerHTML=traceView(v,sample[0],machine)
+    note.textContent+='\n'+a.cases.map(([x,y])=>'Input '+x+' → '+machine(v,x).at(-1)[0]+' (expected '+y+')').join('\n')
+   }
    if(!result.correct)return
    note.classList.add('good')
    $('#controls').querySelectorAll('input,select,textarea').forEach(n=>n.disabled=true)
@@ -130,7 +145,7 @@ function lesson(c,l,index){
    $('#exercise').onsubmit=e=>e.preventDefault()
    if(next)$('.actions button').onclick=()=>{lesson(c,l,index+1);main.focus();window.scrollTo(0,0)}
    $('.actions').firstChild.focus()
-  }catch(err){note.textContent=err.message}
+  }catch(err){if($('#trace'))$('#trace').replaceChildren();note.textContent=err.message}
  }
 }
 function overview(practice){

@@ -13,7 +13,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 ## B • Format — A02, A05
 - [x] B01 Validate a versioned canonical course model. · src/ and tests/core.test.js
 - [x] B02 Accept compact declarative JSON with no DSL requirement. · src/ and tests/core.test.js
-- [ ] B03 Model units, lessons, objectives, exercises, assessments and projects.
+- [x] B03 Model units, lessons, objectives, exercises, assessments and projects. · tests/views.test.js and courses/
 - [x] B04 Preserve identity across reordering. · src/ and tests/core.test.js
 - [x] B05 Resolve versioned reusable modules in multiple courses. · courses/ and tests/core.test.js
 - [x] B06 Apply defaults and reusable activity templates. · src/model.js and tests/core.test.js
@@ -40,7 +40,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] D04 Dispatch trusted interactive renderers by capability. · web/ and tests/build.test.js
 - [x] D05 Ship choice, multiple select, text, cloze, match, order and number. · courses/ and tests/core.test.js
 - [x] D06 Generate variants with bounded parameters. · src/ and tests/core.test.js
-- [ ] D07 Reuse interactive controls and data visualizations across subjects.
+- [x] D07 Reuse interactive controls and data visualizations across subjects. · tests/views.test.js and courses/
 - [x] D08 Evaluate multiple simultaneous resource constraints. · src/ and tests/core.test.js
 - [x] D09 Document a working extension and conformance test. · README and docs/authoring.md
 - [x] D10 Imported data cannot execute code or resolve arbitrary files. · src/model.js and tests/build.test.js
@@ -71,14 +71,14 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 ## G • Learning — B, C, D
 - [x] G01 Load compiled packages in a responsive player. · web/ and tests/build.test.js
 - [x] G02 Navigate units and available lessons. · web/ and tests/build.test.js
-- [ ] G03 Render explanations, examples, diagrams and exercises.
+- [x] G03 Render explanations, examples, diagrams and exercises. · tests/views.test.js and courses/
 - [x] G04 Route submissions through registered handlers. · web/ and tests/build.test.js
 - [x] G05 Show explanatory feedback and allow retries. · web/ and tests/build.test.js
 - [x] G06 Save attempts and resume by stable ID. · web/ and tests/build.test.js
 - [x] G07 Track first-attempt evidence separately from completions. · web/ and tests/build.test.js
 - [x] G08 Schedule reviews deterministically. · src/ and tests/core.test.js
 - [x] G09 Award XP, milestones and boss clears without blocking retries. · web/ and tests/build.test.js
-- [ ] G10 Assess several earlier objectives together.
+- [x] G10 Assess several earlier objectives together. · tests/views.test.js and courses/
 - [x] G11 Export and restore validated local progress. · web/ and tests/build.test.js
 - [ ] G12 Verify mobile, contrast, keyboard, accessible labels and reduced motion.
 
@@ -94,7 +94,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 
 ## I • Courses — D, E, F, G
 - [ ] I01 Academy learner authors, validates and publishes a course.
-- [ ] I02 ArmQuest covers registers, memory, progressive projects and code validation.
+- [x] I02 ArmQuest covers registers, memory, progressive projects and code validation. · tests/views.test.js and courses/
 - [ ] I03 Discrete math covers logic through graph theory with an independent assessment.
 - [ ] I04 Plant Powered covers nutrition, cooking and a weekly plan with reviewed data.
 - [x] I05 Demonstrate real cross-course lesson or capability reuse. · courses/ and tests/core.test.js

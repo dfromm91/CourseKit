@@ -79,3 +79,16 @@ dialog::backdrop{background:#10231e88}
 @media(max-width:500px){.grid{grid-template-columns:1fr}.grid article{display:grid;grid-template-columns:28% 72%}.grid canvas{height:100%;object-fit:cover}.grid article p{margin-bottom:8px}.grid .btn{margin-top:10px}.hero canvas{right:-55px}.hero p{max-width:140px}.stop{padding:10px}.basket small{display:block}}
 .evidence{overflow-wrap:anywhere;font-size:.93rem}
 .panel aside{background:var(--tint);padding:12px 16px;border-radius:var(--radius);margin:12px 0}
+.lab{display:flex;align-items:center;justify-content:space-evenly;gap:20px;flex-wrap:wrap;background:var(--tint);padding:20px;border-radius:var(--radius);margin-block:16px}
+.lab label,.lab output{display:block;font-size:14px}
+.lab output{font-weight:700;margin-top:12px;color:var(--accent)}
+.lab input{display:block;padding:0;width:100%;accent-color:var(--accent);margin:8px 0}
+.lab button[aria-pressed=true]{color:var(--on);background:var(--accent)}
+.diagram{width:min(100%,204px);display:grid;gap:4px;justify-content:center}
+.diagram i{width:100%;max-width:28px;aspect-ratio:1;background:var(--accent);border-radius:35%;justify-self:center}
+.diagram svg{width:100%;display:block;font-weight:bold}
+.trace{overflow-x:auto;margin:18px 0}
+.trace table{border-collapse:collapse;width:100%;font:14px/1.7 monospace;white-space:nowrap}
+.trace caption{font-weight:bold;text-align:left}
+.trace td,.trace th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.trace strong{background:var(--accent);color:var(--on);padding:3px 6px;border-radius:5px}

@@ -30,17 +30,7 @@ See [groups.json](../modules/groups.json). A module is a lesson with integer v. 
 
 ## Extensions
 
-Add a trusted registration to src/activities.js, then rebuild. Here is an exact string checker that reuses the input renderer.
-
-```js
-register('demo.same', {
-  view: 'input', version: 1,
-  validate: a => guard(isText(a.answer), 'expected a string'),
-  grade: (a, value) => a.answer === value
-})
-```
-
-Use a distinct name if retaining the test-only demo.same fixture in tests/core.test.js. The external capability test exercises validation, compilation and grading. An optional generate(task, seed) returns task overrides. Grade returns a boolean or a number between zero and one. Only full credit completes an activity. For a new control add a views entry in web/views.js returning a function that reads the learner's answer. Escape all displayed data. Never run imported code.
+Use the [plugin author guide](plugins.md) to add a trusted grader, reuse an existing view or supply a custom renderer. The walkthrough installs a palindrome validator without editing core files.
 
 ## Documents
 
@@ -74,3 +64,9 @@ Set `"templates":{"times":{"type":"math.scale","max":8,"q":"{x} times {y}?","why
 Try `node tools/ck.js evidence examples/packing.json guide examples/packing.txt`. The [example](../examples/packing.json) references the objective with lesson ref and locator, displays individual claims in the claims array and links a task's cite after submission. Add source ID and local filename pairs for other indexes. The command emits a row per objective, explicit claim and answer. An unavailable index is unchecked. Missing, stale, unchecked or invalid evidence returns exit 2. A malformed course, including an undeclared source ID, fails compilation with exit 1. A verified locator establishes that the passage exists. Human review must establish support. Prose outside the claims array is not automatically fact-checked.
 
 Builds project author data onto a list of public fields. A custom trusted capability must declare a fields array for any extra serialized properties besides id, type, q, why and cite. The default is ["answer"]. Validate every declared field. Keep excerpts and private data out of all public fields, including feedback, metadata and links. The compiler cannot detect a secret pasted into a lesson. Keep draft inputs outside courses/ and distribute only reviewed artifacts.
+
+## Diagrams and capstones
+
+Add `"graph":["AB","AC","BC","CD"]` to a lesson for an interactive undirected graph. Use distinct edges, uppercase single-letter vertices and up to twelve vertices. Equal-group sliders accompany math.scale tasks. Program submissions in arm.words show an instruction trace for a failing case or the last passing case.
+
+A lesson can have kind lesson, assessment or project. Use assesses to list earlier competencies that a challenge tests. Include those competencies in needs and use tasks that exercise them together. See the final packet project in [ArmQuest](../courses/armquest.json). The player shows prior lesson names and requires all tasks for completion.
