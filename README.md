@@ -133,4 +133,6 @@ Read the [author and extension guide](docs/authoring.md) for the format, PDF wor
 
 ## Build in public
 
+See [contribution and release steps](CONTRIBUTING.md), [the changelog](CHANGELOG.md) and [feedback templates](https://github.com/dfromm91/CourseKit/issues/new/choose). Run `npm run release:check` to confirm your checkout reproduces the demo and its dependency manifest.
+
 The checklist identifies work and evidence. To report a problem, open an issue with your browser or Node version, a minimal reproducible input, expected result and actual result. Remove private sources, usage logs and learner records. Discuss proposed changes before submitting. Read the [ArmQuest audit and architecture decisions](docs/architecture.md). Follow [AGENTS.md](AGENTS.md) for verification. No license has been selected.

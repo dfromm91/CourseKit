@@ -10,6 +10,8 @@
     "check": "node tools/ck.js check",
     "preview": "node tools/ck.js preview",
     "plugins": "node tools/ck.js plugins",
+    "release:check": "node tools/release.js",
+    "release:refresh": "node tools/release.js --refresh",
     "bench": "node benchmarks/measure.js"
   }
 }

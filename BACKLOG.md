@@ -107,9 +107,9 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] J04 Give each course a stable landing route. · web/ and tests/build.test.js
 - [x] J05 Launch directly in a browser without an account. · web/ and tests/build.test.js
 - [x] J06 Download and reopen portable packages. · web/ and tests/build.test.js
-- [ ] J07 Document GitHub release and submission steps.
+- [x] J07 Document GitHub release and submission steps. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
 - [ ] J08 Validate community submissions in CI.
-- [ ] J09 Pin releases to locked dependencies.
+- [x] J09 Pin releases to locked dependencies. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
 - [ ] J10 Document and test independent static hosting.
 
 ## K • Efficiency research — establish fixtures early, measure after I
@@ -133,8 +133,8 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [ ] L06 Run keyboard and accessibility regression checks.
 - [x] L07 Run fixtures against all shipped course definitions. · courses/ and tests/core.test.js
 - [x] L08 Document setup, authoring, extension, contribution and distribution. · README and docs/authoring.md
-- [ ] L09 Version, changelog and reproduce release artifacts.
-- [ ] L10 Provide feedback channels and beta issue templates.
+- [x] L09 Version, changelog and reproduce release artifacts. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
+- [x] L10 Provide feedback channels and beta issue templates. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
 
 ## Deferred • outside the MVP
 

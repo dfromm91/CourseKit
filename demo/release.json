@@ -1,0 +1,69 @@
+{
+  "release": "0.1.0-alpha.2",
+  "plugins": {
+    "math.fraction": {
+      "version": 1,
+      "sha256": "eaae4822056a313b54ba4071daa0a99e96bd1f337c3f6b4f0db8ebe214701c87"
+    },
+    "sets.intersection": {
+      "version": 1,
+      "sha256": "76bfe85aaf4988a2c9e9c3001371335d8f0eefca39c19e392138f6bb3faea27f"
+    }
+  },
+  "modules": {
+    "groups@1": "69ba3ae23780633cb7a32a306204d9c2ac2628098a2ebe11ca42531d2e2e1a10"
+  },
+  "courses": {
+    "academy": {
+      "version": 2,
+      "lock": {
+        "choice": 1,
+        "cloze": 1,
+        "math.scale": 1,
+        "number": 1,
+        "order": 1,
+        "text": 1
+      },
+      "sha256": "4f7b1196c3932d665e9d14b19c05bb64d76178649187404bf61ddcc76edcf4c7"
+    },
+    "armquest": {
+      "version": 2,
+      "lock": {
+        "arm.words": 1,
+        "number": 1
+      },
+      "sha256": "20e2db403ccc523fe87c208cbad92d2016bfbcb58386a7fde957a9ac54cb9415"
+    },
+    "discrete": {
+      "version": 2,
+      "lock": {
+        "choice": 1,
+        "math.scale": 1,
+        "multi": 1,
+        "number": 1,
+        "sets.intersection": 1
+      },
+      "sha256": "08f240130a4050f08616fde79d2e6e2acd33315fb713cbf0656e2a1e0c100260"
+    },
+    "plant": {
+      "version": 2,
+      "lock": {
+        "choice": 1,
+        "math.fraction": 1,
+        "math.scale": 1,
+        "number": 1,
+        "plan.basket": 1
+      },
+      "sha256": "6280144c73b3f6e32116924bac511bc3d5d1335ee63ad1667b2a4342c8a53b74"
+    },
+    "plugin-lab": {
+      "version": 1,
+      "lock": {
+        "math.fraction": 1,
+        "sets.intersection": 1
+      },
+      "sha256": "3e2f9327e06f88c7252b4e5127232c9b70b19a4315460b2fbd98ac3e9939ebc7"
+    }
+  },
+  "player": "1cd1f61c83ae72b6d40f98f6f36cc2ac3b3e2e28dbbe6c2d3dcffdd30a191b9e"
+}
