@@ -1,0 +1,12 @@
+{
+  "format":1,"version":1,"id":"stacks","title":"Stacks","category":"Math",
+  "description":"Practice multiplication.","minutes":2,"level":"Beginner",
+  "author":"CourseKit","rights":"Undecided",
+  "units":[{"id":"one","title":"Equal groups","lessons":[{
+    "id":"count","title":"Count blocks","goal":"Multiply two whole numbers.",
+    "body":"Multiply the number of stacks by the number in each stack.",
+    "tasks":[{"id":"blocks","type":"math.scale","max":12,
+      "q":"{x} stacks of {y} blocks. How many blocks?",
+      "why":"Use one factor for each dimension."}]
+  }]}]
+}

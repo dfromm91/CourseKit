@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "academy",
+  "title": "CourseKit Academy",
+  "category": "Authoring",
+  "description": "Turn an idea into a playable course, one reusable lesson at a time.",
+  "level": "Beginner",
+  "minutes": 24,
+  "author": "CourseKit",
+  "rights": "Original pilot • license pending",
+  "cover": "castle",
+  "theme": "adventure",
+  "sources": [
+    {
+      "id": "kit",
+      "title": "CourseKit author guide",
+      "edition": "Format 1",
+      "rights": "Project documentation"
+    }
+  ],
+  "units": [
+    {
+      "id": "make",
+      "title": "From idea to lesson",
+      "lessons": [
+        {
+          "id": "goal",
+          "title": "Make it observable",
+          "goal": "Choose an outcome you can actually test.",
+          "body": "Start with the decision your learner will make. A useful goal names an action and the evidence you expect. A quiz that only checks vocabulary cannot establish that someone can design a project.",
+          "example": "Vague → Understand course files.\nObservable → Repair a broken course reference and pass validation.",
+          "ref": "kit",
+          "locator": "Plan the outcome",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "Which assessment tests the ability to repair a lesson?",
+              "answer": 1,
+              "why": "Repairing an actual key produces evidence of the intended action.",
+              "options": [
+                "Define JSON",
+                "Fix an invalid answer key in a supplied file",
+                "Name two plugins"
+              ],
+              "id": "try"
+            }
+          ]
+        },
+        {
+          "id": "identity",
+          "title": "Stable identities",
+          "goal": "Keep progress when lessons move.",
+          "body": "A title is for people. An ID lets software match a lesson across edits. Preserve the ID for wording fixes. Give a materially different assessment a new task ID.",
+          "example": "{\"id\":\"count\",\"title\":\"Counting outcomes\"}",
+          "ref": "kit",
+          "locator": "Identity",
+          "tasks": [
+            {
+              "type": "cloze",
+              "q": "Fill the blank. When changing only a title, preserve the lesson ___.",
+              "answer": [
+                "id",
+                "identifier"
+              ],
+              "why": "Progress uses stable IDs. Positions change when lessons move.",
+              "id": "try"
+            },
+            {
+              "type": "choice",
+              "q": "You replace a spelling task with a proof. What should change?",
+              "answer": 0,
+              "why": "A new task needs its own evidence.",
+              "options": [
+                "The task ID",
+                "Only the theme",
+                "Only the course title"
+              ],
+              "id": "apply"
+            }
+          ],
+          "needs": [
+            "goal"
+          ]
+        },
+        {
+          "id": "choices",
+          "title": "Write an answer key",
+          "goal": "Check a zero-based choice index.",
+          "body": "List plausible mistakes alongside the correct answer and explain the underlying reasoning. CourseKit starts counting options at zero.",
+          "example": "{\"type\":\"choice\",\"options\":[\"6\",\"8\",\"10\"],\"answer\":1}\nThe second option is correct.",
+          "ref": "kit",
+          "locator": "Activities",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "For options [3, 5, 7], which index points to 7?",
+              "answer": 2,
+              "why": "The first option is 0, the second 1, and the third 2.",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "identity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Reuse and release",
+      "lessons": [
+        {
+          "id": "generate",
+          "title": "One family, many questions",
+          "goal": "Decide when a generator fits.",
+          "body": "A generator makes fresh instances from a compact definition. Use one when the rule stays constant across inputs. For questions about intent or interpretation, write each example and rationale with care.",
+          "example": "math.scale replaces {x} and {y} with bounded whole numbers and checks their product.",
+          "ref": "kit",
+          "locator": "Activities",
+          "tasks": [
+            {
+              "type": "math.scale",
+              "max": 12,
+              "q": "Try it. If {x} units each contain {y} lessons, how many lessons are there?",
+              "why": "Multiply the number of groups by the amount per group.",
+              "id": "try"
+            },
+            {
+              "type": "choice",
+              "q": "Which prompt fits this same generator?",
+              "answer": 2,
+              "why": "Equal groups use a product.",
+              "options": [
+                "Explain why a proof fails",
+                "Sort a list of dates",
+                "Find the number of objects in equal boxes"
+              ],
+              "id": "apply"
+            }
+          ],
+          "needs": [
+            "choices"
+          ]
+        },
+        {
+          "id": "reuse",
+          "title": "Share a lesson",
+          "goal": "Pin a reusable module.",
+          "body": "Insert a versioned reference in a unit. The compiler includes the lesson in the resulting package so it can travel without its source folder.",
+          "example": "\"lessons\": [\"groups@1\"]",
+          "ref": "kit",
+          "locator": "Modules",
+          "tasks": [
+            {
+              "type": "text",
+              "q": "Type the import for version 1 of groups.",
+              "answer": [
+                "groups@1"
+              ],
+              "why": "The number after @ pins the module revision.",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "generate"
+          ]
+        },
+        {
+          "id": "final",
+          "title": "Ship a tiny lesson",
+          "goal": "Sequence a release and catch a grading error.",
+          "body": "A release needs both structural checks and subject review. Use the included minimal example to try the whole workflow locally. Public release is a separate decision.",
+          "example": "node tools/ck.js new demo.json\nnode tools/ck.js check demo.json\nnode tools/ck.js build demo.json",
+          "ref": "kit",
+          "locator": "Release",
+          "tasks": [
+            {
+              "type": "order",
+              "q": "Arrange a reviewable release.",
+              "answer": [
+                "Choose a learning goal",
+                "Write a task and answer key",
+                "Validate the file",
+                "Review a playable build",
+                "Release the reviewed version"
+              ],
+              "why": "Validate the file before trial use. Review the playable result before sharing.",
+              "id": "try"
+            },
+            {
+              "type": "number",
+              "q": "Your demo asks 2 × 3 and lists [4, 6, 8]. Enter the correct answer index.",
+              "answer": 1,
+              "why": "The product is 6. The second choice has index 1.",
+              "id": "apply"
+            }
+          ],
+          "needs": [
+            "reuse"
+          ],
+          "boss": true
+        }
+      ]
+    }
+  ]
+}

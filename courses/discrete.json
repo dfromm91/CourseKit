@@ -1,0 +1,288 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "discrete",
+  "title": "Discrete Mathematics",
+  "category": "Mathematics",
+  "description": "Build arguments with logic, sets, counting and small graphs.",
+  "level": "Beginner",
+  "minutes": 36,
+  "author": "CourseKit",
+  "rights": "Original pilot • license pending",
+  "cover": "geometry",
+  "theme": "academia",
+  "sources": [
+    {
+      "id": "logic",
+      "title": "Discrete Mathematics • Propositional logic",
+      "edition": "3rd edition",
+      "rights": "Reference only",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_propositional.html"
+    },
+    {
+      "id": "sets",
+      "title": "Discrete Mathematics • Sets",
+      "edition": "3rd edition",
+      "rights": "Reference only",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_intro-sets.html"
+    },
+    {
+      "id": "func",
+      "title": "Discrete Mathematics • Functions",
+      "edition": "3rd edition",
+      "rights": "Reference only",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_intro-functions.html"
+    },
+    {
+      "id": "graph",
+      "title": "Discrete Mathematics • Graphs",
+      "edition": "3rd edition",
+      "rights": "Reference only",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html"
+    },
+    {
+      "id": "count",
+      "title": "Discrete Mathematics • Counting",
+      "edition": "3rd edition",
+      "rights": "Reference only",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_counting-addmult.html"
+    },
+    {
+      "id": "groups",
+      "title": "Equal groups • worked derivation",
+      "edition": "Module v1",
+      "rights": "Original example"
+    }
+  ],
+  "units": [
+    {
+      "id": "logic",
+      "title": "Reason with statements",
+      "lessons": [
+        {
+          "id": "implication",
+          "title": "When does a promise fail?",
+          "goal": "Evaluate a conditional with a false premise.",
+          "body": "P → Q rules out exactly one case. P happens and Q fails. If P is false, the conditional is true even when Q is false. This is the case called vacuous truth.",
+          "example": "P    Q    P → Q\nT    T      T\nT    F      F\nF    T      T\nF    F      T",
+          "ref": "logic",
+          "locator": "Implication and truth tables",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "If 3 is even, then 9 is even. Evaluate this material implication.",
+              "answer": 0,
+              "why": "Both claims are false. Only a true premise followed by a false conclusion would break the implication.",
+              "options": [
+                "True",
+                "False",
+                "Undefined"
+              ],
+              "id": "try"
+            },
+            {
+              "type": "multi",
+              "q": "Select every row where P → Q is true.",
+              "answer": [
+                0,
+                2,
+                3
+              ],
+              "why": "All rows except true followed by false.",
+              "options": [
+                "T, T",
+                "T, F",
+                "F, T",
+                "F, F"
+              ],
+              "id": "apply"
+            }
+          ]
+        },
+        {
+          "id": "equivalence",
+          "title": "Switch the viewpoint",
+          "goal": "Recognize the contrapositive.",
+          "body": "P → Q and ¬Q → ¬P fail on exactly the same row. Reversing the arrow alone gives the converse, which may be false.",
+          "example": "If a number is divisible by four, it is even.\nIf a number is odd, it cannot be divisible by four.",
+          "ref": "logic",
+          "locator": "Logical equivalence",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "Which is equivalent to P → Q?",
+              "answer": 1,
+              "why": "Either P is false or Q holds. This excludes only T, F.",
+              "options": [
+                "Q → P",
+                "¬P ∨ Q",
+                "P ∧ Q"
+              ],
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "implication"
+          ]
+        },
+        {
+          "id": "proof",
+          "title": "Break a universal claim",
+          "goal": "Give a counterexample to a universal statement.",
+          "body": "For all means there can be no exceptions. One counterexample proves the universal claim false. To refute “every member is even,” find one odd member.",
+          "example": "In {2, 4, 7}, the witness 7 defeats the claim.",
+          "ref": "logic",
+          "locator": "Implication • worked counterexample",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "Find the counterexample to “every even member of {3, 4, 6, 8} is divisible by 4.”",
+              "answer": 6,
+              "why": "6 is even and leaves a remainder of 2 on division by 4.",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "equivalence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structures",
+      "title": "Sets, functions and graphs",
+      "lessons": [
+        {
+          "id": "sets",
+          "title": "Count distinct objects",
+          "goal": "Identify the intersection of two sets.",
+          "body": "Repeated entries do not add members to a set. The intersection keeps only elements present in both sets.",
+          "example": "{1, 1, 2} ∩ {2, 3} = {2}",
+          "ref": "sets",
+          "locator": "Set operations",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "How many elements belong to both {1, 2, 4, 5} and {2, 3, 4}?",
+              "answer": 2,
+              "why": "The common elements are 2 and 4.",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "proof"
+          ]
+        },
+        {
+          "id": "function",
+          "title": "One output per input",
+          "goal": "Decide whether a relation defines a function.",
+          "body": "A relation can be described by input-output pairs. A function on a specified domain assigns exactly one output to every input. Different inputs may share an output.",
+          "example": "{(1,a), (2,a)} defines a function on {1,2}.",
+          "ref": "func",
+          "locator": "Function definition",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "Which relation defines a function on {1,2}?",
+              "answer": 2,
+              "why": "Only the last one covers each input exactly once.",
+              "options": [
+                "{(1,a), (1,b)}",
+                "{(2,b)}",
+                "{(1,a), (2,b)}"
+              ],
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "sets"
+          ]
+        },
+        "groups@1",
+        {
+          "id": "paths",
+          "title": "Count routes",
+          "goal": "Use the product rule.",
+          "body": "When each first choice has the same number of possible second choices, multiply the two counts. Check this condition before using the rule.",
+          "example": "Three trails, each with two exits, give six distinct routes.",
+          "ref": "count",
+          "locator": "Multiplicative principle",
+          "tasks": [
+            {
+              "type": "math.scale",
+              "max": 12,
+              "q": "Each of {x} trails has {y} exits. How many routes?",
+              "why": "Multiply the number of groups by the amount per group.",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "groups"
+          ]
+        },
+        {
+          "id": "graph",
+          "title": "Follow an edge",
+          "goal": "Compute degree in a simple undirected graph.",
+          "body": "Each edge joins two vertices. The degree counts edges incident to the vertex. Here the graph has no loops or repeated edges.",
+          "example": "Edges AB, AC, BC and CD form a triangle with a tail.",
+          "ref": "graph",
+          "locator": "Vertices, edges and degree",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "What is the degree of C?",
+              "answer": 3,
+              "why": "AC, BC and CD each touch C.",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "paths"
+          ],
+          "graph": [
+            "AB",
+            "AC",
+            "BC",
+            "CD"
+          ]
+        },
+        {
+          "id": "final",
+          "title": "Every edge counts twice",
+          "goal": "Use a counting argument to test a graph claim.",
+          "body": "When you add all degrees, each edge contributes once at each endpoint. The total must be even. This gives a necessary test before you draw anything.",
+          "example": "Degrees 1, 1, 2 sum to 4, matching two edges.",
+          "ref": "graph",
+          "locator": "Degrees • double counting",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "A graph has 7 edges. What is the sum of its degrees?",
+              "answer": 14,
+              "why": "Each edge contributes two.",
+              "id": "try"
+            },
+            {
+              "type": "choice",
+              "q": "Which list fails the even-sum test?",
+              "answer": 0,
+              "why": "The sum 5 is odd. A single failed necessary condition rules it out.",
+              "options": [
+                "1, 2, 2",
+                "1, 1, 2",
+                "2, 2, 2"
+              ],
+              "id": "apply"
+            }
+          ],
+          "needs": [
+            "graph"
+          ],
+          "boss": true
+        }
+      ]
+    }
+  ]
+}

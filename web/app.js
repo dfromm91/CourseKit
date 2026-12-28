@@ -1,0 +1,156 @@
+import {paint} from './art.js'
+import {esc,views} from './views.js'
+import {registry,instance,assess,machine} from '../src/activities.js'
+import {checkSave,record,status,readPackage} from '../src/model.js'
+const $=sel=>document.querySelector(sel),main=$('main')
+const button=(href,label)=>`<a class="btn primary" href="#${href}">${esc(label)} <span class="arrow">→</span></a>`
+const art=name=>`<canvas aria-hidden="true" data-art="${esc(name)}"></canvas>`
+let store={},theme='auto',category='All courses',query=''
+function warn(){ $('#storage').textContent='Storage unavailable. Save a progress file before closing.' }
+try {
+ store=checkSave(JSON.parse(localStorage.getItem('ck.progress.1')||'{}'))
+ theme=localStorage.getItem('ck.theme')||theme
+}catch{warn()}
+function persist(){
+ try{localStorage.setItem('ck.progress.1',JSON.stringify(store));localStorage.setItem('ck.theme',theme)}catch{warn()}
+ points()
+}
+function points(){
+ const count=Object.values(store).flatMap(s=>Object.values(s)).filter(a=>a.passed).length
+ $('#points').innerHTML='<span class="bolt">⚡</span> '+count*10+' XP'
+}
+const data=c=>store[c.id]??={}
+const path=(c,l)=>'course/'+c.id+(l?'/'+l.id:'')
+function download(filename,obj) {
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
+ a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function upload(progress){
+ const file=$('#upload')
+ file.value=''
+ file.accept=progress?'.json':'.coursekit,.json'
+ file.onchange=async()=>{
+  try{
+   const f=file.files[0]
+   if(!f)return
+   if(f.size>2e6)throw Error('File too large.')
+   const raw=await f.text()
+   if(progress){
+    const recovered=checkSave(JSON.parse(raw))
+    if(!confirm('Replace current progress with this backup?'))return
+    store=recovered;persist();$('dialog').close();render()
+   }else{
+    const c=readPackage(raw)
+    if(catalog.some(x=>x.id===c.id))throw Error('This course ID is already in your library.')
+    catalog.push(c);category='All courses';query='';location.hash=path(c)
+   }
+  }catch(e){alert('Import failed. '+e.message)}
+ }
+ file.click()
+}
+$('#theme').value=theme
+$('#theme').onchange=e=>{theme=e.target.value;persist();render()}
+$('#settings').onclick=()=>$('dialog').showModal()
+$('#backup').onclick=()=>download('coursekit.progress.json',store)
+$('#restore').onclick=()=>upload(true)
+function draw(){main.querySelectorAll('canvas').forEach(paint)}
+function card(c,detail=false){
+ const st=status(c,data(c))
+ return `<article>${art(c.cover)}<div class="pad"><div class="eyebrow">${esc(c.category)}</div>
+ <h2>${esc(c.title)}</h2><p>${esc(c.description)}</p>
+ <small>${c.lessons.length} lessons  ·  ~${c.minutes} min</small>
+ ${st.done.size?`<progress aria-label="Lessons complete" max="${c.lessons.length}" value="${st.done.size}"></progress><small>${st.done.size} completed</small>`:''}
+ ${detail?button(path(c,st.next||c.lessons[0]),st.next?st.done.size?'Continue':'Start course':'Replay course'):
+ button(path(c),st.done.size?'View progress':'View course')}</div></article>`
+}
+function library(){
+ const categories=['All courses',...new Set(catalog.map(c=>c.category))]
+ main.innerHTML=`<section class="hero">${art('header')}<div><h1>Course library</h1><p>${catalog.length} courses &nbsp;·&nbsp; ${catalog.reduce((n,c)=>n+c.lessons.length,0)} lessons</p></div></section>
+ <div class="filters">${categories.map(s=>`<button class="${category===s?'active':''}" aria-pressed="${category===s}">${esc(s)}</button>`).join('')}<input type="search" placeholder="Search courses…" aria-label="Search courses" value="${esc(query)}"></div>
+ <div class="grid"></div><div class="row foot"><small>CourseKit · Local preview</small><button id="open">＋ Import course</button></div>`
+ function filter(){
+  $('.grid').innerHTML=catalog.filter(c=>(category==='All courses'||c.category===category)&&
+    [c.title,c.category,c.description].join(' ').toLowerCase().includes(query.toLowerCase())).map(c=>card(c)).join('')||'<p>No matches. Try a different search or category.</p>'
+  draw()
+ }
+ main.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{category=b.textContent;library()})
+ $('.filters input').oninput=e=>{query=e.target.value;filter()}
+ $('#open').onclick=()=>upload(false)
+ filter()
+}
+function landing(c){
+ const st=status(c,data(c))
+ main.innerHTML=`<div class="cols"><div>${card(c,true)}
+ <p><small>${esc(c.level)} · No prior study required<br>${esc(c.author)} · v${c.version}<br>${esc(c.rights)}</small></p>
+ <button id="save">↓ Download course</button></div><section>
+ <a href="#library">← Library</a><h1 class="unit">Learning path</h1>
+ ${c.units.map(u=>`<h3 class="unit">${esc(u.title)}</h3>${c.lessons.filter(l=>l.unit===u.id).map(l=>{
+ const open=st.available(l)
+ const label=`<span class="node">${st.done.has(l.id)?'✓':l.boss?'★':c.lessons.indexOf(l)+1}</span><span>${esc(l.title)}<small>${esc(l.goal)}</small></span>${open?'→':'Locked'}`
+ return open?`<a class="stop" href="#${path(c,l)}">${label}</a>`:`<button class="stop" disabled>${label}</button>`
+ }).join('')}`).join('')}</section></div>`
+ $('#save').onclick=()=>download(c.id+'.coursekit',c)
+ draw()
+}
+function lesson(c,l,index){
+ if(index===undefined)index=Math.max(0,l.tasks.findIndex(t=>!data(c)[l.id+'/'+t.id]?.passed))
+ const t=l.tasks[index],key=l.id+'/'+t.id,state=data(c),a=instance(t,state[key]?.tries||0)
+ const src=c.sources.find(s=>s.id===l.ref)
+ main.innerHTML=`<section class="content"><div class="row"><a href="#${path(c)}">← ${esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
+ <div class="panel"><div class="eyebrow">${l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
+ <h1>${esc(l.title)}</h1><p>${esc(l.body)}</p>${l.example?'<pre>'+esc(l.example)+'</pre>':''}
+ ${src?`<details><summary>Source &amp; reference</summary><p>${src.url?`<a target="_blank" rel="noreferrer" href="${esc(src.url)}">${esc(src.title)} ↗</a>`:esc(src.title)}<br>${esc(l.locator)} · ${esc(src.edition)}<br>${esc(src.rights)}</p></details>`:''}
+ <hr><h3>${esc(a.q)}</h3><form id="exercise"><div id="controls"></div>
+ <div role="status" class="feedback"></div><div class="actions"><button class="primary">Check answer</button></div></form></div></section>`
+ const read=views.get(registry.get(a.type).view)(a,$('#controls'))
+ const note=$('.feedback')
+ $('#exercise').onsubmit=e=>{
+  e.preventDefault()
+  try{
+   const v=read(), result=assess(a,v), fresh=!state[key]?.passed
+   record(state,key,result.correct,Date.now());persist()
+   note.textContent=(result.correct?fresh?'Correct! +10 XP':'Correct!':'Try again.')+' '+a.why
+   if(a.type==='arm.words')note.textContent+='\n'+a.cases.map(([x,y])=>'Input '+x+' → '+machine(v,x).at(-1)[0]+' (expected '+y+')').join('\n')
+   if(!result.correct)return
+   note.classList.add('good')
+   $('#controls').querySelectorAll('input,select,textarea').forEach(n=>n.disabled=true)
+   const st=status(c,state)
+   const next=index+1<l.tasks.length
+   if(!next&&!st.next)note.textContent+='\n★ Course complete! You earned the '+c.title+' badge.'
+   $('.actions').innerHTML=next?'<button type="button" class="primary">Continue →</button>':
+     button(path(c,st.next),st.next?'Next lesson':'See progress')+'<a href="#library">Library</a>'
+   $('#exercise').onsubmit=e=>e.preventDefault()
+   if(next)$('.actions button').onclick=()=>{lesson(c,l,index+1);main.focus();window.scrollTo(0,0)}
+   $('.actions').firstChild.focus()
+  }catch(err){note.textContent=err.message}
+ }
+}
+function overview(practice){
+ main.innerHTML=`<section class="content"><h1>${practice?'Practice':'Your progress'}</h1><p>${practice?'Due reviews appear first. Replay any lesson you’ve tried.':'First attempts measure recall. XP counts each solved activity once.'}</p><div id="list"></div></section>`
+ const reviews=[]
+ for(const c of catalog){
+  const state=data(c),st=status(c,state),records=Object.values(state)
+  if(!practice)$('#list').insertAdjacentHTML('beforeend',`<a class="stop" href="#${path(c)}"><span class="node">${!st.next?'★':st.done.size}</span><span>${esc(c.title)}<small>${st.done.size} of ${c.lessons.length} lessons · ${records.filter(x=>x.first).length} / ${records.length} correct on first try</small></span>→</a>`)
+  for(const l of c.lessons){
+   const due=Math.min(...l.tasks.map(t=>state[l.id+'/'+t.id]?.due??Infinity))
+   if(Number.isFinite(due))reviews.push({c,l,due})
+  }
+ }
+ if(practice)$('#list').innerHTML=reviews.sort((a,b)=>a.due-b.due).map(({c,l,due})=>`<a class="stop" href="#${path(c,l)}"><span>${esc(l.title)}<small>${esc(c.title)} · ${due<=Date.now()?'Due now':'Review '+new Date(due).toLocaleDateString()}</small></span>→</a>`).join('')||'Start a lesson to build your review queue. '+button('library','Find a course')
+}
+function render(){
+ const [page,id,lid]=location.hash.slice(1).split('/')
+ const c=page==='course'&&catalog.find(x=>x.id===id)
+ const l=c&&c.lessons.find(x=>x.id===lid)
+ document.body.dataset.theme=theme==='auto'?(c?.theme||'adventure'):theme
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(c?'library':page||'library')))
+ points()
+ if(l&&status(c,data(c)).available(l))lesson(c,l)
+ else if(c)landing(c)
+ else if(['progress','practice'].includes(page))overview(page==='practice')
+ else library()
+ main.focus();window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',render)
+render()

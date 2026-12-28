@@ -1,0 +1,19 @@
+{
+  "id": "groups",
+  "v": 1,
+  "title": "Think in equal groups",
+  "goal": "Find a total from equal groups.",
+  "body": "A product counts repeated equal groups. Write the number of groups first and the amount in one group second. Check that each group has the same size.",
+  "example": "3 groups of 4 = 4 + 4 + 4 = 12",
+  "ref": "groups",
+  "locator": "Repeated addition example",
+  "tasks": [
+    {
+      "id": "product",
+      "type": "math.scale",
+      "max": 12,
+      "q": "There are {x} groups of {y} objects. How many altogether?",
+      "why": "Multiply the number of groups by the amount per group."
+    }
+  ]
+}

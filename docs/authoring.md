@@ -1,0 +1,60 @@
+# CourseKit author guide
+
+## Plan the outcome
+
+Choose a decision the learner will make. Write a worked example, one realistic mistake and a task that distinguishes the two. Start from [minimal.json](../examples/minimal.json). The root requires format 1, a positive integer version, id, title, author, rights, description, level, category, minutes and units. Each unit has an id, title and lessons. The optional theme and cover are presentation hints.
+
+## Identity
+
+Each lesson needs id, title, goal, body and tasks. Optional fields include example, boss, needs and teaches. Lowercase IDs start with a letter, can contain digits and hyphens and are at most 48 characters. Avoid the reserved name constructor. Default needs is empty. Default teaches contains the lesson ID. One lesson must supply each required competency. Cycles fail compilation. Progress keys are course ID and lesson/task pair. Preserve IDs through reordering. Change the task ID if mastery would mean something new.
+
+## Activities
+
+All tasks have id, type, q and why. Course defaults are shallow task defaults. Task fields take precedence.
+
+| Type | Additional fields |
+| --- | --- |
+| choice / multi | Unique options, answer as zero-based index or list of indices |
+| text / cloze | Accepted answer strings as a list. Cloze requires ___ in q |
+| number | Numeric answer and optional nonnegative absolute tolerance |
+| order / match | Ordered unique answer strings. Match also requires aligned left labels |
+| math.scale | Integer max from 2 to 1000 and both {x} and {y} in q |
+| plan.basket | Items as [name, cents, units], budget in cents, unit, target, variety and a feasible answer vector |
+| arm.words | Cases as [input, expected] and answer program. Only mov, add, sub and w0 through w3, at most ten lines |
+
+The program model wraps unsigned 32-bit arithmetic. It cannot run native code. The answer key ships with the course. Use it for practice rather than secure assessment.
+
+## Modules
+
+See [groups.json](../modules/groups.json). A module is a lesson with integer v. Reference it as `"groups@1"` inside a unit's lessons list. Include its source record in the host course. The compiler expands the pinned lesson, records its unit, flattens lessons and locks activity versions. The runtime validates this .coursekit JSON before rendering it. No filesystem or plugin download is needed.
+
+## Extensions
+
+Add a trusted registration to src/activities.js, then rebuild. Here is an exact string checker that reuses the input renderer.
+
+```js
+register('demo.same', {
+  view: 'input', version: 1,
+  validate: a => guard(isText(a.answer), 'expected a string'),
+  grade: (a, value) => a.answer === value
+})
+```
+
+Use a distinct name if retaining the test-only demo.same fixture in tests/core.test.js. The external capability test exercises validation, compilation and grading. An optional generate(task, seed) returns task overrides. Grade returns a boolean or a number between zero and one. Only full credit completes an activity. For a new control add a views entry in web/views.js returning a function that reads the learner's answer. Escape all displayed data. Never run imported code.
+
+## Documents
+
+Run locally. PDF text extraction additionally requires Poppler's pdftotext. Keep originals in .private/ and keep extracted text out of source control.
+
+```sh
+node tools/ck.js find .private/guide.pdf units scaling
+node tools/ck.js verify .private/guide.pdf demo.json guide
+```
+
+The first command returns up to four 800-character passages, ranked by matched terms, plus a file digest. Plain text and Markdown also work. Scans need a supplied transcript. PDF page numbers are one-based physical pages. The second locator number identifies a window within a page. Plain text uses form feeds for breaks.
+
+Declare a source with id guide, title, rights and edition equal to the digest. Add ref guide and the exact locator from a hit to each supported lesson. Optional links require HTTPS. The second command checks the digest and referenced locations for that source. It cannot determine whether a claim is supported. Check that separately. Keep the extractor version stable when comparing windows. Only include summaries and metadata cleared for distribution.
+
+## Release
+
+Run check, tests and build as in the [README](../README.md). Review for factual support, incorrect but accepted answers, accessible controls and private data. A build validates before writing and replaces files individually. Remove obsolete packages from staging before distributing. Review the generated HTML and packages before sharing them. The preview server reads the bundle at startup.

@@ -1,0 +1,14 @@
+{
+  "name": "coursekit-local",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node tools/ck.js build",
+    "test": "node --test",
+    "check": "node tools/ck.js check",
+    "preview": "node tools/ck.js preview",
+    "bench": "node benchmarks/measure.js"
+  }
+}

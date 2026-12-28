@@ -1,0 +1,297 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "plant",
+  "title": "Plant Powered",
+  "category": "Everyday skills",
+  "description": "Read food labels, budget a vegan basket and plan a week of lunches.",
+  "level": "Beginner",
+  "minutes": 32,
+  "author": "CourseKit",
+  "rights": "Original pilot • license pending",
+  "cover": "bowl",
+  "theme": "adventure",
+  "sources": [
+    {
+      "id": "fda",
+      "title": "FDA • serving size",
+      "edition": "Accessed Dec 2026",
+      "rights": "Reference only",
+      "url": "https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label"
+    },
+    {
+      "id": "nih",
+      "title": "NIH • Vitamin B12",
+      "edition": "Accessed Dec 2026",
+      "rights": "Reference only",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
+    },
+    {
+      "id": "nhs",
+      "title": "NHS • The vegan diet",
+      "edition": "Accessed Dec 2026",
+      "rights": "Reference only",
+      "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+    },
+    {
+      "id": "kitchen",
+      "title": "CourseKit kitchen • fictional practice cards",
+      "edition": "Pilot 1",
+      "rights": "Original examples"
+    },
+    {
+      "id": "groups",
+      "title": "Equal groups • worked derivation",
+      "edition": "Module v1",
+      "rights": "Original example"
+    }
+  ],
+  "units": [
+    {
+      "id": "shop",
+      "title": "Shop with a plan",
+      "lessons": [
+        "groups@1",
+        {
+          "id": "labels",
+          "title": "Read the whole label",
+          "goal": "Scale protein from one serving to a portion.",
+          "body": "Look for the serving size first. On a per-serving label, multiply the printed nutrient amount by the number of servings you actually use. All package values and shopping targets in this lab are fictional practice data.",
+          "example": "Practice label per serving\n8 g protein   14 g carbohydrate   4 g fat\nTwo servings give 16 g protein, 28 g carbohydrate and 8 g fat.",
+          "ref": "fda",
+          "locator": "Serving size and servings per container",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "How many grams of protein in 1½ servings of this example?",
+              "answer": 12,
+              "why": "8 × 1.5 = 12. Serving size is a reference for the math.",
+              "id": "try"
+            },
+            {
+              "type": "math.scale",
+              "max": 12,
+              "q": "A practice label lists {x} g of carbohydrate per serving. Find the grams in {y} servings.",
+              "why": "Multiply the number of groups by the amount per group.",
+              "id": "apply"
+            }
+          ],
+          "needs": [
+            "groups"
+          ]
+        },
+        {
+          "id": "b",
+          "title": "Find a reliable B12 source",
+          "goal": "Check whether a product supplies B12.",
+          "body": "A vegan diet needs a reliable source of B12, such as fortified foods or a suitable supplement. Fortification varies. Check the product for B12 before counting it as a source.",
+          "example": "Compare two fictional cartons.\nA lists water and soybeans.\nB explicitly lists vitamin B12 in its nutrition panel.",
+          "ref": "nih",
+          "locator": "What foods provide vitamin B12?",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "Which carton gives evidence of B12?",
+              "answer": 1,
+              "why": "The ingredient category alone cannot establish B12 content.",
+              "options": [
+                "A, because it contains soy",
+                "B, because its label lists B12",
+                "Both, because all plant drinks are fortified"
+              ],
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "labels"
+          ]
+        },
+        {
+          "id": "variety",
+          "title": "Build a varied pantry",
+          "goal": "Identify nutrients worth checking across meals.",
+          "body": "Think beyond protein. Check sources of calcium, iron, iodine, zinc, vitamin D, B12 and omega-3 fats when planning. Vitamin C with a meal helps the body absorb plant iron. This course teaches planning skills and gives no personal intake targets.",
+          "example": "Try a lentil bowl with peppers or a squeeze of lemon. Compare fortified products by reading their labels.",
+          "ref": "nhs",
+          "locator": "Iron, calcium and other sources of nutrients",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "Which addition brings vitamin C to a lentil bowl?",
+              "answer": 0,
+              "why": "Bell peppers provide vitamin C. The lesson is to pair foods intentionally.",
+              "options": [
+                "Bell pepper",
+                "Plain oil",
+                "Salt"
+              ],
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cook",
+      "title": "Cook once, vary the plate",
+      "lessons": [
+        {
+          "id": "scale",
+          "title": "Scale a sauce",
+          "goal": "Use ratios when portion counts change.",
+          "body": "Try a simple dressing. Stir lemon juice into tahini, then whisk in water a little at a time. For the same starting balance, multiply each ingredient by the same factor before adjusting to taste.",
+          "example": "Two portions → 2 tbsp tahini + 1 tbsp lemon juice.\nFour portions → 4 tbsp tahini + 2 tbsp lemon juice.",
+          "ref": "kitchen",
+          "locator": "Dressing card in this lesson",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "For six portions, how many tablespoons of lemon juice?",
+              "answer": 3,
+              "why": "Six portions need three batches of the original dressing.",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "variety"
+          ]
+        },
+        {
+          "id": "texture",
+          "title": "Contrast textures",
+          "goal": "Plan a second use for leftover ingredients.",
+          "body": "Use a cooked grain, a protein food, vegetables and a sauce as a starting point. Divide ingredients before dressing. Keeping crunchy toppings separate lets you change the texture just before serving.",
+          "example": "Monday → warm lentil bowl with lemon dressing.\nTuesday → lentil wrap with shredded cabbage and a tangy spread.",
+          "ref": "kitchen",
+          "locator": "Lunch pair in this lesson",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "Which step preserves the crunch of cabbage until lunch?",
+              "answer": 1,
+              "why": "Keeping the wet and crunchy components apart gives you control over texture.",
+              "options": [
+                "Soak it in dressing overnight",
+                "Store it separately and add at serving",
+                "Blend it into the sauce"
+              ],
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "scale"
+          ]
+        },
+        {
+          "id": "basket",
+          "title": "Shop within two limits",
+          "goal": "Compare baskets against a budget and a protein goal.",
+          "body": "Check the whole basket total and the amount of protein purchased. Values below apply to each entire mock package. This exercise does not evaluate a complete diet.",
+          "example": "Example → Two $2 packs with 18 g each give 36 g for $4.",
+          "ref": "kitchen",
+          "locator": "Basket labels in this lesson",
+          "tasks": [
+            {
+              "type": "plan.basket",
+              "q": "Choose at least two different items and meet both limits.",
+              "answer": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "why": "Add up the whole-package values. Several combinations can work.",
+              "items": [
+                [
+                  "Tofu",
+                  250,
+                  32
+                ],
+                [
+                  "Lentils",
+                  180,
+                  24
+                ],
+                [
+                  "Rice",
+                  140,
+                  6
+                ],
+                [
+                  "Peas",
+                  190,
+                  12
+                ]
+              ],
+              "budget": 600,
+              "target": 60,
+              "variety": 2,
+              "unit": "g protein",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "texture"
+          ]
+        },
+        {
+          "id": "final",
+          "title": "Plan five lunches",
+          "goal": "Scale dressing and buy enough lunch bases for a week.",
+          "body": "Draft a Monday–Friday menu on paper. Use a bowl twice, a wrap twice and one remix. Choose your vegetables and sauce separately. Here we check only the number and variety of lunch bases and their cost.",
+          "example": "Use the two-serving dressing card with 2 tbsp tahini per batch. Mock pack labels below list the number of lunch bases per pack.",
+          "ref": "kitchen",
+          "locator": "Week plan and example shopping labels",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "How many tablespoons of tahini for five portions?",
+              "answer": 5,
+              "why": "One tablespoon per serving gives five.",
+              "id": "try"
+            },
+            {
+              "type": "plan.basket",
+              "q": "Cover five lunches with at least two types of base.",
+              "answer": [
+                1,
+                1,
+                0
+              ],
+              "why": "Try dividing the week between a two-portion pack and a three-portion pack.",
+              "items": [
+                [
+                  "Rice",
+                  240,
+                  2
+                ],
+                [
+                  "Wraps",
+                  330,
+                  3
+                ],
+                [
+                  "Quinoa",
+                  280,
+                  2
+                ]
+              ],
+              "budget": 600,
+              "target": 5,
+              "variety": 2,
+              "unit": "portions",
+              "id": "apply"
+            }
+          ],
+          "needs": [
+            "basket"
+          ],
+          "boss": true
+        }
+      ]
+    }
+  ]
+}

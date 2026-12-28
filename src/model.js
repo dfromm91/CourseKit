@@ -1,0 +1,110 @@
+import {guard, registry, whole, isText} from './activities.js'
+export const validKey=s=>typeof s==='string' && s!=='constructor' && /^[a-z][a-z0-9-]{0,47}$/.test(s)
+const distinct=xs=>new Set(xs).size===xs.length
+const sequence=xs=>Array.isArray(xs)&&whole(xs.length,1,200)
+function keys(xs,where) {
+  guard(Array.isArray(xs)&&xs.every(validKey)&&distinct(xs),where+' must be unique identifiers')
+}
+export function validateCourse(c) {
+  guard(c?.format===1&&validKey(c.id)&&whole(c.version,1,10000),'CK01 bad format/id/version')
+  for(const k of ['title','description','category','author','rights','level'])guard(isText(c[k]),'CK02 '+k)
+  for(const k of ['cover','theme']) if(c[k]!==undefined) guard(validKey(c[k]),'CK02 '+k)
+  guard(whole(c.minutes,1,5000)&&sequence(c.units)&&sequence(c.lessons),'CK03 invalid duration or empty path')
+  keys(c.units.map(u=>u.id),'units')
+  keys(c.lessons.map(l=>l.id),'lessons')
+  guard(c.units.every(u=>isText(u.title)&&c.lessons.some(l=>l.unit===u.id)),'CK04 empty or untitled unit')
+  guard(Array.isArray(c.sources),'CK05 sources')
+  keys(c.sources.map(s=>s.id),'sources')
+  for (const s of c.sources) {
+    guard([s.title,s.edition,s.rights].every(isText),'CK05 source metadata')
+    if (s.url!==undefined) guard(isText(s.url)&&new URL(s.url).protocol==='https:','CK05 HTTPS only')
+  }
+  const skills=new Set(), deps=new Map(), used=new Set()
+  for (const l of c.lessons) {
+    try {
+      guard(c.units.some(u=>u.id===l.unit)&&[l.title,l.goal,l.body].every(isText),'invalid unit/title/goal/body')
+      if (l.example!==undefined) guard(isText(l.example),'example')
+      if (l.boss!==undefined) guard(typeof l.boss==='boolean','boss')
+      if (l.v!==undefined) guard(whole(l.v,1,10000),'module version')
+      keys(l.needs,'needs')
+      keys(l.teaches,'teaches')
+      guard(l.teaches.length,'empty competency')
+      for (const k of l.teaches) {
+        guard(!skills.has(k),'duplicate competency '+k)
+        skills.add(k)
+      }
+      deps.set(l.id,l.needs)
+      if(l.ref!==undefined)guard(c.sources.some(s=>s.id===l.ref)&&isText(l.locator),'broken source reference')
+      guard(sequence(l.tasks),'missing tasks')
+      keys(l.tasks.map(t=>t.id),'tasks')
+      for (const a of l.tasks) {
+        const cap=registry.get(a.type)
+        guard(cap&&isText(a.q)&&isText(a.why),'unknown capability or absent q/why')
+        try {cap.validate(a)} catch(e) {throw Error(a.id+' '+e.message)}
+        used.add(a.type)
+      }
+    } catch(e) {throw Error('CK06 '+l.id+' '+e.message)}
+  }
+  const reached=new Set()
+  for (const ns of deps.values())for(const k of ns)guard(skills.has(k),'CK07 missing '+k)
+  for (let pass=0;pass<c.lessons.length;pass++) {
+    let changed=false
+    for(const l of c.lessons) if(!reached.has(l.teaches[0])&&l.needs.every(k=>reached.has(k))) {
+      l.teaches.forEach(k=>reached.add(k))
+      changed=true
+    }
+    if(!changed)break
+  }
+  guard(reached.size===skills.size,'CK08 prerequisite cycle')
+  const lock=Object.fromEntries([...used].sort().map(k=>[k,registry.get(k).version]))
+  if(c.lock!==undefined)guard(c.lock&&Object.keys(c.lock).length===used.size &&
+    [...used].every(k=>c.lock[k]===lock[k]),'CK09 incompatible capability lock')
+  return {...c,lock}
+}
+export function readPackage(raw) {
+  guard(typeof raw==='string'&&raw.length<=1_000_000,'Package exceeds limit')
+  const c=JSON.parse(raw)
+  guard(c?.lock,'missing lock')
+  return validateCourse(c)
+}
+export function compile(input,modules=new Map()) {
+  const {units,defaults={},...rest}=input
+  guard(sequence(units),'CK03 expected units')
+  const lessons=[]
+  for(const u of units) {
+    guard(sequence(u.lessons),'CK03 expected lessons')
+    for(const item of u.lessons) {
+      const l=typeof item==='string'?modules.get(item):item
+      guard(l&&(typeof item!=='string'||item===l.id+'@'+l.v),'CK10 missing module '+String(item))
+      lessons.push({needs:[],teaches:[l.id],...l,unit:u.id,tasks:l.tasks.map(t=>({...defaults,...t}))})
+    }
+  }
+  const c=validateCourse({sources:[],...rest,units:units.map(({title,id})=>({title,id})),lessons})
+  return readPackage(JSON.stringify(c))
+}
+export function status(c,state) {
+  const done=new Set(), skills=new Set()
+  for(const l of c.lessons) if(l.tasks.every(t=>state[l.id+'/'+t.id]?.passed)) {
+    done.add(l.id)
+    l.teaches.forEach(k=>skills.add(k))
+  }
+  return {done,available:l=>l.needs.every(k=>skills.has(k)),next:c.lessons.find(l=>!done.has(l.id)&&l.needs.every(k=>skills.has(k)))}
+}
+export function record(state,key,ok,now) {
+  const old=state[key], due=old?.due??0
+  const stage=ok ? Math.min(4,(old?.stage??-1)+Number(now>=due)) : 0
+  state[key]={tries:1+(old?.tries??0),first:old?.first??ok,passed:old?.passed||ok,
+    stage,due:ok&&now<due?due:now+[1,3,7,14,30][stage]*86400000}
+}
+export function checkSave(data) {
+  guard(data&&typeof data==='object'&&!Array.isArray(data),'Invalid progress')
+  for(const [course,records] of Object.entries(data)){
+    guard(validKey(course)&&records&&typeof records==='object'&&!Array.isArray(records),'Invalid course')
+    for (const [k,v] of Object.entries(records)) {
+      guard(k.split('/').length===2&&k.split('/').every(validKey)&&whole(v.tries,1,1000000)&&
+        typeof v.first==='boolean'&&typeof v.passed==='boolean'&&whole(v.stage,0,4)&&
+        whole(v.due,0,Number.MAX_SAFE_INTEGER),'Invalid record')
+    }
+  }
+  return data
+}

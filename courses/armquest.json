@@ -1,0 +1,262 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "armquest",
+  "title": "ArmQuest",
+  "category": "Programming",
+  "description": "Trace tiny ARM64 programs and solve challenges in a register lab.",
+  "level": "Beginner",
+  "minutes": 24,
+  "author": "CourseKit",
+  "rights": "Original pilot • license pending",
+  "cover": "chip",
+  "theme": "terminal",
+  "sources": [
+    {
+      "id": "arm",
+      "title": "ArmQuest • first instructions",
+      "edition": "03a8e89",
+      "rights": "Reference only",
+      "url": "https://github.com/dfromm91/ArmQuest/blob/03a8e89cdb7d27376edf99a1dad8005d6053c7a0/ArmQuest/course/01.json"
+    },
+    {
+      "id": "model",
+      "title": "CourseKit integer model",
+      "edition": "arm.words v1",
+      "rights": "Project documentation"
+    }
+  ],
+  "units": [
+    {
+      "id": "regs",
+      "title": "Four registers",
+      "lessons": [
+        {
+          "id": "mov",
+          "title": "Meet the registers",
+          "goal": "Return a constant in w0.",
+          "body": "In this lab w0 through w3 are four boxes for unsigned 32-bit values. Each test sets w0 to its input and clears the others. mov replaces the destination. A # marks a literal number.",
+          "example": "mov w1, #5\nmov w0, w1\n\nw0 and w1 now both hold 5.",
+          "ref": "arm",
+          "locator": "First instructions • register copies",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "After mov w0, #9 and then mov w0, #2, what is w0?",
+              "answer": 2,
+              "why": "The second write replaces 9.",
+              "id": "try"
+            },
+            {
+              "type": "arm.words",
+              "q": "Return 12 in w0 regardless of input.",
+              "answer": "mov w0, #12",
+              "why": "Write the constant to w0. A copy to another register alone cannot change the result.",
+              "cases": [
+                [
+                  0,
+                  12
+                ],
+                [
+                  6,
+                  12
+                ]
+              ],
+              "id": "apply"
+            }
+          ]
+        },
+        {
+          "id": "add",
+          "title": "Follow the data",
+          "goal": "Use the last two operands as inputs.",
+          "body": "add reads two values and writes their sum to the first register. The destination may also be an input.",
+          "example": "add w1, w0, #3\nadd w0, w1, w1\n\nFor input 4, w1 becomes 7 and w0 becomes 14.",
+          "ref": "model",
+          "locator": "Integer model • add",
+          "tasks": [
+            {
+              "type": "arm.words",
+              "q": "Return the original input plus 5.",
+              "answer": "add w0, w0, #5",
+              "why": "Use w0 as both destination and first input.",
+              "cases": [
+                [
+                  0,
+                  5
+                ],
+                [
+                  8,
+                  13
+                ],
+                [
+                  77,
+                  82
+                ]
+              ],
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "mov"
+          ]
+        },
+        {
+          "id": "sub",
+          "title": "Count backwards",
+          "goal": "Predict subtraction at zero.",
+          "body": "sub stores the first input minus the second. This model keeps only the low 32 bits. One below zero wraps to 4,294,967,295.",
+          "example": "mov w1, #10\nsub w0, w1, #6\n\nw0 now holds 4.",
+          "ref": "model",
+          "locator": "Integer model • subtraction",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "Starting at zero, subtract 2. What unsigned value is left?",
+              "answer": 4294967294,
+              "why": "One more step down from 4,294,967,295.",
+              "id": "try"
+            },
+            {
+              "type": "arm.words",
+              "q": "Return the input minus 1, including wraparound.",
+              "answer": "sub w0, w0, #1",
+              "why": "Write the difference back to w0.",
+              "cases": [
+                [
+                  0,
+                  4294967295
+                ],
+                [
+                  10,
+                  9
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "id": "apply"
+            }
+          ],
+          "needs": [
+            "add"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "title": "Build a packet counter",
+      "lessons": [
+        {
+          "id": "double",
+          "title": "Double an input",
+          "goal": "Compute a byte count using addition.",
+          "body": "Our imaginary format uses two bytes per entry. An entry count plus itself gives its byte count. Save results in scratch registers when you need to keep the original.",
+          "example": "add w2, w0, w0\nmov w0, w2",
+          "ref": "model",
+          "locator": "Integer model • temporary registers",
+          "tasks": [
+            {
+              "type": "arm.words",
+              "q": "Return twice the input.",
+              "answer": "add w0, w0, w0",
+              "why": "Read the same input twice.",
+              "cases": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  123,
+                  246
+                ]
+              ],
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "sub"
+          ]
+        },
+        {
+          "id": "memory",
+          "title": "Map a record",
+          "goal": "Locate a field by its byte offset.",
+          "body": "Imagine a row of numbered byte cells. A record begins at address 100 and has a four-byte header. The first entry starts at 104. This arithmetic models addresses without reading memory.",
+          "example": "Header      100  101  102  103\nEntry 0     104  105\nEntry 1     106  107",
+          "ref": "model",
+          "locator": "Integer model • practice layout",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "At what address does entry 3 start?",
+              "answer": 110,
+              "why": "Start at 104 and skip three pairs of bytes.",
+              "id": "try"
+            }
+          ],
+          "needs": [
+            "double"
+          ]
+        },
+        {
+          "id": "final",
+          "title": "Size the packet",
+          "goal": "Combine the header and payload.",
+          "body": "The input is now the entry count. Each entry uses two bytes and every packet has a four-byte header, including an empty packet. Write the size in w0.",
+          "example": "Input 3 → 3 × 2 + 4 = 10 bytes",
+          "ref": "model",
+          "locator": "Integer model • practice layout",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "How many bytes for 9 entries?",
+              "answer": 22,
+              "why": "18 payload bytes plus 4 header bytes.",
+              "id": "try"
+            },
+            {
+              "type": "arm.words",
+              "q": "Implement the size calculation for any tested count.",
+              "answer": "add w1, w0, w0\nadd w0, w1, #4",
+              "why": "Double the count first. Add the fixed header exactly once.",
+              "cases": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  31,
+                  66
+                ],
+                [
+                  255,
+                  514
+                ]
+              ],
+              "id": "apply"
+            }
+          ],
+          "needs": [
+            "memory"
+          ],
+          "boss": true
+        }
+      ]
+    }
+  ]
+}

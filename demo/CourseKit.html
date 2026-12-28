@@ -1,0 +1,636 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none';form-action 'none'">
+<title>CourseKit</title><style>*{box-sizing:border-box}
+:root{--paper:#f8f8ef;--sheet:#fffef9;--ink:#192e2b;--tone:#52635c;--accent:#176047;--on:#fff;--tint:#e5f3df;--line:#d4dacf;--bad:#9a3a28;--radius:17px;--space:22px;--title:ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+body[data-theme=terminal]{color-scheme:dark;--paper:#11211e;--sheet:#1a302b;--ink:#edfff0;--tone:#b1d5c2;--accent:#86e5b4;--on:#183427;--line:#41665c;--tint:#274a40;--bad:#ffaf8f;--radius:6px;--title:monospace}
+body[data-theme=academia]{--paper:#f6edda;--sheet:#fffaf0;--ink:#352619;--tone:#745a46;--accent:#834225;--line:#d5c5ad;--tint:#f5e5cc;--radius:8px;--title:Georgia,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--sheet);border-bottom:1px solid var(--line)}
+.bar,nav,.row,.filters,.actions{display:flex;align-items:center;gap:16px}
+.row{justify-content:space-between;flex-wrap:wrap}
+.bar{height:76px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:bold 25px var(--title);letter-spacing:-1px;color:var(--ink)}
+nav{height:100%;margin-left:32px;gap:30px}
+nav a{display:grid;align-items:center;height:100%;border-bottom:3px solid transparent;text-decoration:none;font-weight:650;font-size:15px;color:var(--tone);padding-top:4px}
+nav a.active{border-color:var(--accent);color:var(--accent)}
+#points{margin-left:auto;white-space:nowrap}
+.bolt{color:#f2a31b;font-size:22px;vertical-align:middle}
+main.wrap{margin:32px auto 60px;outline:none}
+button,input,select,textarea,.btn{font:inherit;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;max-width:100%;min-width:0}
+button,.btn{cursor:pointer;font-weight:680;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover,.choice:hover,select:hover{border-color:var(--accent);filter:brightness(.96)}
+button:disabled{cursor:default;opacity:.65}
+.small{width:38px;height:38px;padding:0;font-size:21px}
+:focus-visible{outline:3px solid #d87314;outline-offset:3px}
+a{color:var(--accent)}
+canvas{display:block;image-rendering:pixelated;width:100%}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;color:#183d34;min-height:205px;display:flex;align-items:center;padding:28px 5%;background:#caeade}
+.hero canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero h1{font-size:clamp(36px,4.3vw,58px);margin:0 0 8px;letter-spacing:-2.4px}
+.hero p{color:#355443;margin:0;font-size:16px;font-weight:550}
+h1,h2,h3{font-family:var(--title);letter-spacing:-.04em;line-height:1.16;margin:0 0 12px}
+h1{font-size:38px}h2{font-size:26px}h3{font-size:20px}
+p{margin:10px 0 18px;color:var(--tone)}
+.filters{margin:28px 0 22px;gap:8px;flex-wrap:wrap}
+.filters button{background:transparent;border-radius:50px;padding:8px 15px}
+.filters .active,.primary{color:var(--on);background:var(--accent);border-color:var(--accent)}
+.filters input{margin-left:auto;width:207px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.panel,article,dialog{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 3px 0 #132b2310}
+.panel,dialog{padding:clamp(18px,3vw,34px)}
+article,.pad{display:flex;flex-direction:column}
+.pad{padding:19px;flex:1}
+article .pad p{margin:0 0 18px;font-size:14px;flex:1}
+article h2{font-size:clamp(19px,1.65vw,22px);letter-spacing:-.045em}
+.eyebrow,small{color:var(--tone);font-weight:550;font-size:13px}
+.eyebrow{font:700 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.1px;color:var(--accent);margin:0 0 8px}
+article .btn{margin-top:16px;justify-content:space-between}
+.arrow{font-size:20px;line-height:1}
+.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.cols{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.1fr);align-items:start;gap:24px}
+.cols article h2{font-size:24px}
+.unit{margin:24px 0 12px}
+.stop,.choice{display:flex;align-items:center;text-align:left;gap:14px;padding:13px 16px;width:100%;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:var(--sheet);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:600}
+.stop span:nth-child(2){flex:1}.stop small{display:block;font-weight:400;margin-top:3px}
+.stop:disabled{cursor:default}
+.node{flex:none;width:35px;height:35px;background:var(--tint);border-radius:10px;display:grid;place-content:center;color:var(--accent);font:bold 15px monospace}
+progress{width:100%;height:10px;accent-color:var(--accent);margin:10px 0}
+.content{max-width:760px;margin:auto}
+.content .panel{margin-top:20px}
+.content p{color:var(--ink)}
+pre{background:var(--tint);padding:17px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 ui-monospace,monospace}
+summary{cursor:pointer;color:var(--accent);font-weight:650;font-size:14px}
+details{margin:16px 0}details p{font-size:14px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.choice:has(:checked){background:var(--tint);border-color:var(--accent)}
+.answer,textarea{width:100%;margin:8px 0}
+textarea{font:16px/1.6 monospace}
+.basket input{width:75px}
+output{display:block;margin-top:12px;color:var(--accent);font-weight:600}
+.actions{margin-top:15px;flex-wrap:wrap}
+.feedback{white-space:pre-line;margin:16px 0;font-weight:600;color:var(--bad)}
+.good{color:var(--accent)}
+dialog{color:var(--ink);max-width:min(92%,490px);overflow:auto}
+dialog::backdrop{background:#10231e88}
+.close{float:right}
+[hidden]{display:none!important}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:165px}.hero canvas{width:110%;right:0;left:auto}.filters input{margin:0;width:100%}}
+@media(max-width:740px){.cols{grid-template-columns:1fr}.bar{height:auto;flex-wrap:wrap;padding-top:12px;gap:10px}nav{order:5;width:100%;margin:0;height:46px;justify-content:center}.hero{min-height:165px;padding:18px;align-items:start}.hero canvas{width:740px;left:auto;right:-60px}.hero>div{background:#f4f9dce8;border-radius:12px;padding:10px}.hero h1{font-size:28px;letter-spacing:-1px}.hero p{font-size:13px}.filters button{font-size:13px;padding:7px 11px}.filters{margin:18px 0}.grid{gap:12px}.pad{padding:14px}.cols article canvas{max-height:145px;object-fit:cover}.row{gap:9px}main.wrap{margin-top:18px}.hero>div{max-width:62%}h1{font-size:31px}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.grid article{display:grid;grid-template-columns:28% 72%}.grid canvas{height:100%;object-fit:cover}.grid article p{margin-bottom:8px}.grid .btn{margin-top:10px}.hero canvas{right:-55px}.hero p{max-width:140px}.stop{padding:10px}.basket small{display:block}}
+</style></head>
+<body><header><div class="wrap bar">
+<a class="brand" href="#library"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><path fill="#173b33" d="M1 6h4V3h9v2h3v2h2V5h3V3h9v3h4v24H22v2h-8v-2H1z"/><path fill="#65c294" d="M4 8h8v2h3v16h-3v-2H4z"/><path fill="#ffcf53" d="M32 8h-8v2h-3v16h3v-2h8z"/></svg>CourseKit</a>
+<nav><a href="#library">Library</a><a href="#practice">Practice</a><a href="#progress">Progress</a></nav>
+<strong id="points"></strong><button aria-label="Library settings" title="Library settings" id="settings" class="small">⚙</button>
+</div></header><main tabindex="-1" class="wrap"></main>
+<dialog><form method="dialog"><button class="small close" aria-label="Close">×</button></form><h2>Library settings</h2>
+<label>Theme <select id="theme"><option value="auto">Course default</option><option value="adventure">Adventure</option><option value="terminal">Terminal</option><option value="academia">Academia</option></select></label>
+<p>Progress lives in this browser. Back it up before moving the file or clearing site data.</p>
+<button id="backup">Save progress file</button> <button id="restore">Restore progress</button>
+<p id="storage"></p></dialog>
+<input type="file" hidden id="upload"><script type="module">const catalog=JSON.parse("[{\"sources\":[{\"id\":\"kit\",\"title\":\"CourseKit author guide\",\"edition\":\"Format 1\",\"rights\":\"Project documentation\"}],\"format\":1,\"version\":1,\"id\":\"academy\",\"title\":\"CourseKit Academy\",\"category\":\"Authoring\",\"description\":\"Turn an idea into a playable course, one reusable lesson at a time.\",\"level\":\"Beginner\",\"minutes\":24,\"author\":\"CourseKit\",\"rights\":\"Original pilot • license pending\",\"cover\":\"castle\",\"theme\":\"adventure\",\"units\":[{\"title\":\"From idea to lesson\",\"id\":\"make\"},{\"title\":\"Reuse and release\",\"id\":\"build\"}],\"lessons\":[{\"needs\":[],\"teaches\":[\"goal\"],\"id\":\"goal\",\"title\":\"Make it observable\",\"goal\":\"Choose an outcome you can actually test.\",\"body\":\"Start with the decision your learner will make. A useful goal names an action and the evidence you expect. A quiz that only checks vocabulary cannot establish that someone can design a project.\",\"example\":\"Vague → Understand course files.\\nObservable → Repair a broken course reference and pass validation.\",\"ref\":\"kit\",\"locator\":\"Plan the outcome\",\"tasks\":[{\"type\":\"choice\",\"q\":\"Which assessment tests the ability to repair a lesson?\",\"answer\":1,\"why\":\"Repairing an actual key produces evidence of the intended action.\",\"options\":[\"Define JSON\",\"Fix an invalid answer key in a supplied file\",\"Name two plugins\"],\"id\":\"try\"}],\"unit\":\"make\"},{\"needs\":[\"goal\"],\"teaches\":[\"identity\"],\"id\":\"identity\",\"title\":\"Stable identities\",\"goal\":\"Keep progress when lessons move.\",\"body\":\"A title is for people. An ID lets software match a lesson across edits. Preserve the ID for wording fixes. Give a materially different assessment a new task ID.\",\"example\":\"{\\\"id\\\":\\\"count\\\",\\\"title\\\":\\\"Counting outcomes\\\"}\",\"ref\":\"kit\",\"locator\":\"Identity\",\"tasks\":[{\"type\":\"cloze\",\"q\":\"Fill the blank. When changing only a title, preserve the lesson ___.\",\"answer\":[\"id\",\"identifier\"],\"why\":\"Progress uses stable IDs. Positions change when lessons move.\",\"id\":\"try\"},{\"type\":\"choice\",\"q\":\"You replace a spelling task with a proof. What should change?\",\"answer\":0,\"why\":\"A new task needs its own evidence.\",\"options\":[\"The task ID\",\"Only the theme\",\"Only the course title\"],\"id\":\"apply\"}],\"unit\":\"make\"},{\"needs\":[\"identity\"],\"teaches\":[\"choices\"],\"id\":\"choices\",\"title\":\"Write an answer key\",\"goal\":\"Check a zero-based choice index.\",\"body\":\"List plausible mistakes alongside the correct answer and explain the underlying reasoning. CourseKit starts counting options at zero.\",\"example\":\"{\\\"type\\\":\\\"choice\\\",\\\"options\\\":[\\\"6\\\",\\\"8\\\",\\\"10\\\"],\\\"answer\\\":1}\\nThe second option is correct.\",\"ref\":\"kit\",\"locator\":\"Activities\",\"tasks\":[{\"type\":\"number\",\"q\":\"For options [3, 5, 7], which index points to 7?\",\"answer\":2,\"why\":\"The first option is 0, the second 1, and the third 2.\",\"id\":\"try\"}],\"unit\":\"make\"},{\"needs\":[\"choices\"],\"teaches\":[\"generate\"],\"id\":\"generate\",\"title\":\"One family, many questions\",\"goal\":\"Decide when a generator fits.\",\"body\":\"A generator makes fresh instances from a compact definition. Use one when the rule stays constant across inputs. For questions about intent or interpretation, write each example and rationale with care.\",\"example\":\"math.scale replaces {x} and {y} with bounded whole numbers and checks their product.\",\"ref\":\"kit\",\"locator\":\"Activities\",\"tasks\":[{\"type\":\"math.scale\",\"max\":12,\"q\":\"Try it. If {x} units each contain {y} lessons, how many lessons are there?\",\"why\":\"Multiply the number of groups by the amount per group.\",\"id\":\"try\"},{\"type\":\"choice\",\"q\":\"Which prompt fits this same generator?\",\"answer\":2,\"why\":\"Equal groups use a product.\",\"options\":[\"Explain why a proof fails\",\"Sort a list of dates\",\"Find the number of objects in equal boxes\"],\"id\":\"apply\"}],\"unit\":\"build\"},{\"needs\":[\"generate\"],\"teaches\":[\"reuse\"],\"id\":\"reuse\",\"title\":\"Share a lesson\",\"goal\":\"Pin a reusable module.\",\"body\":\"Insert a versioned reference in a unit. The compiler includes the lesson in the resulting package so it can travel without its source folder.\",\"example\":\"\\\"lessons\\\": [\\\"groups@1\\\"]\",\"ref\":\"kit\",\"locator\":\"Modules\",\"tasks\":[{\"type\":\"text\",\"q\":\"Type the import for version 1 of groups.\",\"answer\":[\"groups@1\"],\"why\":\"The number after @ pins the module revision.\",\"id\":\"try\"}],\"unit\":\"build\"},{\"needs\":[\"reuse\"],\"teaches\":[\"final\"],\"id\":\"final\",\"title\":\"Ship a tiny lesson\",\"goal\":\"Sequence a release and catch a grading error.\",\"body\":\"A release needs both structural checks and subject review. Use the included minimal example to try the whole workflow locally. Public release is a separate decision.\",\"example\":\"node tools/ck.js new demo.json\\nnode tools/ck.js check demo.json\\nnode tools/ck.js build demo.json\",\"ref\":\"kit\",\"locator\":\"Release\",\"tasks\":[{\"type\":\"order\",\"q\":\"Arrange a reviewable release.\",\"answer\":[\"Choose a learning goal\",\"Write a task and answer key\",\"Validate the file\",\"Review a playable build\",\"Release the reviewed version\"],\"why\":\"Validate the file before trial use. Review the playable result before sharing.\",\"id\":\"try\"},{\"type\":\"number\",\"q\":\"Your demo asks 2 × 3 and lists [4, 6, 8]. Enter the correct answer index.\",\"answer\":1,\"why\":\"The product is 6. The second choice has index 1.\",\"id\":\"apply\"}],\"boss\":true,\"unit\":\"build\"}],\"lock\":{\"choice\":1,\"cloze\":1,\"math.scale\":1,\"number\":1,\"order\":1,\"text\":1}},{\"sources\":[{\"id\":\"arm\",\"title\":\"ArmQuest • first instructions\",\"edition\":\"03a8e89\",\"rights\":\"Reference only\",\"url\":\"https://github.com/dfromm91/ArmQuest/blob/03a8e89cdb7d27376edf99a1dad8005d6053c7a0/ArmQuest/course/01.json\"},{\"id\":\"model\",\"title\":\"CourseKit integer model\",\"edition\":\"arm.words v1\",\"rights\":\"Project documentation\"}],\"format\":1,\"version\":1,\"id\":\"armquest\",\"title\":\"ArmQuest\",\"category\":\"Programming\",\"description\":\"Trace tiny ARM64 programs and solve challenges in a register lab.\",\"level\":\"Beginner\",\"minutes\":24,\"author\":\"CourseKit\",\"rights\":\"Original pilot • license pending\",\"cover\":\"chip\",\"theme\":\"terminal\",\"units\":[{\"title\":\"Four registers\",\"id\":\"regs\"},{\"title\":\"Build a packet counter\",\"id\":\"project\"}],\"lessons\":[{\"needs\":[],\"teaches\":[\"mov\"],\"id\":\"mov\",\"title\":\"Meet the registers\",\"goal\":\"Return a constant in w0.\",\"body\":\"In this lab w0 through w3 are four boxes for unsigned 32-bit values. Each test sets w0 to its input and clears the others. mov replaces the destination. A # marks a literal number.\",\"example\":\"mov w1, #5\\nmov w0, w1\\n\\nw0 and w1 now both hold 5.\",\"ref\":\"arm\",\"locator\":\"First instructions • register copies\",\"tasks\":[{\"type\":\"number\",\"q\":\"After mov w0, #9 and then mov w0, #2, what is w0?\",\"answer\":2,\"why\":\"The second write replaces 9.\",\"id\":\"try\"},{\"type\":\"arm.words\",\"q\":\"Return 12 in w0 regardless of input.\",\"answer\":\"mov w0, #12\",\"why\":\"Write the constant to w0. A copy to another register alone cannot change the result.\",\"cases\":[[0,12],[6,12]],\"id\":\"apply\"}],\"unit\":\"regs\"},{\"needs\":[\"mov\"],\"teaches\":[\"add\"],\"id\":\"add\",\"title\":\"Follow the data\",\"goal\":\"Use the last two operands as inputs.\",\"body\":\"add reads two values and writes their sum to the first register. The destination may also be an input.\",\"example\":\"add w1, w0, #3\\nadd w0, w1, w1\\n\\nFor input 4, w1 becomes 7 and w0 becomes 14.\",\"ref\":\"model\",\"locator\":\"Integer model • add\",\"tasks\":[{\"type\":\"arm.words\",\"q\":\"Return the original input plus 5.\",\"answer\":\"add w0, w0, #5\",\"why\":\"Use w0 as both destination and first input.\",\"cases\":[[0,5],[8,13],[77,82]],\"id\":\"try\"}],\"unit\":\"regs\"},{\"needs\":[\"add\"],\"teaches\":[\"sub\"],\"id\":\"sub\",\"title\":\"Count backwards\",\"goal\":\"Predict subtraction at zero.\",\"body\":\"sub stores the first input minus the second. This model keeps only the low 32 bits. One below zero wraps to 4,294,967,295.\",\"example\":\"mov w1, #10\\nsub w0, w1, #6\\n\\nw0 now holds 4.\",\"ref\":\"model\",\"locator\":\"Integer model • subtraction\",\"tasks\":[{\"type\":\"number\",\"q\":\"Starting at zero, subtract 2. What unsigned value is left?\",\"answer\":4294967294,\"why\":\"One more step down from 4,294,967,295.\",\"id\":\"try\"},{\"type\":\"arm.words\",\"q\":\"Return the input minus 1, including wraparound.\",\"answer\":\"sub w0, w0, #1\",\"why\":\"Write the difference back to w0.\",\"cases\":[[0,4294967295],[10,9],[1,0]],\"id\":\"apply\"}],\"unit\":\"regs\"},{\"needs\":[\"sub\"],\"teaches\":[\"double\"],\"id\":\"double\",\"title\":\"Double an input\",\"goal\":\"Compute a byte count using addition.\",\"body\":\"Our imaginary format uses two bytes per entry. An entry count plus itself gives its byte count. Save results in scratch registers when you need to keep the original.\",\"example\":\"add w2, w0, w0\\nmov w0, w2\",\"ref\":\"model\",\"locator\":\"Integer model • temporary registers\",\"tasks\":[{\"type\":\"arm.words\",\"q\":\"Return twice the input.\",\"answer\":\"add w0, w0, w0\",\"why\":\"Read the same input twice.\",\"cases\":[[0,0],[3,6],[123,246]],\"id\":\"try\"}],\"unit\":\"project\"},{\"needs\":[\"double\"],\"teaches\":[\"memory\"],\"id\":\"memory\",\"title\":\"Map a record\",\"goal\":\"Locate a field by its byte offset.\",\"body\":\"Imagine a row of numbered byte cells. A record begins at address 100 and has a four-byte header. The first entry starts at 104. This arithmetic models addresses without reading memory.\",\"example\":\"Header      100  101  102  103\\nEntry 0     104  105\\nEntry 1     106  107\",\"ref\":\"model\",\"locator\":\"Integer model • practice layout\",\"tasks\":[{\"type\":\"number\",\"q\":\"At what address does entry 3 start?\",\"answer\":110,\"why\":\"Start at 104 and skip three pairs of bytes.\",\"id\":\"try\"}],\"unit\":\"project\"},{\"needs\":[\"memory\"],\"teaches\":[\"final\"],\"id\":\"final\",\"title\":\"Size the packet\",\"goal\":\"Combine the header and payload.\",\"body\":\"The input is now the entry count. Each entry uses two bytes and every packet has a four-byte header, including an empty packet. Write the size in w0.\",\"example\":\"Input 3 → 3 × 2 + 4 = 10 bytes\",\"ref\":\"model\",\"locator\":\"Integer model • practice layout\",\"tasks\":[{\"type\":\"number\",\"q\":\"How many bytes for 9 entries?\",\"answer\":22,\"why\":\"18 payload bytes plus 4 header bytes.\",\"id\":\"try\"},{\"type\":\"arm.words\",\"q\":\"Implement the size calculation for any tested count.\",\"answer\":\"add w1, w0, w0\\nadd w0, w1, #4\",\"why\":\"Double the count first. Add the fixed header exactly once.\",\"cases\":[[0,4],[1,6],[3,10],[31,66],[255,514]],\"id\":\"apply\"}],\"boss\":true,\"unit\":\"project\"}],\"lock\":{\"arm.words\":1,\"number\":1}},{\"sources\":[{\"id\":\"logic\",\"title\":\"Discrete Mathematics • Propositional logic\",\"edition\":\"3rd edition\",\"rights\":\"Reference only\",\"url\":\"https://discrete.openmathbooks.org/dmoi3/sec_propositional.html\"},{\"id\":\"sets\",\"title\":\"Discrete Mathematics • Sets\",\"edition\":\"3rd edition\",\"rights\":\"Reference only\",\"url\":\"https://discrete.openmathbooks.org/dmoi3/sec_intro-sets.html\"},{\"id\":\"func\",\"title\":\"Discrete Mathematics • Functions\",\"edition\":\"3rd edition\",\"rights\":\"Reference only\",\"url\":\"https://discrete.openmathbooks.org/dmoi3/sec_intro-functions.html\"},{\"id\":\"graph\",\"title\":\"Discrete Mathematics • Graphs\",\"edition\":\"3rd edition\",\"rights\":\"Reference only\",\"url\":\"https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html\"},{\"id\":\"count\",\"title\":\"Discrete Mathematics • Counting\",\"edition\":\"3rd edition\",\"rights\":\"Reference only\",\"url\":\"https://discrete.openmathbooks.org/dmoi3/sec_counting-addmult.html\"},{\"id\":\"groups\",\"title\":\"Equal groups • worked derivation\",\"edition\":\"Module v1\",\"rights\":\"Original example\"}],\"format\":1,\"version\":1,\"id\":\"discrete\",\"title\":\"Discrete Mathematics\",\"category\":\"Mathematics\",\"description\":\"Build arguments with logic, sets, counting and small graphs.\",\"level\":\"Beginner\",\"minutes\":36,\"author\":\"CourseKit\",\"rights\":\"Original pilot • license pending\",\"cover\":\"geometry\",\"theme\":\"academia\",\"units\":[{\"title\":\"Reason with statements\",\"id\":\"logic\"},{\"title\":\"Sets, functions and graphs\",\"id\":\"structures\"}],\"lessons\":[{\"needs\":[],\"teaches\":[\"implication\"],\"id\":\"implication\",\"title\":\"When does a promise fail?\",\"goal\":\"Evaluate a conditional with a false premise.\",\"body\":\"P → Q rules out exactly one case. P happens and Q fails. If P is false, the conditional is true even when Q is false. This is the case called vacuous truth.\",\"example\":\"P    Q    P → Q\\nT    T      T\\nT    F      F\\nF    T      T\\nF    F      T\",\"ref\":\"logic\",\"locator\":\"Implication and truth tables\",\"tasks\":[{\"type\":\"choice\",\"q\":\"If 3 is even, then 9 is even. Evaluate this material implication.\",\"answer\":0,\"why\":\"Both claims are false. Only a true premise followed by a false conclusion would break the implication.\",\"options\":[\"True\",\"False\",\"Undefined\"],\"id\":\"try\"},{\"type\":\"multi\",\"q\":\"Select every row where P → Q is true.\",\"answer\":[0,2,3],\"why\":\"All rows except true followed by false.\",\"options\":[\"T, T\",\"T, F\",\"F, T\",\"F, F\"],\"id\":\"apply\"}],\"unit\":\"logic\"},{\"needs\":[\"implication\"],\"teaches\":[\"equivalence\"],\"id\":\"equivalence\",\"title\":\"Switch the viewpoint\",\"goal\":\"Recognize the contrapositive.\",\"body\":\"P → Q and ¬Q → ¬P fail on exactly the same row. Reversing the arrow alone gives the converse, which may be false.\",\"example\":\"If a number is divisible by four, it is even.\\nIf a number is odd, it cannot be divisible by four.\",\"ref\":\"logic\",\"locator\":\"Logical equivalence\",\"tasks\":[{\"type\":\"choice\",\"q\":\"Which is equivalent to P → Q?\",\"answer\":1,\"why\":\"Either P is false or Q holds. This excludes only T, F.\",\"options\":[\"Q → P\",\"¬P ∨ Q\",\"P ∧ Q\"],\"id\":\"try\"}],\"unit\":\"logic\"},{\"needs\":[\"equivalence\"],\"teaches\":[\"proof\"],\"id\":\"proof\",\"title\":\"Break a universal claim\",\"goal\":\"Give a counterexample to a universal statement.\",\"body\":\"For all means there can be no exceptions. One counterexample proves the universal claim false. To refute “every member is even,” find one odd member.\",\"example\":\"In {2, 4, 7}, the witness 7 defeats the claim.\",\"ref\":\"logic\",\"locator\":\"Implication • worked counterexample\",\"tasks\":[{\"type\":\"number\",\"q\":\"Find the counterexample to “every even member of {3, 4, 6, 8} is divisible by 4.”\",\"answer\":6,\"why\":\"6 is even and leaves a remainder of 2 on division by 4.\",\"id\":\"try\"}],\"unit\":\"logic\"},{\"needs\":[\"proof\"],\"teaches\":[\"sets\"],\"id\":\"sets\",\"title\":\"Count distinct objects\",\"goal\":\"Identify the intersection of two sets.\",\"body\":\"Repeated entries do not add members to a set. The intersection keeps only elements present in both sets.\",\"example\":\"{1, 1, 2} ∩ {2, 3} = {2}\",\"ref\":\"sets\",\"locator\":\"Set operations\",\"tasks\":[{\"type\":\"number\",\"q\":\"How many elements belong to both {1, 2, 4, 5} and {2, 3, 4}?\",\"answer\":2,\"why\":\"The common elements are 2 and 4.\",\"id\":\"try\"}],\"unit\":\"structures\"},{\"needs\":[\"sets\"],\"teaches\":[\"function\"],\"id\":\"function\",\"title\":\"One output per input\",\"goal\":\"Decide whether a relation defines a function.\",\"body\":\"A relation can be described by input-output pairs. A function on a specified domain assigns exactly one output to every input. Different inputs may share an output.\",\"example\":\"{(1,a), (2,a)} defines a function on {1,2}.\",\"ref\":\"func\",\"locator\":\"Function definition\",\"tasks\":[{\"type\":\"choice\",\"q\":\"Which relation defines a function on {1,2}?\",\"answer\":2,\"why\":\"Only the last one covers each input exactly once.\",\"options\":[\"{(1,a), (1,b)}\",\"{(2,b)}\",\"{(1,a), (2,b)}\"],\"id\":\"try\"}],\"unit\":\"structures\"},{\"needs\":[],\"teaches\":[\"groups\"],\"id\":\"groups\",\"v\":1,\"title\":\"Think in equal groups\",\"goal\":\"Find a total from equal groups.\",\"body\":\"A product counts repeated equal groups. Write the number of groups first and the amount in one group second. Check that each group has the same size.\",\"example\":\"3 groups of 4 = 4 + 4 + 4 = 12\",\"ref\":\"groups\",\"locator\":\"Repeated addition example\",\"tasks\":[{\"id\":\"product\",\"type\":\"math.scale\",\"max\":12,\"q\":\"There are {x} groups of {y} objects. How many altogether?\",\"why\":\"Multiply the number of groups by the amount per group.\"}],\"unit\":\"structures\"},{\"needs\":[\"groups\"],\"teaches\":[\"paths\"],\"id\":\"paths\",\"title\":\"Count routes\",\"goal\":\"Use the product rule.\",\"body\":\"When each first choice has the same number of possible second choices, multiply the two counts. Check this condition before using the rule.\",\"example\":\"Three trails, each with two exits, give six distinct routes.\",\"ref\":\"count\",\"locator\":\"Multiplicative principle\",\"tasks\":[{\"type\":\"math.scale\",\"max\":12,\"q\":\"Each of {x} trails has {y} exits. How many routes?\",\"why\":\"Multiply the number of groups by the amount per group.\",\"id\":\"try\"}],\"unit\":\"structures\"},{\"needs\":[\"paths\"],\"teaches\":[\"graph\"],\"id\":\"graph\",\"title\":\"Follow an edge\",\"goal\":\"Compute degree in a simple undirected graph.\",\"body\":\"Each edge joins two vertices. The degree counts edges incident to the vertex. Here the graph has no loops or repeated edges.\",\"example\":\"Edges AB, AC, BC and CD form a triangle with a tail.\",\"ref\":\"graph\",\"locator\":\"Vertices, edges and degree\",\"tasks\":[{\"type\":\"number\",\"q\":\"What is the degree of C?\",\"answer\":3,\"why\":\"AC, BC and CD each touch C.\",\"id\":\"try\"}],\"graph\":[\"AB\",\"AC\",\"BC\",\"CD\"],\"unit\":\"structures\"},{\"needs\":[\"graph\"],\"teaches\":[\"final\"],\"id\":\"final\",\"title\":\"Every edge counts twice\",\"goal\":\"Use a counting argument to test a graph claim.\",\"body\":\"When you add all degrees, each edge contributes once at each endpoint. The total must be even. This gives a necessary test before you draw anything.\",\"example\":\"Degrees 1, 1, 2 sum to 4, matching two edges.\",\"ref\":\"graph\",\"locator\":\"Degrees • double counting\",\"tasks\":[{\"type\":\"number\",\"q\":\"A graph has 7 edges. What is the sum of its degrees?\",\"answer\":14,\"why\":\"Each edge contributes two.\",\"id\":\"try\"},{\"type\":\"choice\",\"q\":\"Which list fails the even-sum test?\",\"answer\":0,\"why\":\"The sum 5 is odd. A single failed necessary condition rules it out.\",\"options\":[\"1, 2, 2\",\"1, 1, 2\",\"2, 2, 2\"],\"id\":\"apply\"}],\"boss\":true,\"unit\":\"structures\"}],\"lock\":{\"choice\":1,\"math.scale\":1,\"multi\":1,\"number\":1}},{\"sources\":[{\"id\":\"fda\",\"title\":\"FDA • serving size\",\"edition\":\"Accessed Dec 2026\",\"rights\":\"Reference only\",\"url\":\"https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label\"},{\"id\":\"nih\",\"title\":\"NIH • Vitamin B12\",\"edition\":\"Accessed Dec 2026\",\"rights\":\"Reference only\",\"url\":\"https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/\"},{\"id\":\"nhs\",\"title\":\"NHS • The vegan diet\",\"edition\":\"Accessed Dec 2026\",\"rights\":\"Reference only\",\"url\":\"https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/\"},{\"id\":\"kitchen\",\"title\":\"CourseKit kitchen • fictional practice cards\",\"edition\":\"Pilot 1\",\"rights\":\"Original examples\"},{\"id\":\"groups\",\"title\":\"Equal groups • worked derivation\",\"edition\":\"Module v1\",\"rights\":\"Original example\"}],\"format\":1,\"version\":1,\"id\":\"plant\",\"title\":\"Plant Powered\",\"category\":\"Everyday skills\",\"description\":\"Read food labels, budget a vegan basket and plan a week of lunches.\",\"level\":\"Beginner\",\"minutes\":32,\"author\":\"CourseKit\",\"rights\":\"Original pilot • license pending\",\"cover\":\"bowl\",\"theme\":\"adventure\",\"units\":[{\"title\":\"Shop with a plan\",\"id\":\"shop\"},{\"title\":\"Cook once, vary the plate\",\"id\":\"cook\"}],\"lessons\":[{\"needs\":[],\"teaches\":[\"groups\"],\"id\":\"groups\",\"v\":1,\"title\":\"Think in equal groups\",\"goal\":\"Find a total from equal groups.\",\"body\":\"A product counts repeated equal groups. Write the number of groups first and the amount in one group second. Check that each group has the same size.\",\"example\":\"3 groups of 4 = 4 + 4 + 4 = 12\",\"ref\":\"groups\",\"locator\":\"Repeated addition example\",\"tasks\":[{\"id\":\"product\",\"type\":\"math.scale\",\"max\":12,\"q\":\"There are {x} groups of {y} objects. How many altogether?\",\"why\":\"Multiply the number of groups by the amount per group.\"}],\"unit\":\"shop\"},{\"needs\":[\"groups\"],\"teaches\":[\"labels\"],\"id\":\"labels\",\"title\":\"Read the whole label\",\"goal\":\"Scale protein from one serving to a portion.\",\"body\":\"Look for the serving size first. On a per-serving label, multiply the printed nutrient amount by the number of servings you actually use. All package values and shopping targets in this lab are fictional practice data.\",\"example\":\"Practice label per serving\\n8 g protein   14 g carbohydrate   4 g fat\\nTwo servings give 16 g protein, 28 g carbohydrate and 8 g fat.\",\"ref\":\"fda\",\"locator\":\"Serving size and servings per container\",\"tasks\":[{\"type\":\"number\",\"q\":\"How many grams of protein in 1½ servings of this example?\",\"answer\":12,\"why\":\"8 × 1.5 = 12. Serving size is a reference for the math.\",\"id\":\"try\"},{\"type\":\"math.scale\",\"max\":12,\"q\":\"A practice label lists {x} g of carbohydrate per serving. Find the grams in {y} servings.\",\"why\":\"Multiply the number of groups by the amount per group.\",\"id\":\"apply\"}],\"unit\":\"shop\"},{\"needs\":[\"labels\"],\"teaches\":[\"b\"],\"id\":\"b\",\"title\":\"Find a reliable B12 source\",\"goal\":\"Check whether a product supplies B12.\",\"body\":\"A vegan diet needs a reliable source of B12, such as fortified foods or a suitable supplement. Fortification varies. Check the product for B12 before counting it as a source.\",\"example\":\"Compare two fictional cartons.\\nA lists water and soybeans.\\nB explicitly lists vitamin B12 in its nutrition panel.\",\"ref\":\"nih\",\"locator\":\"What foods provide vitamin B12?\",\"tasks\":[{\"type\":\"choice\",\"q\":\"Which carton gives evidence of B12?\",\"answer\":1,\"why\":\"The ingredient category alone cannot establish B12 content.\",\"options\":[\"A, because it contains soy\",\"B, because its label lists B12\",\"Both, because all plant drinks are fortified\"],\"id\":\"try\"}],\"unit\":\"shop\"},{\"needs\":[\"b\"],\"teaches\":[\"variety\"],\"id\":\"variety\",\"title\":\"Build a varied pantry\",\"goal\":\"Identify nutrients worth checking across meals.\",\"body\":\"Think beyond protein. Check sources of calcium, iron, iodine, zinc, vitamin D, B12 and omega-3 fats when planning. Vitamin C with a meal helps the body absorb plant iron. This course teaches planning skills and gives no personal intake targets.\",\"example\":\"Try a lentil bowl with peppers or a squeeze of lemon. Compare fortified products by reading their labels.\",\"ref\":\"nhs\",\"locator\":\"Iron, calcium and other sources of nutrients\",\"tasks\":[{\"type\":\"choice\",\"q\":\"Which addition brings vitamin C to a lentil bowl?\",\"answer\":0,\"why\":\"Bell peppers provide vitamin C. The lesson is to pair foods intentionally.\",\"options\":[\"Bell pepper\",\"Plain oil\",\"Salt\"],\"id\":\"try\"}],\"unit\":\"shop\"},{\"needs\":[\"variety\"],\"teaches\":[\"scale\"],\"id\":\"scale\",\"title\":\"Scale a sauce\",\"goal\":\"Use ratios when portion counts change.\",\"body\":\"Try a simple dressing. Stir lemon juice into tahini, then whisk in water a little at a time. For the same starting balance, multiply each ingredient by the same factor before adjusting to taste.\",\"example\":\"Two portions → 2 tbsp tahini + 1 tbsp lemon juice.\\nFour portions → 4 tbsp tahini + 2 tbsp lemon juice.\",\"ref\":\"kitchen\",\"locator\":\"Dressing card in this lesson\",\"tasks\":[{\"type\":\"number\",\"q\":\"For six portions, how many tablespoons of lemon juice?\",\"answer\":3,\"why\":\"Six portions need three batches of the original dressing.\",\"id\":\"try\"}],\"unit\":\"cook\"},{\"needs\":[\"scale\"],\"teaches\":[\"texture\"],\"id\":\"texture\",\"title\":\"Contrast textures\",\"goal\":\"Plan a second use for leftover ingredients.\",\"body\":\"Use a cooked grain, a protein food, vegetables and a sauce as a starting point. Divide ingredients before dressing. Keeping crunchy toppings separate lets you change the texture just before serving.\",\"example\":\"Monday → warm lentil bowl with lemon dressing.\\nTuesday → lentil wrap with shredded cabbage and a tangy spread.\",\"ref\":\"kitchen\",\"locator\":\"Lunch pair in this lesson\",\"tasks\":[{\"type\":\"choice\",\"q\":\"Which step preserves the crunch of cabbage until lunch?\",\"answer\":1,\"why\":\"Keeping the wet and crunchy components apart gives you control over texture.\",\"options\":[\"Soak it in dressing overnight\",\"Store it separately and add at serving\",\"Blend it into the sauce\"],\"id\":\"try\"}],\"unit\":\"cook\"},{\"needs\":[\"texture\"],\"teaches\":[\"basket\"],\"id\":\"basket\",\"title\":\"Shop within two limits\",\"goal\":\"Compare baskets against a budget and a protein goal.\",\"body\":\"Check the whole basket total and the amount of protein purchased. Values below apply to each entire mock package. This exercise does not evaluate a complete diet.\",\"example\":\"Example → Two $2 packs with 18 g each give 36 g for $4.\",\"ref\":\"kitchen\",\"locator\":\"Basket labels in this lesson\",\"tasks\":[{\"type\":\"plan.basket\",\"q\":\"Choose at least two different items and meet both limits.\",\"answer\":[1,1,1,0],\"why\":\"Add up the whole-package values. Several combinations can work.\",\"items\":[[\"Tofu\",250,32],[\"Lentils\",180,24],[\"Rice\",140,6],[\"Peas\",190,12]],\"budget\":600,\"target\":60,\"variety\":2,\"unit\":\"g protein\",\"id\":\"try\"}],\"unit\":\"cook\"},{\"needs\":[\"basket\"],\"teaches\":[\"final\"],\"id\":\"final\",\"title\":\"Plan five lunches\",\"goal\":\"Scale dressing and buy enough lunch bases for a week.\",\"body\":\"Draft a Monday–Friday menu on paper. Use a bowl twice, a wrap twice and one remix. Choose your vegetables and sauce separately. Here we check only the number and variety of lunch bases and their cost.\",\"example\":\"Use the two-serving dressing card with 2 tbsp tahini per batch. Mock pack labels below list the number of lunch bases per pack.\",\"ref\":\"kitchen\",\"locator\":\"Week plan and example shopping labels\",\"tasks\":[{\"type\":\"number\",\"q\":\"How many tablespoons of tahini for five portions?\",\"answer\":5,\"why\":\"One tablespoon per serving gives five.\",\"id\":\"try\"},{\"type\":\"plan.basket\",\"q\":\"Cover five lunches with at least two types of base.\",\"answer\":[1,1,0],\"why\":\"Try dividing the week between a two-portion pack and a three-portion pack.\",\"items\":[[\"Rice\",240,2],[\"Wraps\",330,3],[\"Quinoa\",280,2]],\"budget\":600,\"target\":5,\"variety\":2,\"unit\":\"portions\",\"id\":\"apply\"}],\"boss\":true,\"unit\":\"cook\"}],\"lock\":{\"choice\":1,\"math.scale\":1,\"number\":1,\"plan.basket\":1}}]");
+// Trusted capability registry. Packages contain names and data only.
+function guard(ok, message) {
+  if (!ok) throw Error(message)
+}
+const registry = new Map()
+const isText = s => typeof s === 'string' && !!s.trim() && s.length <= 5000
+const whole = (n, low, high) => Number.isSafeInteger(n) && n >= low && n <= high
+function register(id, descriptor) {
+  guard(/^[a-z][a-z0-9.-]+$/.test(id) && !registry.has(id), 'duplicate/invalid capability')
+  const {view, validate, grade, version = 1, generate = a => a} = descriptor
+  guard([validate, grade, generate].every(fn => typeof fn === 'function') &&
+    isText(view) && whole(version,1,100), 'invalid capability manifest')
+  registry.set(id, {view, validate, grade, generate, version})
+}
+function assess(a, value) {
+  const {grade} = registry.get(a.type)
+  const score = Number(grade(a,value))
+  guard(Number.isFinite(score) && score >= 0 && score <= 1, 'invalid grade')
+  return {score, correct:score===1, feedback:a.why}
+}
+function instance(a, seed=0) {
+  guard(whole(seed,0,2147483647), 'bad seed')
+  const item = registry.get(a.type).generate(a,seed)
+  return {...a,...item}
+}
+const strings = xs => Array.isArray(xs) && whole(xs.length,2,12) &&
+  xs.every(isText) && new Set(xs).size === xs.length
+const idx = (a,i) => whole(i,0,a.options.length-1)
+register('choice', {
+  view:'choice',
+  validate:a=>guard(strings(a.options) && idx(a,a.answer),'need unique options and valid zero-based answer'),
+  grade:(a,v)=>a.answer===v
+})
+register('multi', {
+  view:'multi',
+  validate:a=>guard(strings(a.options) && Array.isArray(a.answer) && a.answer.length &&
+    a.answer.every(i=>idx(a,i)) && new Set(a.answer).size===a.answer.length,'invalid multiple selection'),
+  grade:(a,v)=>Array.isArray(v) && v.length===a.answer.length && a.answer.every(i=>v.includes(i))
+})
+const numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/
+function numeric(a,v) {
+  return ['number','string'].includes(typeof v) && numberPattern.test(String(v).trim()) &&
+    Math.abs(Number(v)-a.answer) <= (a.tolerance??0)
+}
+register('number', {
+  view:'input',
+  validate:a=>guard(Number.isFinite(a.answer) && (a.tolerance===undefined ||
+    (Number.isFinite(a.tolerance)&&a.tolerance>=0)), 'invalid number or tolerance'),
+  grade:numeric
+})
+const norm = s=>s.trim().toLowerCase().replace(/\s+/g,' ')
+for (const type of ['text','cloze']) register(type, {
+  view:'input',
+  validate:a=>guard(Array.isArray(a.answer)&&a.answer.length&&a.answer.every(isText)&&
+    (type!=='cloze'||a.q.includes('___')),'expected aliases or missing ___'),
+  grade:(a,v)=>isText(v)&&a.answer.some(s=>norm(s)===norm(v))
+})
+for (const type of ['order','match']) register(type, {
+  view:'list',
+  validate:a=>guard(strings(a.answer)&&(type==='order'||(strings(a.left)&&a.left.length===a.answer.length)),
+    'need distinct ordered answers and matching labels'),
+  grade:(a,v)=>Array.isArray(v)&&v.length===a.answer.length ?
+    a.answer.filter((s,i)=>s===v[i]).length/v.length : 0
+})
+register('math.scale', {
+  view:'input',
+  validate:a=>guard(whole(a.max,2,1000)&&a.q.includes('{x}')&&a.q.includes('{y}')&&
+    a.tolerance===undefined,'max 2–1000 and {x}, {y} required'),
+  generate(a,seed) {
+    const x=1+(seed*7+2)%a.max, y=1+(Math.floor(seed/a.max)+seed*3+1)%a.max
+    return {q:a.q.replaceAll('{x}',x).replaceAll('{y}',y),answer:x*y,why:a.why+' '+x+' × '+y+' = '+x*y+'.'}
+  },
+  grade:numeric
+})
+function totals(a,counts) {
+  return a.items.reduce(([cost,amount],row,i)=>[cost+row[1]*counts[i],amount+row[2]*counts[i]],[0,0])
+}
+register('plan.basket',{
+  view:'basket',
+  validate(a) {
+    guard(Array.isArray(a.items)&&whole(a.items.length,2,10)&&a.items.every(r=>
+      Array.isArray(r)&&r.length===3&&isText(r[0])&&whole(r[1],1,100000)&&whole(r[2],0,10000)) &&
+      whole(a.budget,1,100000)&&whole(a.target,1,100000)&&whole(a.variety,1,a.items.length)&&
+      isText(a.unit),'invalid basket')
+    guard(assess(a,a.answer).correct,'provide a feasible reference basket')
+  },
+  grade(a,v) {
+    if(!Array.isArray(v)||v.length!==a.items.length||!v.every(n=>whole(n,0,12))) return false
+    const [cost,amount]=totals(a,v)
+    return cost<=a.budget && amount>=a.target && v.filter(n=>n>0).length>=a.variety
+  }
+})
+// A small teaching model. No eval, assembler, memory or external calls.
+function machine(code, initial=0) {
+  guard(isText(code),'enter instructions')
+  const lines=code.trim().toLowerCase().split('\n')
+  guard(lines.length<=10,'ten lines maximum')
+  const r=[initial,0,0,0], trace=[]
+  for (const line of lines) {
+    const m=/^\s*(mov|add|sub)\s+w([0-3])\s*,\s*(?:w([0-3])\s*,\s*)?(?:#(\d{1,3})|w([0-3]))\s*$/.exec(line)
+    guard(m && (m[1]==='mov')===(m[3]===undefined),'Use mov wD, #N or add/sub wD, wS, wT (or #N).')
+    const n=m[4]===undefined?r[m[5]]:Number(m[4])
+    r[m[2]]=(m[1]==='mov'?n:r[m[3]]+(m[1]==='add'?n:-n))>>>0
+    trace.push([...r])
+  }
+  return trace
+}
+register('arm.words',{
+  view:'code',
+  validate(a) {
+    guard(Array.isArray(a.cases)&&whole(a.cases.length,2,10)&&a.cases.every(row=>
+      Array.isArray(row)&&row.length===2&&row.every(n=>whole(n,0,4294967295)))&&
+      assess(a,a.answer).correct,'reference program failed')
+  },
+  grade:(a,v)=>a.cases.every(([x,y])=>machine(v,x).at(-1)[0]===y)
+})
+
+
+const validKey=s=>typeof s==='string' && s!=='constructor' && /^[a-z][a-z0-9-]{0,47}$/.test(s)
+const distinct=xs=>new Set(xs).size===xs.length
+const sequence=xs=>Array.isArray(xs)&&whole(xs.length,1,200)
+function keys(xs,where) {
+  guard(Array.isArray(xs)&&xs.every(validKey)&&distinct(xs),where+' must be unique identifiers')
+}
+function validateCourse(c) {
+  guard(c?.format===1&&validKey(c.id)&&whole(c.version,1,10000),'CK01 bad format/id/version')
+  for(const k of ['title','description','category','author','rights','level'])guard(isText(c[k]),'CK02 '+k)
+  for(const k of ['cover','theme']) if(c[k]!==undefined) guard(validKey(c[k]),'CK02 '+k)
+  guard(whole(c.minutes,1,5000)&&sequence(c.units)&&sequence(c.lessons),'CK03 invalid duration or empty path')
+  keys(c.units.map(u=>u.id),'units')
+  keys(c.lessons.map(l=>l.id),'lessons')
+  guard(c.units.every(u=>isText(u.title)&&c.lessons.some(l=>l.unit===u.id)),'CK04 empty or untitled unit')
+  guard(Array.isArray(c.sources),'CK05 sources')
+  keys(c.sources.map(s=>s.id),'sources')
+  for (const s of c.sources) {
+    guard([s.title,s.edition,s.rights].every(isText),'CK05 source metadata')
+    if (s.url!==undefined) guard(isText(s.url)&&new URL(s.url).protocol==='https:','CK05 HTTPS only')
+  }
+  const skills=new Set(), deps=new Map(), used=new Set()
+  for (const l of c.lessons) {
+    try {
+      guard(c.units.some(u=>u.id===l.unit)&&[l.title,l.goal,l.body].every(isText),'invalid unit/title/goal/body')
+      if (l.example!==undefined) guard(isText(l.example),'example')
+      if (l.boss!==undefined) guard(typeof l.boss==='boolean','boss')
+      if (l.v!==undefined) guard(whole(l.v,1,10000),'module version')
+      keys(l.needs,'needs')
+      keys(l.teaches,'teaches')
+      guard(l.teaches.length,'empty competency')
+      for (const k of l.teaches) {
+        guard(!skills.has(k),'duplicate competency '+k)
+        skills.add(k)
+      }
+      deps.set(l.id,l.needs)
+      if(l.ref!==undefined)guard(c.sources.some(s=>s.id===l.ref)&&isText(l.locator),'broken source reference')
+      guard(sequence(l.tasks),'missing tasks')
+      keys(l.tasks.map(t=>t.id),'tasks')
+      for (const a of l.tasks) {
+        const cap=registry.get(a.type)
+        guard(cap&&isText(a.q)&&isText(a.why),'unknown capability or absent q/why')
+        try {cap.validate(a)} catch(e) {throw Error(a.id+' '+e.message)}
+        used.add(a.type)
+      }
+    } catch(e) {throw Error('CK06 '+l.id+' '+e.message)}
+  }
+  const reached=new Set()
+  for (const ns of deps.values())for(const k of ns)guard(skills.has(k),'CK07 missing '+k)
+  for (let pass=0;pass<c.lessons.length;pass++) {
+    let changed=false
+    for(const l of c.lessons) if(!reached.has(l.teaches[0])&&l.needs.every(k=>reached.has(k))) {
+      l.teaches.forEach(k=>reached.add(k))
+      changed=true
+    }
+    if(!changed)break
+  }
+  guard(reached.size===skills.size,'CK08 prerequisite cycle')
+  const lock=Object.fromEntries([...used].sort().map(k=>[k,registry.get(k).version]))
+  if(c.lock!==undefined)guard(c.lock&&Object.keys(c.lock).length===used.size &&
+    [...used].every(k=>c.lock[k]===lock[k]),'CK09 incompatible capability lock')
+  return {...c,lock}
+}
+function readPackage(raw) {
+  guard(typeof raw==='string'&&raw.length<=1_000_000,'Package exceeds limit')
+  const c=JSON.parse(raw)
+  guard(c?.lock,'missing lock')
+  return validateCourse(c)
+}
+function compile(input,modules=new Map()) {
+  const {units,defaults={},...rest}=input
+  guard(sequence(units),'CK03 expected units')
+  const lessons=[]
+  for(const u of units) {
+    guard(sequence(u.lessons),'CK03 expected lessons')
+    for(const item of u.lessons) {
+      const l=typeof item==='string'?modules.get(item):item
+      guard(l&&(typeof item!=='string'||item===l.id+'@'+l.v),'CK10 missing module '+String(item))
+      lessons.push({needs:[],teaches:[l.id],...l,unit:u.id,tasks:l.tasks.map(t=>({...defaults,...t}))})
+    }
+  }
+  const c=validateCourse({sources:[],...rest,units:units.map(({title,id})=>({title,id})),lessons})
+  return readPackage(JSON.stringify(c))
+}
+function status(c,state) {
+  const done=new Set(), skills=new Set()
+  for(const l of c.lessons) if(l.tasks.every(t=>state[l.id+'/'+t.id]?.passed)) {
+    done.add(l.id)
+    l.teaches.forEach(k=>skills.add(k))
+  }
+  return {done,available:l=>l.needs.every(k=>skills.has(k)),next:c.lessons.find(l=>!done.has(l.id)&&l.needs.every(k=>skills.has(k)))}
+}
+function record(state,key,ok,now) {
+  const old=state[key], due=old?.due??0
+  const stage=ok ? Math.min(4,(old?.stage??-1)+Number(now>=due)) : 0
+  state[key]={tries:1+(old?.tries??0),first:old?.first??ok,passed:old?.passed||ok,
+    stage,due:ok&&now<due?due:now+[1,3,7,14,30][stage]*86400000}
+}
+function checkSave(data) {
+  guard(data&&typeof data==='object'&&!Array.isArray(data),'Invalid progress')
+  for(const [course,records] of Object.entries(data)){
+    guard(validKey(course)&&records&&typeof records==='object'&&!Array.isArray(records),'Invalid course')
+    for (const [k,v] of Object.entries(records)) {
+      guard(k.split('/').length===2&&k.split('/').every(validKey)&&whole(v.tries,1,1000000)&&
+        typeof v.first==='boolean'&&typeof v.passed==='boolean'&&whole(v.stage,0,4)&&
+        whole(v.due,0,Number.MAX_SAFE_INTEGER),'Invalid record')
+    }
+  }
+  return data
+}
+
+// Pixel art drawn from integer primitives at two native resolutions.
+function paint(canvas){
+ const scene=canvas.dataset.art, wide=scene==='header'
+ const w=canvas.width=wide?480:120,h=canvas.height=wide?92:76
+ const ctx=canvas.getContext('2d')
+ let s=333
+ const rng=()=> (s=s*16807%2147483647)/2147483647
+ function r(x,y,b,d,color){
+  ctx.fillStyle=color
+  ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(b),Math.ceil(d))
+ }
+ function oval(x,y,a,b,c){
+  for(let i=-b;i<=b;i++){
+   const n=Math.round(a*Math.sqrt(1-(i/b)**2))
+   r(x-n,y+i,2*n+1,1,c)
+  }
+ }
+ function line(x,y,z,t,c,k=1){
+  const n=Math.max(Math.abs(x-z),Math.abs(y-t),1)
+  for(let i=0;i<=n;i++)r(x+(z-x)*i/n,y+(t-y)*i/n,k,k,c)
+ }
+ const star=(x,y,c)=>{r(x,y-2,1,5,c);r(x-1,y,3,1,c)}
+ function cloud(x,y,c){
+  r(x,y,25,2,c);r(x+4,y-2,17,3,c);r(x+7,y-4,10,3,c);r(x+10,y-5,5,2,c);r(x-6,y+3,12,1,c)
+ }
+ function pine(x,y,n,c){
+  r(x-1,y-n,2,n,c)
+  for(let i=1;i<n-2;i++){
+   const b=Math.floor(i*.22)+(i%5>2?1:0)
+   r(x-b,y-n+i,b*2+1,1,c)
+  }
+ }
+ function ridge(points,fill,edge,trees=false){
+  for(let j=1;j<points.length;j++){
+   const [a,b]=points[j-1],[x,y]=points[j]
+   for(let i=a;i<x;i++){
+    const v=b+(y-b)*(i-a)/(x-a)+Math.floor(rng()*2)
+    r(i,v,1,h,fill);r(i,v,1,2,edge)
+    if(trees&&rng()<.15)pine(i,v+2,5+Math.floor(8*rng()),fill)
+   }
+  }
+ }
+ const ink='#29263e',gold='#ffdfa4'
+ function castle(x,y){
+  r(x-16,y-24,32,24,ink);r(x-15,y-23,30,22,gold)
+  for(const [dx,d] of [[0,35],[-14,23],[14,27]]){
+   let p=x+dx
+   r(p-5,y-d,11,d,ink);r(p-4,y-d,9,d,gold);r(p+2,y-d,3,d,'#c78b65')
+   for(let i=0;i<8;i++){r(p-i,y-d-12+i*1.6,2*i+1,2,ink);if(i)r(p-i+1,y-d-12+i*1.6,2*i-1,2,'#c64b40')}
+   r(p-1,y-d+3,2,4,ink);r(p-1,y-d+10,2,3,ink)
+  }
+  r(x-4,y-10,9,10,ink);r(x-2,y-12,5,4,ink)
+  r(x,y-56,1,12,ink);r(x+1,y-55,10,4,'#ef5941');r(x+9,y-53,6,3,'#d44b36')
+ }
+ if(wide){
+  for(const [i,c] of ['#bce5df','#c6ebdf','#dbf0da','#ebf2ce','#fff5cc','#fff0bd'].entries())r(0,10*i,w,h,c)
+  oval(351,32,21,21,'#fffcdb')
+  for(const p of [[5,54],[147,11],[201,29],[246,13],[284,20],[375,12],[416,26],[457,9],[325,40]])cloud(...p,'#fffbe2')
+  ridge([[0,82],[101,90],[174,76],[223,48],[242,51],[267,32],[277,36],[289,23],[322,54],[336,47],[355,62],[393,29],[415,41],[445,23],[480,52]],'#8fc6b0','#a5cdaf')
+  ridge([[0,94],[158,92],[196,78],[227,56],[243,61],[268,44],[283,58],[296,52],[310,65],[345,70],[377,48],[401,59],[432,36],[480,41]],'#5a9f91','#73b199')
+  ridge([[0,66],[51,81],[120,93],[172,91],[222,70],[250,63],[282,75],[317,80],[373,59],[422,48],[480,33]],'#326e60','#41856a',true)
+  ridge([[0,79],[55,90],[150,96],[194,90],[229,79],[260,76],[307,83],[348,73],[371,62],[401,57],[437,61],[480,45]],'#8fbd64','#bbd96c')
+  for(let i=0;i<33;i++)r(395-i*2.4+Math.sin(i*.27)*16,59+i,4+i*.45,1,'#ffe09a')
+  castle(396,59)
+  for(let i=0;i<34;i++)pine(432+rng()*54,96,20+Math.floor(rng()*49),'#1d544a')
+  for(const [x,d] of [[242,28],[255,17],[276,23],[7,35],[18,20],[301,14]])pine(x,96,d,'#25604e')
+  for(let i=0;i<74;i++)r(192+rng()*115,84+rng()*8,2,1,rng()>.5?'#fff3b2':'#e78442')
+  for(const [x,y] of [[237,30],[245,26],[329,22],[317,18],[338,19]]){r(x,y,2,1,'#36594e');r(x+2,y+1,1,1,'#36594e');r(x+3,y,2,1,'#36594e')}
+ }else if(scene==='castle'){
+  r(0,0,w,h,'#ffb96e');r(0,30,w,h,'#ffcf80');oval(81,29,21,21,'#fff19f')
+  for(const p of [[7,19],[93,15],[38,35]])cloud(...p,'#ffe7a1')
+  ridge([[0,39],[26,49],[58,27],[86,46],[120,32]],'#d77653','#ee8853')
+  ridge([[0,61],[25,51],[55,45],[86,54],[120,42]],'#963e4b','#b64b48')
+  castle(60,59)
+  ridge([[0,71],[28,60],[62,56],[105,64],[120,56]],'#633449','#a34a4a')
+  for(let i=0;i<18;i++)r(58+Math.sin(i*.32)*6,58+i,3+i*.43,1,'#f7b15c')
+  for(const x of [2,9,19,26,93,103,109,116])pine(x,79,12+Math.floor(rng()*26),ink)
+ }else if(scene==='chip'){
+  r(0,0,w,h,'#294675')
+  for(let i=0;i<16;i++){
+   const y=Math.floor(rng()*75),x=i%2?0:120,end=i%2?29:91
+   line(x,y,end,y,'#41649b');line(end,y,60,38,'#41649b');r(end-1,y-1,3,3,'#80bbca')
+  }
+  oval(62,66,36,5,'#1a2b51')
+  r(34,10,52,46,ink);r(35,8,50,45,ink);r(36,10,47,43,'#ddd3ae')
+  r(38,10,44,2,'#fff5d0');r(77,12,6,39,'#b0a18d')
+  r(40,14,35,29,ink);r(42,16,31,24,'#184548')
+  line(46,21,51,26,'#80ffb0',2);line(51,27,46,32,'#80ffb0',2);r(57,32,9,2,'#80ffb0')
+  r(43,47,5,2,'#699487');r(62,46,12,2,ink)
+  for(let i=0;i<12;i++)r(31-i/2,54+i,56+i,1,i>8?ink:'#d9c7ae')
+  for(let j=0;j<3;j++)for(let i=0;i<10;i++)r(33+i*5-j,55+j*3,4,2,'#5b5567')
+  for(const p of [[19,29],[99,39],[93,11],[26,54]])star(...p,'#98ffcc')
+ }else if(scene==='bowl'){
+  r(0,0,w,h,'#add480')
+  for(let i=0;i<45;i++)oval(Math.round(rng()*120),Math.round(rng()*76),2,1,'#92c36a')
+  oval(60,65,41,6,'#749d51')
+  for(let i=0;i<28;i++){
+   const b=Math.round(37*Math.sqrt(1-(i/29)**2))
+   r(60-b,37+i,2*b,1,ink);r(62-b,37+i,2*b-4,1,i<9?'#e17c3d':'#ffac52')
+   r(64-b,37+i,4,1,'#ffe091')
+  }
+  r(48,64,24,3,ink);oval(60,36,37,15,ink);oval(60,36,35,13,'#fff5d1')
+  for(let i=0;i<12;i++){let x=33+i*4,y=24+Math.round(rng()*11);oval(x,y,7,7,'#204634');oval(x,y-1,6,5,i%2?'#439841':'#74bb39');r(x-4,y-4,4,2,'#b7e44e')}
+  for(const [x,y] of [[38,31],[46,38],[63,33],[80,37]]){oval(x,y,6,6,'#8a3734');oval(x,y-1,5,5,'#ed5430');r(x-2,y-4,3,2,'#ffb44b')}
+  for(const [x,y] of [[44,22],[53,31],[69,23],[58,17],[72,34]]){r(x,y,12,11,'#95522d');r(x+1,y+1,10,8,'#efac4d');r(x+1,y+1,9,5,'#ffe699');r(x+4,y+2,3,1,'#c07d3a')}
+  for(let i=0;i<2;i++){line(78+i*3,28,100+i*7,5+i*3,ink,3);line(78+i*3,28,100+i*7,5+i*3,'#a45e36',2)}
+  for(const p of [[21,20],[100,51],[36,12]])star(...p,'#ffffbd')
+ }else{
+  r(0,0,w,h,'#8974cb')
+  for(let i=0;i<12;i++){line(0,12*i-60,120,12*i,'#9d8ad7');line(0,12*i,120,12*i-60,'#9d8ad7')}
+  const nodes=[[60,12],[28,30],[92,30],[60,48],[28,48],[92,48],[60,65],[60,30]]
+  for(const [a,b] of [[0,1],[0,2],[1,3],[2,3],[1,4],[2,5],[4,6],[5,6],[6,3],[0,7],[7,4],[7,5]]){
+   line(...nodes[a],...nodes[b],ink,3);line(...nodes[a],...nodes[b],'#fff4c7')
+  }
+  nodes.forEach(([x,y],i)=>{oval(x,y,6,6,ink);oval(x,y-1,5,4,i%2?'#72e3c8':'#ffd85d');r(x-2,y-3,3,2,'#fffae2')})
+  for(const p of [[12,31],[36,11],[104,58],[83,63],[80,17]])star(...p,'#fff2c0')
+ }
+}
+
+
+
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const money=n=>'$'+(n/100).toFixed(2)
+function choices(a,box,multi){
+ box.innerHTML=a.options.map((o,i)=>`<label class="choice"><input type="${multi?'checkbox':'radio'}" name="option" value="${i}">${esc(o)}</label>`).join('')
+ return ()=>{
+  const values=[...box.querySelectorAll(':checked')].map(n=>+n.value)
+  if(!values.length)throw Error('Select an answer.')
+  return multi?values:values[0]
+ }
+}
+const views=new Map([
+ ['choice',choices],['multi',(a,b)=>choices(a,b,true)],
+ ['input',(a,b)=>{
+  b.innerHTML='<input class="answer" aria-label="Your answer" placeholder="Your answer" autocomplete="off">'
+  return ()=>b.firstChild.value
+ }],
+ ['code',(a,b)=>{
+  b.innerHTML='<textarea rows="4" aria-label="Instructions" spellcheck="false" placeholder="Write instructions here"></textarea><small>Use w0–w3 and mov, add or sub. Up to 10 lines. Output in w0.</small>'
+  return ()=>b.firstChild.value
+ }],
+ ['list',(a,b)=>{
+  b.innerHTML=a.answer.map((_,i)=>`<label class="row">${esc(a.type==='match'?a.left[i]:'Step '+(i+1))}<select class="answer"><option value="">Choose…</option>${a.answer.slice().sort().map(s=>'<option>'+esc(s)+'</option>').join('')}</select></label>`).join('')
+  return ()=>[...b.querySelectorAll('select')].map(x=>x.value)
+ }],
+ ['basket',(a,b)=>{
+  b.innerHTML=a.items.map(([n,c,g])=>`<label class="row basket"><span>${esc(n)} <small>${money(c)} · ${g} ${esc(a.unit)} each</small></span><input type="number" value="0" required min="0" max="12"></label>`).join('')+'<output></output>'
+  const values=()=>[...b.querySelectorAll('input')].map(x=>Number(x.value))
+  b.oninput=()=>{
+   const [c,g]=totals(a,values())
+   b.lastChild.textContent=money(c)+' of '+money(a.budget)+' budget  ·  '+g+' / '+a.target+' '+a.unit+'  ·  '+values().filter(x=>x>0).length+' / '+a.variety+' types'
+  }
+  b.oninput()
+  return values
+ }]
+])
+
+
+
+
+
+
+const $=sel=>document.querySelector(sel),main=$('main')
+const button=(href,label)=>`<a class="btn primary" href="#${href}">${esc(label)} <span class="arrow">→</span></a>`
+const art=name=>`<canvas aria-hidden="true" data-art="${esc(name)}"></canvas>`
+let store={},theme='auto',category='All courses',query=''
+function warn(){ $('#storage').textContent='Storage unavailable. Save a progress file before closing.' }
+try {
+ store=checkSave(JSON.parse(localStorage.getItem('ck.progress.1')||'{}'))
+ theme=localStorage.getItem('ck.theme')||theme
+}catch{warn()}
+function persist(){
+ try{localStorage.setItem('ck.progress.1',JSON.stringify(store));localStorage.setItem('ck.theme',theme)}catch{warn()}
+ points()
+}
+function points(){
+ const count=Object.values(store).flatMap(s=>Object.values(s)).filter(a=>a.passed).length
+ $('#points').innerHTML='<span class="bolt">⚡</span> '+count*10+' XP'
+}
+const data=c=>store[c.id]??={}
+const path=(c,l)=>'course/'+c.id+(l?'/'+l.id:'')
+function download(filename,obj) {
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
+ a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function upload(progress){
+ const file=$('#upload')
+ file.value=''
+ file.accept=progress?'.json':'.coursekit,.json'
+ file.onchange=async()=>{
+  try{
+   const f=file.files[0]
+   if(!f)return
+   if(f.size>2e6)throw Error('File too large.')
+   const raw=await f.text()
+   if(progress){
+    const recovered=checkSave(JSON.parse(raw))
+    if(!confirm('Replace current progress with this backup?'))return
+    store=recovered;persist();$('dialog').close();render()
+   }else{
+    const c=readPackage(raw)
+    if(catalog.some(x=>x.id===c.id))throw Error('This course ID is already in your library.')
+    catalog.push(c);category='All courses';query='';location.hash=path(c)
+   }
+  }catch(e){alert('Import failed. '+e.message)}
+ }
+ file.click()
+}
+$('#theme').value=theme
+$('#theme').onchange=e=>{theme=e.target.value;persist();render()}
+$('#settings').onclick=()=>$('dialog').showModal()
+$('#backup').onclick=()=>download('coursekit.progress.json',store)
+$('#restore').onclick=()=>upload(true)
+function draw(){main.querySelectorAll('canvas').forEach(paint)}
+function card(c,detail=false){
+ const st=status(c,data(c))
+ return `<article>${art(c.cover)}<div class="pad"><div class="eyebrow">${esc(c.category)}</div>
+ <h2>${esc(c.title)}</h2><p>${esc(c.description)}</p>
+ <small>${c.lessons.length} lessons  ·  ~${c.minutes} min</small>
+ ${st.done.size?`<progress aria-label="Lessons complete" max="${c.lessons.length}" value="${st.done.size}"></progress><small>${st.done.size} completed</small>`:''}
+ ${detail?button(path(c,st.next||c.lessons[0]),st.next?st.done.size?'Continue':'Start course':'Replay course'):
+ button(path(c),st.done.size?'View progress':'View course')}</div></article>`
+}
+function library(){
+ const categories=['All courses',...new Set(catalog.map(c=>c.category))]
+ main.innerHTML=`<section class="hero">${art('header')}<div><h1>Course library</h1><p>${catalog.length} courses &nbsp;·&nbsp; ${catalog.reduce((n,c)=>n+c.lessons.length,0)} lessons</p></div></section>
+ <div class="filters">${categories.map(s=>`<button class="${category===s?'active':''}" aria-pressed="${category===s}">${esc(s)}</button>`).join('')}<input type="search" placeholder="Search courses…" aria-label="Search courses" value="${esc(query)}"></div>
+ <div class="grid"></div><div class="row foot"><small>CourseKit · Local preview</small><button id="open">＋ Import course</button></div>`
+ function filter(){
+  $('.grid').innerHTML=catalog.filter(c=>(category==='All courses'||c.category===category)&&
+    [c.title,c.category,c.description].join(' ').toLowerCase().includes(query.toLowerCase())).map(c=>card(c)).join('')||'<p>No matches. Try a different search or category.</p>'
+  draw()
+ }
+ main.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{category=b.textContent;library()})
+ $('.filters input').oninput=e=>{query=e.target.value;filter()}
+ $('#open').onclick=()=>upload(false)
+ filter()
+}
+function landing(c){
+ const st=status(c,data(c))
+ main.innerHTML=`<div class="cols"><div>${card(c,true)}
+ <p><small>${esc(c.level)} · No prior study required<br>${esc(c.author)} · v${c.version}<br>${esc(c.rights)}</small></p>
+ <button id="save">↓ Download course</button></div><section>
+ <a href="#library">← Library</a><h1 class="unit">Learning path</h1>
+ ${c.units.map(u=>`<h3 class="unit">${esc(u.title)}</h3>${c.lessons.filter(l=>l.unit===u.id).map(l=>{
+ const open=st.available(l)
+ const label=`<span class="node">${st.done.has(l.id)?'✓':l.boss?'★':c.lessons.indexOf(l)+1}</span><span>${esc(l.title)}<small>${esc(l.goal)}</small></span>${open?'→':'Locked'}`
+ return open?`<a class="stop" href="#${path(c,l)}">${label}</a>`:`<button class="stop" disabled>${label}</button>`
+ }).join('')}`).join('')}</section></div>`
+ $('#save').onclick=()=>download(c.id+'.coursekit',c)
+ draw()
+}
+function lesson(c,l,index){
+ if(index===undefined)index=Math.max(0,l.tasks.findIndex(t=>!data(c)[l.id+'/'+t.id]?.passed))
+ const t=l.tasks[index],key=l.id+'/'+t.id,state=data(c),a=instance(t,state[key]?.tries||0)
+ const src=c.sources.find(s=>s.id===l.ref)
+ main.innerHTML=`<section class="content"><div class="row"><a href="#${path(c)}">← ${esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
+ <div class="panel"><div class="eyebrow">${l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
+ <h1>${esc(l.title)}</h1><p>${esc(l.body)}</p>${l.example?'<pre>'+esc(l.example)+'</pre>':''}
+ ${src?`<details><summary>Source &amp; reference</summary><p>${src.url?`<a target="_blank" rel="noreferrer" href="${esc(src.url)}">${esc(src.title)} ↗</a>`:esc(src.title)}<br>${esc(l.locator)} · ${esc(src.edition)}<br>${esc(src.rights)}</p></details>`:''}
+ <hr><h3>${esc(a.q)}</h3><form id="exercise"><div id="controls"></div>
+ <div role="status" class="feedback"></div><div class="actions"><button class="primary">Check answer</button></div></form></div></section>`
+ const read=views.get(registry.get(a.type).view)(a,$('#controls'))
+ const note=$('.feedback')
+ $('#exercise').onsubmit=e=>{
+  e.preventDefault()
+  try{
+   const v=read(), result=assess(a,v), fresh=!state[key]?.passed
+   record(state,key,result.correct,Date.now());persist()
+   note.textContent=(result.correct?fresh?'Correct! +10 XP':'Correct!':'Try again.')+' '+a.why
+   if(a.type==='arm.words')note.textContent+='\n'+a.cases.map(([x,y])=>'Input '+x+' → '+machine(v,x).at(-1)[0]+' (expected '+y+')').join('\n')
+   if(!result.correct)return
+   note.classList.add('good')
+   $('#controls').querySelectorAll('input,select,textarea').forEach(n=>n.disabled=true)
+   const st=status(c,state)
+   const next=index+1<l.tasks.length
+   if(!next&&!st.next)note.textContent+='\n★ Course complete! You earned the '+c.title+' badge.'
+   $('.actions').innerHTML=next?'<button type="button" class="primary">Continue →</button>':
+     button(path(c,st.next),st.next?'Next lesson':'See progress')+'<a href="#library">Library</a>'
+   $('#exercise').onsubmit=e=>e.preventDefault()
+   if(next)$('.actions button').onclick=()=>{lesson(c,l,index+1);main.focus();window.scrollTo(0,0)}
+   $('.actions').firstChild.focus()
+  }catch(err){note.textContent=err.message}
+ }
+}
+function overview(practice){
+ main.innerHTML=`<section class="content"><h1>${practice?'Practice':'Your progress'}</h1><p>${practice?'Due reviews appear first. Replay any lesson you’ve tried.':'First attempts measure recall. XP counts each solved activity once.'}</p><div id="list"></div></section>`
+ const reviews=[]
+ for(const c of catalog){
+  const state=data(c),st=status(c,state),records=Object.values(state)
+  if(!practice)$('#list').insertAdjacentHTML('beforeend',`<a class="stop" href="#${path(c)}"><span class="node">${!st.next?'★':st.done.size}</span><span>${esc(c.title)}<small>${st.done.size} of ${c.lessons.length} lessons · ${records.filter(x=>x.first).length} / ${records.length} correct on first try</small></span>→</a>`)
+  for(const l of c.lessons){
+   const due=Math.min(...l.tasks.map(t=>state[l.id+'/'+t.id]?.due??Infinity))
+   if(Number.isFinite(due))reviews.push({c,l,due})
+  }
+ }
+ if(practice)$('#list').innerHTML=reviews.sort((a,b)=>a.due-b.due).map(({c,l,due})=>`<a class="stop" href="#${path(c,l)}"><span>${esc(l.title)}<small>${esc(c.title)} · ${due<=Date.now()?'Due now':'Review '+new Date(due).toLocaleDateString()}</small></span>→</a>`).join('')||'Start a lesson to build your review queue. '+button('library','Find a course')
+}
+function render(){
+ const [page,id,lid]=location.hash.slice(1).split('/')
+ const c=page==='course'&&catalog.find(x=>x.id===id)
+ const l=c&&c.lessons.find(x=>x.id===lid)
+ document.body.dataset.theme=theme==='auto'?(c?.theme||'adventure'):theme
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(c?'library':page||'library')))
+ points()
+ if(l&&status(c,data(c)).available(l))lesson(c,l)
+ else if(c)landing(c)
+ else if(['progress','practice'].includes(page))overview(page==='practice')
+ else library()
+ main.focus();window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',render)
+render()
+</script></body></html>

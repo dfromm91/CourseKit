@@ -1,0 +1,58 @@
+import {indexSource,search,verifyRefs} from './source.js'
+import {readFileSync as read, writeFileSync as write, readdirSync, mkdirSync, renameSync} from 'node:fs'
+import {createServer} from 'node:http'
+import {compile,readPackage} from '../src/model.js'
+import {registry} from '../src/activities.js'
+
+const load=file=>read(file,'utf8')
+const json=file=>JSON.parse(load(file))
+const list=dir=>readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>dir+'/'+f)
+const mods=new Map()
+const [cmd='check',file]=process.argv.slice(2)
+const buildCourse=f=>{
+  try {
+    return f.endsWith('.coursekit')?readPackage(load(f)):compile(json(f),mods)
+  } catch(e) {throw Error(f+' '+e.message)}
+}
+try {
+  for(const f of list('modules')) {
+    const m=json(f), k=m.id+'@'+m.v
+    if(mods.has(k))throw Error('duplicate module '+k)
+    mods.set(k,m)
+  }
+  if(cmd==='find')console.log(JSON.stringify(search(indexSource(file),process.argv.slice(4).join(' '))))
+  else if(cmd==='verify')console.log(verifyRefs(indexSource(file),buildCourse(process.argv[4]),process.argv[5]),'verified lesson references')
+  else if(cmd==='capabilities')console.log(JSON.stringify({types:[...registry.keys()],modules:[...mods.keys()]}))
+  else if(cmd==='new')write(file,load('examples/minimal.json'),{flag:'wx'})
+  else if(cmd==='preview') {
+    const html=load('dist/index.html')
+    createServer((req,res)=>{
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'})
+      res.end(html)
+    }).listen(4173,'127.0.0.1',()=>console.log('http://127.0.0.1:4173'))
+  } else if(['check','build','inspect'].includes(cmd)) {
+    const courses=(file?[file]:list('courses')).map(buildCourse)
+    if(new Set(courses.map(c=>c.id)).size!==courses.length) throw Error('duplicate course ID')
+    for(const c of courses) {
+      const gaps=c.lessons.filter(l=>!l.ref).map(l=>l.id)
+      console.log(c.id,c.lessons.length,'lessons · no source:',gaps.join(', ')||'none')
+      if(cmd==='inspect')console.log(JSON.stringify(c,null,2))
+    }
+    if(cmd==='build') {
+      // Trusted project modules only. Keep imports single-line and named exports.
+      const js=['src/activities.js','src/model.js','web/art.js','web/views.js','web/app.js']
+        .map(f=>load(f).replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n')
+      const payload=JSON.stringify(JSON.stringify(courses)).replaceAll('<','\\u003c')
+      const html=load('web/shell.html').replace('/*STYLES*/',()=>load('web/style.css'))
+        .replace('/*APP*/',()=>'const catalog=JSON.parse('+payload+');\n'+js)
+      mkdirSync('dist',{recursive:true})
+      for(const [f,data] of [...courses.map(c=>[c.id+'.coursekit',JSON.stringify(c)]),['index.html',html]]) {
+        write('dist/'+f+'.tmp',data)
+        renameSync('dist/'+f+'.tmp','dist/'+f)
+      }
+    }
+  } else throw Error('Usage: node tools/ck.js new|check|inspect|build|capabilities|preview|find|verify [path]')
+} catch(e) {
+  console.error('CourseKit:',e.message)
+  process.exitCode=1
+}
