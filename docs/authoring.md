@@ -68,3 +68,9 @@ Set `"templates":{"times":{"type":"math.scale","max":8,"q":"{x} times {y}?","why
 ## One unit at a time
 
 `node tools/ck.js scope courses/academy.json extra > draft.json` exports a scaffold for a new unit. Change extra to make to edit Academy’s existing first unit. Edit only the unit object, then run `node tools/ck.js patch courses/academy.json draft.json next.json`. An existing unit ID replaces that whole unit. A new ID appends a unit. The compiler checks the complete result, increments the version on change and refuses to overwrite an existing destination. Review the diff before adopting the file. See the [builder workflow](../skills/course-builder/SKILL.md).
+
+## Evidence audit
+
+Try `node tools/ck.js evidence examples/packing.json guide examples/packing.txt`. The [example](../examples/packing.json) references the objective with lesson ref and locator, displays individual claims in the claims array and links a task's cite after submission. Add source ID and local filename pairs for other indexes. The command emits a row per objective, explicit claim and answer. An unavailable index is unchecked. Missing, stale, unchecked or invalid evidence returns exit 2. A malformed course, including an undeclared source ID, fails compilation with exit 1. A verified locator establishes that the passage exists. Human review must establish support. Prose outside the claims array is not automatically fact-checked.
+
+Builds project author data onto a list of public fields. A custom trusted capability must declare a fields array for any extra serialized properties besides id, type, q, why and cite. The default is ["answer"]. Validate every declared field. Keep excerpts and private data out of all public fields, including feedback, metadata and links. The compiler cannot detect a secret pasted into a lesson. Keep draft inputs outside courses/ and distribute only reviewed artifacts.

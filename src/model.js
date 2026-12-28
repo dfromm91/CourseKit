@@ -5,6 +5,27 @@ const sequence=xs=>Array.isArray(xs)&&whole(xs.length,1,200)
 function keys(xs,where) {
   guard(Array.isArray(xs)&&xs.every(validKey)&&distinct(xs),where+' must be unique identifiers')
 }
+// Only declared fields can cross from author files into portable artifacts.
+function pickFields(o,names){
+  return Object.fromEntries(names.filter(k=>Object.hasOwn(o,k)).map(k=>[k,o[k]]))
+}
+function publicData(c,lock){
+  const cite=ref=>pickFields(ref,['ref','locator'])
+  const root=pickFields(c,['id','format','version','title','description','minutes','category','level','author','rights','theme','cover'])
+  const sources=c.sources.map(s=>pickFields(s,['id','title','edition','rights','url']))
+  const units=c.units.map(u=>pickFields(u,['id','title']))
+  const lessons=c.lessons.map(l=>{
+    const lesson=pickFields(l,['id','unit','title','body','goal','example','needs','teaches','boss','graph','v','kind','assesses','ref','locator'])
+    if(l.claims)lesson.claims=l.claims.map(cl=>({text:cl.text,...cite(cl)}))
+    lesson.tasks=l.tasks.map(a=>{
+      const out=pickFields(a,['id','type','q','why',...registry.get(a.type).fields])
+      if(a.cite)out.cite=cite(a.cite)
+      return out
+    })
+    return lesson
+  })
+  return {...root,sources,units,lessons,lock}
+}
 export function validateCourse(c) {
   guard(c?.format===1&&validKey(c.id)&&whole(c.version,1,10000),'CK01 bad format/id/version')
   for(const k of ['title','description','category','author','rights','level'])guard(isText(c[k]),'CK02 '+k)
@@ -19,6 +40,7 @@ export function validateCourse(c) {
     guard([s.title,s.edition,s.rights].every(isText),'CK05 source metadata')
     if (s.url!==undefined) guard(isText(s.url)&&new URL(s.url).protocol==='https:','CK05 HTTPS only')
   }
+  const cited=x=>x&&c.sources.some(s=>s.id===x.ref)&&isText(x.locator)
   const skills=new Set(), deps=new Map(), used=new Set()
   for (const l of c.lessons) {
     try {
@@ -34,10 +56,21 @@ export function validateCourse(c) {
         skills.add(k)
       }
       deps.set(l.id,l.needs)
-      if(l.ref!==undefined)guard(c.sources.some(s=>s.id===l.ref)&&isText(l.locator),'broken source reference')
+      if(l.ref!==undefined||l.locator!==undefined)guard(cited(l),'broken source reference')
+      if(l.claims!==undefined)guard(sequence(l.claims)&&l.claims.every(x=>cited(x)&&isText(x.text)),'invalid claim or source')
+      if(l.graph!==undefined){
+        guard(sequence(l.graph)&&l.graph.every(e=>typeof e==='string'&&/^[A-Z]{2}$/.test(e)&&e[0]!==e[1])&&
+          distinct(l.graph.map(e=>[...e].sort().join('')))&&new Set(l.graph.join('')).size<=12,'invalid simple graph')
+      }
+      if(l.kind!==undefined)guard(['lesson','assessment','project'].includes(l.kind),'invalid kind')
+      if(l.assesses!==undefined){
+        keys(l.assesses,'assesses')
+        guard(l.assesses.length&&l.assesses.every(k=>l.needs.includes(k)),'assessed competencies must be prerequisites')
+      }
       guard(sequence(l.tasks),'missing tasks')
       keys(l.tasks.map(t=>t.id),'tasks')
       for (const a of l.tasks) {
+        if(a.cite!==undefined)guard(cited(a.cite),a.id+' broken answer reference')
         const cap=registry.get(a.type)
         guard(cap&&isText(a.q)&&isText(a.why),'unknown capability or absent q/why')
         try {cap.validate(a)} catch(e) {throw Error(a.id+' '+e.message)}
@@ -59,7 +92,7 @@ export function validateCourse(c) {
   const lock=Object.fromEntries([...used].sort().map(k=>[k,registry.get(k).version]))
   if(c.lock!==undefined)guard(c.lock&&Object.keys(c.lock).length===used.size &&
     [...used].every(k=>c.lock[k]===lock[k]),'CK09 incompatible capability lock')
-  return {...c,lock}
+  return publicData(c,lock)
 }
 export function readPackage(raw) {
   guard(typeof raw==='string'&&raw.length<=1_000_000,'Package exceeds limit')

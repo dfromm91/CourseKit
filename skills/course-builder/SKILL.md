@@ -15,3 +15,7 @@ description: Create or revise compact CourseKit JSON courses from a topic, local
 ## Scoped authoring
 
 For an existing course request only `node tools/ck.js scope FILE UNIT_ID`. A new ID gives an empty unit. Supply the goal and relevant source hits alongside this context. Generate only a JSON object with the unchanged base and one complete unit including its id, title and lessons. Keep the requested unit ID. Inspect named templates individually if needed. Save this as patch.json. Run `node tools/ck.js patch FILE patch.json next.json`. Reject any unintended ID or competency change in the diff. Validate and build next.json. CK13 means the input changed, so inspect fresh scope before any retry. Never replace unrelated units from memory.
+
+## Evidence for sourced work
+
+Attach a lesson ref and locator, a claims array of {text,ref,locator} for material claims, and a cite object {ref,locator} on each answer. Run `node tools/ck.js evidence FILE ID PATH` with all required ID and path pairs. Recheck each cited passage against the wording and answer. Report unresolved rows. Do not infer truth from a passing locator check.

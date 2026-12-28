@@ -93,14 +93,20 @@ function landing(c){
  $('#save').onclick=()=>download(c.id+'.coursekit',c)
  draw()
 }
+function reference(c,citation,label){
+ if(!citation?.ref)return ''
+ const src=c.sources.find(s=>s.id===citation.ref)
+ const name=src.url?`<a target="_blank" rel="noreferrer" href="${esc(src.url)}">${esc(src.title)} ↗</a>`:esc(src.title)
+ return `<details class="evidence"><summary>${esc(label)}</summary><p>${name}<br>${esc(citation.locator)} · ${esc(src.edition)}<br>${esc(src.rights)}</p></details>`
+}
 function lesson(c,l,index){
  if(index===undefined)index=Math.max(0,l.tasks.findIndex(t=>!data(c)[l.id+'/'+t.id]?.passed))
  const t=l.tasks[index],key=l.id+'/'+t.id,state=data(c),a=instance(t,state[key]?.tries||0)
- const src=c.sources.find(s=>s.id===l.ref)
+ const claims=(l.claims||[]).map(cl=>'<aside>'+esc(cl.text)+reference(c,cl,'Claim source')+'</aside>').join('')
  main.innerHTML=`<section class="content"><div class="row"><a href="#${path(c)}">← ${esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
  <div class="panel"><div class="eyebrow">${l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
  <h1>${esc(l.title)}</h1><p>${esc(l.body)}</p>${l.example?'<pre>'+esc(l.example)+'</pre>':''}
- ${src?`<details><summary>Source &amp; reference</summary><p>${src.url?`<a target="_blank" rel="noreferrer" href="${esc(src.url)}">${esc(src.title)} ↗</a>`:esc(src.title)}<br>${esc(l.locator)} · ${esc(src.edition)}<br>${esc(src.rights)}</p></details>`:''}
+ ${claims}${reference(c,l,'Source & reference')}
  <hr><h3>${esc(a.q)}</h3><form id="exercise"><div id="controls"></div>
  <div role="status" class="feedback"></div><div class="actions"><button class="primary">Check answer</button></div></form></div></section>`
  const read=views.get(registry.get(a.type).view)(a,$('#controls'))
@@ -111,6 +117,7 @@ function lesson(c,l,index){
    const v=read(), result=assess(a,v), fresh=!state[key]?.passed
    record(state,key,result.correct,Date.now());persist()
    note.textContent=(result.correct?fresh?'Correct! +10 XP':'Correct!':'Try again.')+' '+a.why
+   if(a.cite)note.insertAdjacentHTML('afterend',document.querySelector('#answer-source')?'':'<div id="answer-source">'+reference(c,a.cite,'Answer source')+'</div>')
    if(a.type==='arm.words')note.textContent+='\n'+a.cases.map(([x,y])=>'Input '+x+' → '+machine(v,x).at(-1)[0]+' (expected '+y+')').join('\n')
    if(!result.correct)return
    note.classList.add('good')

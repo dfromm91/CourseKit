@@ -1,0 +1,3 @@
+Packing guide, training edition
+A sealed sample tray has six slots. One tile fills each slot. A full tray contains six tiles.
+Two full trays contain twelve tiles because each holds six tiles and no tiles are shared.

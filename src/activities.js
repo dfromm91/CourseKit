@@ -10,7 +10,9 @@ export function register(id, descriptor) {
   const {view, validate, grade, version = 1, generate = a => a} = descriptor
   guard([validate, grade, generate].every(fn => typeof fn === 'function') &&
     isText(view) && whole(version,1,100), 'invalid capability manifest')
-  registry.set(id, {view, validate, grade, generate, version})
+  const fields=descriptor.fields??['answer']
+  guard(Array.isArray(fields)&&fields.every(isText),'invalid public fields')
+  registry.set(id, {view, validate, grade, generate, version, fields})
 }
 export function manifests(){
   return Array.from(registry,([id,{version,view}])=>({id,version,view}))
@@ -30,12 +32,12 @@ const strings = xs => Array.isArray(xs) && whole(xs.length,2,12) &&
   xs.every(isText) && new Set(xs).size === xs.length
 const idx = (a,i) => whole(i,0,a.options.length-1)
 register('choice', {
-  view:'choice',
+  view:'choice',fields:['options','answer'],
   validate:a=>guard(strings(a.options) && idx(a,a.answer),'need unique options and valid zero-based answer'),
   grade:(a,v)=>a.answer===v
 })
 register('multi', {
-  view:'multi',
+  view:'multi',fields:['options','answer'],
   validate:a=>guard(strings(a.options) && Array.isArray(a.answer) && a.answer.length &&
     a.answer.every(i=>idx(a,i)) && new Set(a.answer).size===a.answer.length,'invalid multiple selection'),
   grade:(a,v)=>Array.isArray(v) && v.length===a.answer.length && a.answer.every(i=>v.includes(i))
@@ -45,7 +47,7 @@ function numeric(a,v) {
   return ['number','string'].includes(typeof v) && numberPattern.test(String(v).trim()) &&
     Math.abs(Number(v)-a.answer) <= (a.tolerance??0)
 }
-register('number', {
+register('number', {fields:['answer','tolerance'],
   view:'input',
   validate:a=>guard(Number.isFinite(a.answer) && (a.tolerance===undefined ||
     (Number.isFinite(a.tolerance)&&a.tolerance>=0)), 'invalid number or tolerance'),
@@ -59,13 +61,13 @@ for (const type of ['text','cloze']) register(type, {
   grade:(a,v)=>isText(v)&&a.answer.some(s=>norm(s)===norm(v))
 })
 for (const type of ['order','match']) register(type, {
-  view:'list',
+  view:'list',fields:type==='match'?['left','answer']:['answer'],
   validate:a=>guard(strings(a.answer)&&(type==='order'||(strings(a.left)&&a.left.length===a.answer.length)),
     'need distinct ordered answers and matching labels'),
   grade:(a,v)=>Array.isArray(v)&&v.length===a.answer.length ?
     a.answer.filter((s,i)=>s===v[i]).length/v.length : 0
 })
-register('math.scale', {
+register('math.scale', {fields:['max'],
   view:'input',
   validate:a=>guard(whole(a.max,2,1000)&&a.q.includes('{x}')&&a.q.includes('{y}')&&
     a.tolerance===undefined,'max 2–1000 and {x}, {y} required'),
@@ -79,7 +81,7 @@ export function totals(a,counts) {
   return a.items.reduce(([cost,amount],row,i)=>[cost+row[1]*counts[i],amount+row[2]*counts[i]],[0,0])
 }
 register('plan.basket',{
-  view:'basket',
+  view:'basket',fields:['items','budget','target','variety','unit','answer'],
   validate(a) {
     guard(Array.isArray(a.items)&&whole(a.items.length,2,10)&&a.items.every(r=>
       Array.isArray(r)&&r.length===3&&isText(r[0])&&whole(r[1],1,100000)&&whole(r[2],0,10000)) &&
@@ -109,7 +111,7 @@ export function machine(code, initial=0) {
   return trace
 }
 register('arm.words',{
-  view:'code',
+  view:'code',fields:['cases','answer'],
   validate(a) {
     guard(Array.isArray(a.cases)&&whole(a.cases.length,2,10)&&a.cases.every(row=>
       Array.isArray(row)&&row.length===2&&row.every(n=>whole(n,0,4294967295)))&&

@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "packing",
+  "title": "Packing tiles",
+  "description": "Count tiles in trays.",
+  "minutes": 2,
+  "category": "Practice",
+  "author": "CourseKit",
+  "level": "Beginner",
+  "rights": "Original example",
+  "sources": [
+    {
+      "id": "guide",
+      "title": "Packing guide",
+      "edition": "05f605415f413bf8e2ed76352b554714dae5c73d9dc897bea0138a675bc2dbb6",
+      "rights": "Original example"
+    }
+  ],
+  "units": [
+    {
+      "id": "first",
+      "title": "Packing",
+      "lessons": [
+        {
+          "id": "trays",
+          "title": "A full tray",
+          "goal": "Calculate the contents of two trays.",
+          "body": "Find the number in one tray and double it.",
+          "claims": [
+            {
+              "text": "A tray fits six tiles.",
+              "ref": "guide",
+              "locator": "p1-1"
+            }
+          ],
+          "tasks": [
+            {
+              "id": "pair",
+              "type": "number",
+              "q": "How many tiles fill two trays?",
+              "answer": 12,
+              "why": "Six plus six gives twelve.",
+              "cite": {
+                "ref": "guide",
+                "locator": "p1-1"
+              }
+            }
+          ],
+          "ref": "guide",
+          "locator": "p1-1"
+        }
+      ]
+    }
+  ]
+}

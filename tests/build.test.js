@@ -107,3 +107,38 @@ test('inclusive usage totals count cached and reasoning subsets once',()=>{
  for(const bad of [[row,row],[{...row,input:10}],[{...row,reasoning:70}],[{}],[]])
    assert.throws(()=>usage(bad),/CK14/)
 })
+
+test('evidence report catches missing and stale references and excludes private fields',t=>{
+ const {run,get,put}=project(t)
+ const file='examples/packing.json',path='examples/packing.txt'
+ const c=JSON.parse(get(file)),l=c.units[0].lessons[0]
+ const secret='PRIVATE MATERIAL 58493'
+ for(const obj of [c,c.units[0],c.sources[0],l,l.claims[0],l.tasks[0],l.tasks[0].cite])obj.extracted=secret
+ put(file,JSON.stringify(c))
+ run('build',file)
+ for(const artifact of ['dist/packing.coursekit','dist/index.html']){
+  assert.ok(!get(artifact).includes(secret))
+  assert.ok(!get(artifact).includes('A sealed sample tray'))
+ }
+ const audit=()=>JSON.parse(run('evidence',file,'guide',path))
+ assert.equal(audit().rows.length,3)
+ assert.equal(audit().complete,true)
+ assert.match(String(run('verify',path,file,'guide')),/3 verified/)
+ const report=()=>{
+   try{audit()}catch(err){assert.equal(err.status,2);return JSON.parse(err.stdout)}
+   assert.fail('Expected incomplete coverage')
+ }
+ put(path,get(path)+'changed')
+ assert.ok(report().rows.every(r=>r.status==='stale'))
+ c.sources[0].edition=JSON.parse(run('find',path)).digest
+ delete l.ref
+ delete l.locator
+ l.claims[0].locator='p9-1'
+ delete l.tasks[0].cite
+ put(file,JSON.stringify(c))
+ assert.deepEqual(report().rows.map(r=>r.status),['missing','invalid','missing'])
+ assert.deepEqual(report().uncovered,['trays/goal'])
+ l.claims[0].ref='missing'
+ put(file,JSON.stringify(c))
+ assert.throws(()=>run('build',file),/CK06/)
+})

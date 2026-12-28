@@ -61,12 +61,12 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] F01 Extract text, Markdown and text-based PDF. · tools/source.js and tests/source.test.js
 - [x] F02 Index passages with stable page references. · tools/source.js and tests/source.test.js
 - [x] F03 Retrieve a bounded set of relevant passages. · tools/source.js and tests/source.test.js
-- [ ] F04 Map objectives to source sections.
-- [ ] F05 Connect material claims and answers to passages.
+- [x] F04 Map objectives to source sections. · examples/packing.json and tests/build.test.js
+- [x] F05 Connect material claims and answers to passages. · examples/packing.json and tests/build.test.js
 - [x] F06 Inspect supporting references while learning. · web/ and tests/build.test.js
 - [x] F07 Record source digest or edition. · web/ and tests/build.test.js
-- [ ] F08 Report missing evidence, invalid references and uncovered objectives.
-- [ ] F09 Keep private originals and extracted text outside distributions.
+- [x] F08 Report missing evidence, invalid references and uncovered objectives. · examples/packing.json and tests/build.test.js
+- [x] F09 Keep private originals and extracted text outside distributions. · examples/packing.json and tests/build.test.js
 
 ## G • Learning — B, C, D
 - [x] G01 Load compiled packages in a responsive player. · web/ and tests/build.test.js

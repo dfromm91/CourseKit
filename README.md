@@ -1,8 +1,91 @@
 # CourseKit
 
-A course is a JSON file. The player handles exercises, feedback, review timing and progress. Start with one learning objective, reuse a lesson where it fits, then generate only the missing material.
+**Turn a topic or source document into a course people can practice, share and improve.** CourseKit gives authors a common player, a compact JSON format and a growing set of reusable lessons and exercise types. A learner can download the result and study offline.
 
-Inspired by [ArmQuest](https://github.com/dfromm91/ArmQuest). **Early alpha** · [MVP checklist](BACKLOG.md) · [Project status](docs/state.md) · [Architecture and ArmQuest audit](docs/architecture.md).
+[Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
+
+## Why this project exists
+
+Some subjects have excellent reference material and almost nowhere to practice. Imagine learning from a manual for an obscure processor. You can read what an instruction does, but you still need a place to write a few lines, see where your reasoning broke down and try another problem. Building that environment from scratch can cost more time than writing the lessons.
+
+[ArmQuest](https://github.com/dfromm91/ArmQuest) was the starting point. It paired short assembly lessons with exercises that could check what a learner wrote. That raised a question. **How much of the work of building ArmQuest should anyone have to repeat to teach a completely different subject?**
+
+Our goal is to make a good interactive course practical even for an audience of one. A teacher should be able to turn a workshop into a practice course. A self-directed learner should be able to bring a technical manual to an AI assistant. A specialist should be able to contribute one excellent validator that many authors can use.
+
+## Project goals
+
+### 1. Spend model tokens on the lesson
+
+The most important design goal is to reduce the cost of producing **a correct, useful learning objective**. A model should spend its context on the learner's goal, relevant evidence, examples, likely mistakes and feedback. The compiler and player can take care of navigation, scoring, layout, storage and repeated exercise variants.
+
+- **Reuse first.** Inspect available modules and activities before generating new content.
+- **Write the smallest useful change.** When revising a unit, give the model that unit and the identifiers it can reference. Validate the result against the whole course.
+- **Generate practice locally.** One bounded generator can create many reproducible questions. Repeating the same skill with different numbers counts as practice for one objective.
+- **Repair precisely.** A broken prerequisite or answer key should lead back to a particular lesson, without requiring another full generation pass.
+
+We use JSON so people can inspect a course, review a diff and use ordinary tooling. A custom language earns its place only if it cuts total authoring cost after counting instructions, parsing failures, repairs and maintenance.
+
+### 2. Make each course help build the next one
+
+[Discrete Mathematics](courses/discrete.json) and [Plant Powered](courses/plant.json) both use [the same equal-groups lesson](modules/groups.json). One course goes on to count routes through a network. The other scales quantities on a food label. Both authors can write the same short reference.
+
+```json
+{ "id": "basics", "title": "Equal groups", "lessons": ["groups@1"] }
+```
+
+The compiler resolves that revision and includes it in the portable course. The host supplies the source record. Later revisions can be adopted deliberately. A more rigorous course could keep the introduction and add a proof, a harder project or a different assessment.
+
+Lessons declare required competencies in `needs` and new competencies in `teaches`. The compiler catches missing prerequisites and cycles. Longer term, we want a shared vocabulary for competencies so authors can discover compatible lessons across a library. A shared label alone cannot establish that two courses teach a skill to the same depth.
+
+### 3. Let experts add what only they know how to check
+
+A register exercise should accept different programs that compute the same result. A grocery exercise should accept different baskets that meet the same constraints. Both need a way to explain failure and let the learner try again.
+
+| Contribution | Example | What another author gains |
+| --- | --- | --- |
+| Lesson module | Equal groups | A complete explanation and practice activity |
+| Generator | Multiplication with bounded inputs | Reproducible variants from a short description |
+| Validator | Basket cost, quantity and variety | Support for multiple correct solutions |
+| Interactive control | A code editor or quantity selector | An input method shared across courses |
+| Theme | Adventure, Terminal or Academia | A different visual treatment without rewriting lessons |
+
+Today, developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
+
+### 4. Make source-based courses open to inspection
+
+The workflow we want a learner to be able to request is simple.
+
+> Use this manual to make a beginner course. Assume I understand basic arithmetic. Give me a short project at the end. Show me where each important answer comes from and tell me what the manual leaves out.
+
+The alpha includes [instructions for an authoring agent](skills/course-builder/SKILL.md), local text, Markdown and text-based PDF search, source fingerprints and passage references. The author or agent selects relevant passages and writes the course. Keep private originals outside the distribution. A reviewer still needs to check that each citation supports the explanation and that the answer key is sound.
+
+### 5. Give learners a reason to come back
+
+Short lessons lead to practice, then to challenges that draw on earlier skills. Feedback should explain the mistake. A learner can retry without losing access. First-attempt performance stays separate from completion, and XP is awarded once per solved activity. Review timing and grading run on the learner's device.
+
+The longer-term test is whether learners can solve an unfamiliar problem a week later. A rising XP counter cannot answer that question. We want independent assessments, accessibility testing and learner studies before making claims about effectiveness.
+
+### 6. Build a public library that works offline
+
+We want authors to be able to publish a course to a shared catalog, maintain their own collection, or hand someone a single file. A community catalog could make high-quality material easier to find, especially for subjects too specialized to sustain a commercial platform.
+
+The current catalog is a static collection of four pilots. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
+
+## How we will measure success
+
+| Question | Evidence we want |
+| --- | --- |
+| Does generation cost less? | Compare a standalone app, explicit questions, generators and library reuse under the same brief. Count total tokens and cost per accepted objective, including repairs. |
+| Do savings grow with the library? | Include the initial module cost, then measure new courses, targeted expansions and source revisions. |
+| Does quality hold up? | Require correct keys, source review and equivalent performance on unseen tasks before comparing cost. |
+| Is the framework really modular? | Add a new subject or validator without changing unrelated courses. Confirm older packages still load. |
+| Can a learner keep the result? | Reopen a course offline, restore progress and complete it without an inference call. |
+
+The [benchmark](benchmarks/README.md) currently measures file sizes and checks equivalent compiled content. The usage tool accepts recorded provider totals. **Actual model-token savings and learning gains remain unproven.** We will report failed runs and setup costs alongside successful runs.
+
+## Roadmap
+
+The [backlog](BACKLOG.md) tracks individual acceptance checks and the [project status](docs/state.md) summarizes verification. The remaining MVP work includes reviewing the pilot curricula, testing real browsers and accessibility, validating community submissions and running controlled generation trials. The shared competency registry, advanced document extraction, adaptive teaching, theme studio and native apps are longer-term directions.
 
 ## Play
 
@@ -10,7 +93,7 @@ Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/m
 
 | Pilot | Lessons | Try this |
 | --- | ---: | --- |
-| CourseKit Academy | 6 | Repair an answer key and put a release in order |
+| CourseKit Academy | 6 | Check an answer key and put a release in order |
 | ArmQuest | 6 | Write a short program for a four-register teaching model |
 | Discrete mathematics | 9 | Work through logic, counting and graph problems |
 | Plant Powered | 8 | Assemble a grocery basket within a budget using mock prices |
@@ -46,4 +129,4 @@ Read the [author and extension guide](docs/authoring.md) for the format, PDF wor
 
 ## Build in public
 
-The checklist identifies work and evidence. To report a problem, open an issue with your browser or Node version, a minimal reproducible input, expected result and actual result. Remove private sources, usage logs and learner records. Discuss proposed changes before submitting. Follow [AGENTS.md](AGENTS.md) for verification. No license has been selected.
+The checklist identifies work and evidence. To report a problem, open an issue with your browser or Node version, a minimal reproducible input, expected result and actual result. Remove private sources, usage logs and learner records. Discuss proposed changes before submitting. Read the [ArmQuest audit and architecture decisions](docs/architecture.md). Follow [AGENTS.md](AGENTS.md) for verification. No license has been selected.
