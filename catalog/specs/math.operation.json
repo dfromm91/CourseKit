@@ -1,0 +1,54 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "math.operation",
+    "version": 1,
+    "summary": "Seeded integer arithmetic with configurable operands and exact division.",
+    "fields": [
+      "operation",
+      "left",
+      "right"
+    ],
+    "tags": [
+      "math",
+      "general",
+      "science"
+    ],
+    "usage": "operation add|subtract|multiply|divide. left/right inclusive [min,max] integer ranges within ±1000. For divide, left is the quotient range; right is a positive divisor range; displayed dividend=left×right. q must contain {x} and {y}; both substituted. Answer is computed and variants deterministic.",
+    "example": {
+      "id": "practice",
+      "type": "math.operation",
+      "q": "What is {x} ÷ {y}?",
+      "operation": "divide",
+      "left": [
+        4,
+        4
+      ],
+      "right": [
+        3,
+        3
+      ],
+      "why": "Find the exact quotient."
+    },
+    "conformance": {
+      "accept": [
+        "4",
+        4
+      ],
+      "reject": [
+        "12",
+        "4.5",
+        "",
+        null
+      ],
+      "invalid": {
+        "right": [
+          0,
+          3
+        ]
+      }
+    }
+  }
+}

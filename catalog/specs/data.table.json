@@ -1,0 +1,82 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "data.table",
+    "version": 1,
+    "summary": "Fill blanks in a labeled table with text aliases or exact numeric answers.",
+    "fields": [
+      "columns",
+      "rows",
+      "answers"
+    ],
+    "tags": [
+      "math",
+      "science",
+      "finance",
+      "statistics",
+      "programming",
+      "language"
+    ],
+    "usage": "columns: 2–8 distinct labels. rows: 1–12 rectangular arrays of text, finite numbers, or null blanks. answers align with null cells in row-major order (1–40 blanks); each key is a number, string, or 1–8 text aliases. Numeric keys accept equivalent decimal notation; text ignores case and repeated spacing.",
+    "example": {
+      "id": "practice",
+      "type": "data.table",
+      "q": "Complete the double and triple columns.",
+      "columns": [
+        "x",
+        "2x",
+        "3x"
+      ],
+      "rows": [
+        [
+          2,
+          null,
+          6
+        ],
+        [
+          4,
+          8,
+          null
+        ]
+      ],
+      "answers": [
+        4,
+        12
+      ],
+      "why": "Multiply the first column by 2 or 3."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "4",
+          "12"
+        ],
+        [
+          "4.0",
+          "012"
+        ]
+      ],
+      "reject": [
+        [
+          "4",
+          "11"
+        ],
+        [
+          "4"
+        ],
+        [
+          "",
+          "12"
+        ],
+        null
+      ],
+      "invalid": {
+        "answers": [
+          4
+        ]
+      }
+    }
+  }
+}

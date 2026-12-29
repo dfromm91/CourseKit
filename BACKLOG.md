@@ -150,3 +150,14 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 ## Deferred • outside the MVP
 
 S1 competency types • S2 shared knowledge registry • S3 evidence graph • S4 OCR and advanced document intelligence • S5 expanded plugin ecosystem • S6 adaptive pedagogy • S7 installable PWA • S8 desktop • S9 theme studio • S10 accounts and sync • S11 third-party execution and signing • S12 localization • S13 institutions • S14 library expansion • S15 learner studies.
+
+## Alpha 6 • Reusable authoring toolbox
+
+- [x] T01 Publish a versioned AI-facing capability index and exact examples generated from registered tools. · AI.md, catalog/, npm run catalog:check
+- [x] T02 Let Studio authors choose capabilities and reuse scope without needing to know plugin IDs; retain a self-contained fallback. · Studio Basic, Recommended and Custom modes; tests/toolbox.test.js
+- [x] T03 Add deterministic quantitative validators for equivalent expressions, quantities and ranges. · math.quantity, math.range, math.polynomial, math.operation
+- [x] T04 Add reusable categorization, tabular data and process/state exercises with partial feedback. · classify.groups, data.table, data.aggregate, process.trace, sequence.dependencies
+- [x] T05 Add constraint-based graph routes and decision exercises accepting more than one valid construction. · graph.route and plan.constraints; independent oracle checks
+- [x] T06 Ship a playable toolbox course demonstrating the new tools and test malformed inputs, bounds and alternative answers. · courses/toolbox.json; tests/toolbox.test.js; three reusable modules
+- [x] T07 Conduct naive and skilled author trials; reproduce issues, fix priority failures and record remaining limitations. · docs/usability-audit-alpha6.md; independent agent retest; human study still open
+- [ ] T08 Verify offline/release consistency, documentation, public catalog and deployment. · Local checks below; live deployment to verify.

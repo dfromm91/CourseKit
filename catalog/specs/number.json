@@ -1,0 +1,26 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "number",
+    "version": 1,
+    "summary": "Enter a number.",
+    "fields": [
+      "answer",
+      "tolerance"
+    ],
+    "tags": [
+      "general",
+      "math"
+    ],
+    "usage": "Finite numeric answer; optional nonnegative tolerance. Decimal input, not expressions or fractions.",
+    "example": {
+      "id": "practice",
+      "type": "number",
+      "q": "What is 6 × 7?",
+      "answer": 42,
+      "why": "Six groups of seven total 42."
+    }
+  }
+}

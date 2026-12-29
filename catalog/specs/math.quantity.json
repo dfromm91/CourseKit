@@ -1,0 +1,84 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "math.quantity",
+    "version": 1,
+    "summary": "Accept equivalent numeric quantities across author-defined units, including affine conversions.",
+    "fields": [
+      "units",
+      "answer",
+      "tolerance"
+    ],
+    "tags": [
+      "math",
+      "science",
+      "engineering",
+      "cooking",
+      "finance"
+    ],
+    "usage": "units is 1–10 [symbol,scale,optional offset] rows; first scale=1 offset=0 is canonical. Converted value = learner value × scale + offset. Unique case-sensitive symbols, positive scale; answer and tolerance are in canonical units. Use for one dimension only. Provide honest conversions; no automatic dimensional analysis.",
+    "example": {
+      "id": "practice",
+      "type": "math.quantity",
+      "q": "Express 1.5 metres in any listed unit.",
+      "units": [
+        [
+          "m",
+          1
+        ],
+        [
+          "cm",
+          0.01
+        ],
+        [
+          "mm",
+          0.001
+        ]
+      ],
+      "answer": 1.5,
+      "tolerance": 0.00001,
+      "why": "100 centimetres = 1 metre."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "1.5",
+          "m"
+        ],
+        [
+          "150",
+          "cm"
+        ],
+        [
+          "1500",
+          "mm"
+        ]
+      ],
+      "reject": [
+        [
+          "15",
+          "cm"
+        ],
+        [
+          "Infinity",
+          "m"
+        ],
+        [
+          "1.5",
+          "kg"
+        ],
+        null
+      ],
+      "invalid": {
+        "units": [
+          [
+            "cm",
+            0.01
+          ]
+        ]
+      }
+    }
+  }
+}

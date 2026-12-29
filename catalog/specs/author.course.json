@@ -1,0 +1,40 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "author.course",
+    "version": 1,
+    "summary": "Build one portable lesson and run positive and negative tests through its real grader.",
+    "fields": [
+      "starter",
+      "answer"
+    ],
+    "tags": [
+      "education",
+      "programming"
+    ],
+    "usage": "starter and answer JSON strings (≤5000 chars) describing id/title/goal/body, a task (choice/multi/text/cloze/number/match/order), pass and fail. Reference compiles and both tests pass; starter must fail. Creates a downloadable artifact after success.",
+    "example": {
+      "id": "practice",
+      "type": "author.course",
+      "q": "Make a lesson.",
+      "starter": "{\"id\":\"tiles\",\"title\":\"Tiles\",\"goal\":\"Double a quantity.\",\"body\":\"Add two equal amounts.\",\"task\":{\"type\":\"number\",\"q\":\"Double 4.\",\"answer\":0,\"why\":\"4 + 4 = 8.\"},\"pass\":8,\"fail\":7}",
+      "answer": "{\"id\":\"tiles\",\"title\":\"Tiles\",\"goal\":\"Double a quantity.\",\"body\":\"Add two equal amounts.\",\"task\":{\"type\":\"number\",\"q\":\"Double 4.\",\"answer\":8,\"why\":\"4 + 4 = 8.\"},\"pass\":8,\"fail\":7}",
+      "why": "Both tests passed."
+    },
+    "conformance": {
+      "accept": [
+        "{\"id\":\"tiles\",\"title\":\"Tiles\",\"goal\":\"Double a quantity.\",\"body\":\"Add two equal amounts.\",\"task\":{\"type\":\"number\",\"q\":\"Double 4.\",\"answer\":8,\"why\":\"4 + 4 = 8.\"},\"pass\":8,\"fail\":7}"
+      ],
+      "reject": [
+        "{\"id\":\"tiles\",\"title\":\"Tiles\",\"goal\":\"Double a quantity.\",\"body\":\"Add two equal amounts.\",\"task\":{\"type\":\"number\",\"q\":\"Double 4.\",\"answer\":0,\"why\":\"4 + 4 = 8.\"},\"pass\":8,\"fail\":7}",
+        "{}",
+        "{\"id\":\"tiles\",\"title\":\"Tiles\",\"goal\":\"Double a quantity.\",\"body\":\"Add two equal amounts.\",\"task\":{\"type\":\"number\",\"q\":\"Double 4.\",\"answer\":8,\"why\":\"4 + 4 = 8.\"},\"pass\":8,\"fail\":8}"
+      ],
+      "invalid": {
+        "answer": "{}"
+      }
+    }
+  }
+}

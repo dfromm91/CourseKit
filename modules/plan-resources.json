@@ -1,0 +1,114 @@
+{
+  "id": "plan-resources",
+  "title": "Make a feasible resource plan",
+  "goal": "Select items meeting several independent constraints.",
+  "body": "A feasible plan satisfies every constraint, such as a maximum cost, minimum coverage, or exactly one required resource. The objective is not necessarily to maximize value. Start by checking each condition individually, then check the combined selection. A problem may have several feasible answers. An example solution is evidence of feasibility, not the only correct choice.",
+  "example": "If resource A costs 2 and gives value 4, B costs 4 and gives value 5, A + B costs 6 and gives value 9. It satisfies a budget of 6 and minimum value of 7.",
+  "tasks": [
+    {
+      "id": "selection",
+      "type": "plan.constraints",
+      "q": "Choose a set of supplies with weight at most 6 and usefulness at least 7.",
+      "why": "Sum the selected metric columns. Multiple sets meet both constraints.",
+      "metrics": [
+        "weight",
+        "usefulness"
+      ],
+      "items": [
+        [
+          "A",
+          2,
+          4
+        ],
+        [
+          "B",
+          4,
+          5
+        ],
+        [
+          "C",
+          3,
+          3
+        ],
+        [
+          "D",
+          3,
+          4
+        ]
+      ],
+      "rules": [
+        [
+          "weight",
+          "max",
+          6
+        ],
+        [
+          "usefulness",
+          "min",
+          7
+        ]
+      ],
+      "answer": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "coverage",
+      "type": "plan.constraints",
+      "q": "Choose exactly two workshops covering at least 3 practice points and at most 4 time units.",
+      "why": "The count limit and both resource inequalities must hold.",
+      "metrics": [
+        "time",
+        "practice"
+      ],
+      "items": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "B",
+          2,
+          2
+        ],
+        [
+          "C",
+          3,
+          3
+        ],
+        [
+          "D",
+          2,
+          1
+        ]
+      ],
+      "rules": [
+        [
+          "time",
+          "max",
+          4
+        ],
+        [
+          "practice",
+          "min",
+          3
+        ]
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "answer": [
+        0,
+        1
+      ]
+    }
+  ],
+  "v": 1,
+  "tags": [
+    "business",
+    "logistics",
+    "math",
+    "finance"
+  ]
+}

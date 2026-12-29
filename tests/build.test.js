@@ -310,7 +310,7 @@ test('public Studio creates a prompt, imports and persists a course, then adds o
  el('#studio-generate').onclick()
  assert.match(el('#studio-request').value,/Extend my existing CourseKit course/)
  const lesson=JSON.parse(JSON.stringify(f.units[0].lessons[0]));lesson.id='next';lesson.needs=['count']
- el('#studio-raw').value=JSON.stringify({unit:{id:'two',title:'Next unit',lessons:[lesson]}})
+ el('#studio-raw').value=JSON.stringify({courseId:'music-test',baseVersion:1,unit:{id:'two',title:'Next unit',lessons:[lesson]}})
  el('#studio-check').onclick()
  assert.match(el('#studio-results').innerHTML,/Save new unit/)
  el('#studio-add').onclick()

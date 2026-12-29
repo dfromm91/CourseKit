@@ -1,0 +1,30 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "choice",
+    "version": 1,
+    "summary": "Choose one option.",
+    "fields": [
+      "options",
+      "answer"
+    ],
+    "tags": [
+      "general"
+    ],
+    "usage": "2–12 unique options; answer is a zero-based integer index.",
+    "example": {
+      "id": "practice",
+      "type": "choice",
+      "q": "Which is even?",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "why": "4 is divisible by 2."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "arm.words",
+    "version": 1,
+    "summary": "Write tiny register-machine programs against input/output cases.",
+    "fields": [
+      "cases",
+      "answer"
+    ],
+    "tags": [
+      "programming",
+      "engineering"
+    ],
+    "usage": "cases: 2–10 [initial w0,expected w0] unsigned 32-bit integer pairs. answer: reference instruction string with up to 10 lines. Only mov wD,#N or mov wD,wS; add/sub wD,wS,#N or wT; w0–w3 and unsigned immediate 0–999. Arithmetic wraps to 32 bits. Not native assembly execution.",
+    "example": {
+      "id": "practice",
+      "type": "arm.words",
+      "q": "Double w0.",
+      "cases": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "answer": "add w0, w0, w0",
+      "why": "Add the input to itself."
+    }
+  }
+}

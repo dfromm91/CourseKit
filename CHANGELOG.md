@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.6
+
+- Eleven new reusable validators/generators, ten-lesson Toolbox course, three reusable modules and 28 capability specifications.
+- Generated AI.md and compact discovery catalog; Basic, Recommended and Custom prompts, theme customization and a no-AI sample response.
+- Accept unambiguous fenced AI replies with surrounding prose. Bind append to course ID and base version, invalidate stale requests, scope malformed lessons and inherited template repairs, warn about dropped fields and confirm reuse of existing course progress.
+- Independent two-persona simulated audit and regression checks; not a human usability or effectiveness study. Token savings remain unmeasured.
+
 ## 0.1.0-alpha.5
 
 - Public-oriented course catalog and Course Studio with a copyable, provider-neutral AI course request, PDF/source handoff instructions, file and paste import, browser compiler validation, scoped repair and one-unit expansion.

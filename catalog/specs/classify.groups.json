@@ -1,0 +1,96 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "classify.groups",
+    "version": 1,
+    "summary": "Assign each item to a category; categories may repeat and multiple labels can be valid.",
+    "fields": [
+      "groups",
+      "items",
+      "answers"
+    ],
+    "tags": [
+      "language",
+      "science",
+      "history",
+      "business",
+      "general"
+    ],
+    "usage": "groups and items: distinct label arrays (2–12 groups, 2–30 items). answers is aligned with items: each element is a zero-based group index or an array of acceptable indices. Learner chooses one group per item. Partial credit counts correct rows.",
+    "example": {
+      "id": "practice",
+      "type": "classify.groups",
+      "q": "Classify each word.",
+      "groups": [
+        "noun",
+        "verb",
+        "adjective"
+      ],
+      "items": [
+        "cat",
+        "run",
+        "blue",
+        "idea"
+      ],
+      "answers": [
+        0,
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        0
+      ],
+      "why": "Some words belong to more than one part of speech depending on context."
+    },
+    "conformance": {
+      "accept": [
+        [
+          0,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "reject": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          -1,
+          1,
+          2,
+          0
+        ],
+        null
+      ],
+      "invalid": {
+        "answers": [
+          0,
+          8,
+          2,
+          0
+        ]
+      }
+    }
+  }
+}

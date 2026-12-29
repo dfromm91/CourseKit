@@ -1,0 +1,60 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "module": {
+    "id": "dependencies",
+    "title": "Plan with prerequisite relationships",
+    "goal": "Find any order that respects dependencies.",
+    "body": "A dependency says one step must happen before another. A partial order does not dictate the relative position of every pair. For example, you might need to wash and cut vegetables before cooking them, yet you can prepare a sauce independently. Choose a step whose prerequisites have already been completed; repeat until finished. A cycle makes it impossible to complete all steps in an order satisfying every prerequisite.",
+    "example": "If A must precede B, and C is independent, A–B–C and C–A–B are both valid. B–A–C is invalid.",
+    "tasks": [
+      {
+        "id": "order",
+        "type": "sequence.dependencies",
+        "q": "Plan the workflow: collect data before review, review before approval, approval before publication. Archiving a separate unrelated record is independent.",
+        "why": "Only the stated dependencies constrain the order.",
+        "steps": [
+          "Collect data",
+          "Review",
+          "Approve",
+          "Publish",
+          "Archive unrelated record"
+        ],
+        "before": [
+          [
+            "Collect data",
+            "Review"
+          ],
+          [
+            "Review",
+            "Approve"
+          ],
+          [
+            "Approve",
+            "Publish"
+          ]
+        ]
+      },
+      {
+        "id": "explain",
+        "type": "choice",
+        "q": "What would make the prerequisites impossible?",
+        "why": "A cycle requires a step to happen before itself indirectly.",
+        "options": [
+          "Two independent tasks",
+          "A must precede B, and B must precede A",
+          "More than one valid order"
+        ],
+        "answer": 1
+      }
+    ],
+    "v": 1,
+    "tags": [
+      "programming",
+      "business",
+      "logic",
+      "general"
+    ]
+  }
+}

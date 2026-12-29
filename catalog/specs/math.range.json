@@ -1,0 +1,55 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "math.range",
+    "version": 1,
+    "summary": "Find a number meeting inclusive or exclusive bounds; optional integer constraint.",
+    "fields": [
+      "min",
+      "max",
+      "openMin",
+      "openMax",
+      "integer",
+      "answer"
+    ],
+    "tags": [
+      "math",
+      "science",
+      "finance",
+      "engineering"
+    ],
+    "usage": "At least min or max is required; either may be omitted for an unbounded side. openMin/openMax default false (inclusive). integer defaults false. answer is a numeric witness satisfying the constraints.",
+    "example": {
+      "id": "practice",
+      "type": "math.range",
+      "q": "Choose an integer strictly between 2 and 8.",
+      "min": 2,
+      "max": 8,
+      "openMin": true,
+      "openMax": true,
+      "integer": true,
+      "answer": 4,
+      "why": "Any of 3 through 7 is valid."
+    },
+    "conformance": {
+      "accept": [
+        3,
+        "4",
+        7
+      ],
+      "reject": [
+        2,
+        8,
+        4.5,
+        "NaN",
+        null
+      ],
+      "invalid": {
+        "max": 3,
+        "openMax": true
+      }
+    }
+  }
+}

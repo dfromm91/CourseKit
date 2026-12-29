@@ -1,0 +1,28 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "order",
+    "version": 1,
+    "summary": "Arrange a fixed sequence.",
+    "fields": [
+      "answer"
+    ],
+    "tags": [
+      "general"
+    ],
+    "usage": "answer is 2–12 distinct labels in correct order. Partial credit per correct position.",
+    "example": {
+      "id": "practice",
+      "type": "order",
+      "q": "Sort the integers.",
+      "answer": [
+        "1",
+        "2",
+        "3"
+      ],
+      "why": "1 < 2 < 3."
+    }
+  }
+}

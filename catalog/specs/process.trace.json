@@ -1,0 +1,98 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "process.trace",
+    "version": 1,
+    "summary": "Trace bounded integer state updates; compute expected intermediate states, not answer keys.",
+    "fields": [
+      "names",
+      "initial",
+      "steps",
+      "inspect"
+    ],
+    "tags": [
+      "programming",
+      "math",
+      "engineering",
+      "finance"
+    ],
+    "usage": "names: 1–6 distinct state labels; initial: aligned integers ±1,000,000. steps: 1–12 [op, targetIndex, value] triples. op set/add/multiply takes bounded integer; copy/add-from takes source state index (uses current state). inspect: one nonempty distinct index array per step, total ≤40 cells. Each row asks for selected states AFTER its operation. No code or arbitrary expressions.",
+    "example": {
+      "id": "practice",
+      "type": "process.trace",
+      "q": "Trace the state after each operation.",
+      "names": [
+        "count",
+        "total"
+      ],
+      "initial": [
+        2,
+        3
+      ],
+      "steps": [
+        [
+          "add",
+          0,
+          1
+        ],
+        [
+          "add-from",
+          1,
+          0
+        ],
+        [
+          "multiply",
+          1,
+          2
+        ]
+      ],
+      "inspect": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "why": "The updated count is used before total doubles."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "3",
+          "6",
+          "3",
+          "12"
+        ]
+      ],
+      "reject": [
+        [
+          "3",
+          "5",
+          "3",
+          "10"
+        ],
+        [
+          "3",
+          "6"
+        ],
+        null
+      ],
+      "invalid": {
+        "steps": [
+          [
+            "eval",
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "description": "Installed capabilities; retrieve only the specifications needed.",
+  "capabilities": [
+    {
+      "id": "arm.words",
+      "version": 1,
+      "summary": "Write tiny register-machine programs against input/output cases.",
+      "tags": [
+        "programming",
+        "engineering"
+      ],
+      "spec": "specs/arm.words.json"
+    },
+    {
+      "id": "author.course",
+      "version": 1,
+      "summary": "Build one portable lesson and run positive and negative tests through its real grader.",
+      "tags": [
+        "education",
+        "programming"
+      ],
+      "spec": "specs/author.course.json"
+    },
+    {
+      "id": "choice",
+      "version": 1,
+      "summary": "Choose one option.",
+      "tags": [
+        "general"
+      ],
+      "spec": "specs/choice.json"
+    },
+    {
+      "id": "classify.groups",
+      "version": 1,
+      "summary": "Assign each item to a category; categories may repeat and multiple labels can be valid.",
+      "tags": [
+        "language",
+        "science",
+        "history",
+        "business",
+        "general"
+      ],
+      "spec": "specs/classify.groups.json"
+    },
+    {
+      "id": "cloze",
+      "version": 1,
+      "summary": "Fill a blank.",
+      "tags": [
+        "general"
+      ],
+      "spec": "specs/cloze.json"
+    },
+    {
+      "id": "data.aggregate",
+      "version": 1,
+      "summary": "Compute a statistic from supplied data values; answer is derived automatically.",
+      "tags": [
+        "statistics",
+        "math",
+        "science",
+        "business"
+      ],
+      "spec": "specs/data.aggregate.json"
+    },
+    {
+      "id": "data.contract",
+      "version": 1,
+      "summary": "Repair a JSON payload. Diagnose types, fields and values by path.",
+      "tags": [
+        "programming",
+        "data"
+      ],
+      "spec": "specs/data.contract.json"
+    },
+    {
+      "id": "data.table",
+      "version": 1,
+      "summary": "Fill blanks in a labeled table with text aliases or exact numeric answers.",
+      "tags": [
+        "math",
+        "science",
+        "finance",
+        "statistics",
+        "programming",
+        "language"
+      ],
+      "spec": "specs/data.table.json"
+    },
+    {
+      "id": "graph.route",
+      "version": 1,
+      "summary": "Find a simple directed or undirected weighted path under a budget or with minimum total cost.",
+      "tags": [
+        "math",
+        "algorithms",
+        "logistics",
+        "engineering",
+        "business"
+      ],
+      "spec": "specs/graph.route.json"
+    },
+    {
+      "id": "graph.select",
+      "version": 1,
+      "summary": "Construct a simple graph from permitted edges and check connectivity, cycles, matching and degrees.",
+      "tags": [
+        "math",
+        "logic",
+        "engineering"
+      ],
+      "spec": "specs/graph.select.json"
+    },
+    {
+      "id": "logic.table",
+      "version": 1,
+      "summary": "Complete a bounded Boolean truth table. Values are computed from a safe postfix expression.",
+      "tags": [
+        "logic",
+        "math",
+        "programming"
+      ],
+      "spec": "specs/logic.table.json"
+    },
+    {
+      "id": "match",
+      "version": 1,
+      "summary": "Match terms with unique labels.",
+      "tags": [
+        "general"
+      ],
+      "spec": "specs/match.json"
+    },
+    {
+      "id": "math.congruence",
+      "version": 1,
+      "summary": "Find any integer satisfying several residue or coprimality constraints.",
+      "tags": [
+        "math",
+        "logic",
+        "programming"
+      ],
+      "spec": "specs/math.congruence.json"
+    },
+    {
+      "id": "math.fraction",
+      "version": 1,
+      "summary": "Accept any equivalent fraction written as a/b.",
+      "tags": [
+        "math",
+        "science",
+        "cooking"
+      ],
+      "spec": "specs/math.fraction.json"
+    },
+    {
+      "id": "math.operation",
+      "version": 1,
+      "summary": "Seeded integer arithmetic with configurable operands and exact division.",
+      "tags": [
+        "math",
+        "general",
+        "science"
+      ],
+      "spec": "specs/math.operation.json"
+    },
+    {
+      "id": "math.polynomial",
+      "version": 1,
+      "summary": "Compare expanded single-variable integer polynomials exactly, regardless of term order or like terms.",
+      "tags": [
+        "math",
+        "algebra",
+        "science"
+      ],
+      "spec": "specs/math.polynomial.json"
+    },
+    {
+      "id": "math.quantity",
+      "version": 1,
+      "summary": "Accept equivalent numeric quantities across author-defined units, including affine conversions.",
+      "tags": [
+        "math",
+        "science",
+        "engineering",
+        "cooking",
+        "finance"
+      ],
+      "spec": "specs/math.quantity.json"
+    },
+    {
+      "id": "math.range",
+      "version": 1,
+      "summary": "Find a number meeting inclusive or exclusive bounds; optional integer constraint.",
+      "tags": [
+        "math",
+        "science",
+        "finance",
+        "engineering"
+      ],
+      "spec": "specs/math.range.json"
+    },
+    {
+      "id": "math.scale",
+      "version": 1,
+      "summary": "Generate multiplication practice from a seed.",
+      "tags": [
+        "math",
+        "general"
+      ],
+      "spec": "specs/math.scale.json"
+    },
+    {
+      "id": "multi",
+      "version": 1,
+      "summary": "Choose several options.",
+      "tags": [
+        "general"
+      ],
+      "spec": "specs/multi.json"
+    },
+    {
+      "id": "number",
+      "version": 1,
+      "summary": "Enter a number.",
+      "tags": [
+        "general",
+        "math"
+      ],
+      "spec": "specs/number.json"
+    },
+    {
+      "id": "order",
+      "version": 1,
+      "summary": "Arrange a fixed sequence.",
+      "tags": [
+        "general"
+      ],
+      "spec": "specs/order.json"
+    },
+    {
+      "id": "plan.basket",
+      "version": 1,
+      "summary": "Build a feasible basket of items.",
+      "tags": [
+        "business",
+        "finance",
+        "cooking",
+        "logistics"
+      ],
+      "spec": "specs/plan.basket.json"
+    },
+    {
+      "id": "plan.constraints",
+      "version": 1,
+      "summary": "Choose a feasible combination under several resource and count constraints.",
+      "tags": [
+        "business",
+        "logistics",
+        "engineering",
+        "finance",
+        "general"
+      ],
+      "spec": "specs/plan.constraints.json"
+    },
+    {
+      "id": "process.trace",
+      "version": 1,
+      "summary": "Trace bounded integer state updates; compute expected intermediate states, not answer keys.",
+      "tags": [
+        "programming",
+        "math",
+        "engineering",
+        "finance"
+      ],
+      "spec": "specs/process.trace.json"
+    },
+    {
+      "id": "sequence.dependencies",
+      "version": 1,
+      "summary": "Order steps respecting a partial order; accept any topological ordering.",
+      "tags": [
+        "general",
+        "programming",
+        "logic",
+        "cooking",
+        "business"
+      ],
+      "spec": "specs/sequence.dependencies.json"
+    },
+    {
+      "id": "sets.intersection",
+      "version": 1,
+      "summary": "Find shared elements in two sets, in any order.",
+      "tags": [
+        "math",
+        "logic",
+        "general"
+      ],
+      "spec": "specs/sets.intersection.json"
+    },
+    {
+      "id": "text",
+      "version": 1,
+      "summary": "Enter a short answer.",
+      "tags": [
+        "general"
+      ],
+      "spec": "specs/text.json"
+    }
+  ],
+  "modules": "modules.json",
+  "courses": "courses.json",
+  "themes": "themes.json"
+}

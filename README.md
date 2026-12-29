@@ -2,7 +2,7 @@
 
 **Turn a topic or source document into a course people can practice, share and improve.** CourseKit gives authors a common player, a compact JSON format and a growing set of reusable lessons and exercise types. A learner can download the result and study offline.
 
-[Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#create) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
+[Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#create) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
 ## Why this project exists
 
@@ -55,6 +55,8 @@ A register exercise should accept different programs that compute the same resul
 
 The expanded Discrete Mathematics course adds [logic.table](plugins/logic.table.js), [math.congruence](plugins/math.congruence.js) and [graph.select](plugins/graph.select.js). Their reusable models generate truth tables from Boolean expressions, accept any valid integer witness and grade graph selections against structural constraints.
 
+**Alpha 6 toolbox.** [Try the ten-lesson Toolbox course](https://coursekit.onrender.com/#course/toolbox). Eleven additional validators and generators cover unit conversions, integer polynomial equivalence, numeric bounds, seeded arithmetic, classification, tabular completion, derived statistics, integer state traces, dependency ordering, weighted routes, and multi-resource constraints. They make 28 registered capabilities (18 standalone plugins). Three new reusable modules demonstrate tabular interpretation, prerequisite planning and resource selection. The [AI entrypoint](AI.md) and [versioned capability catalog](catalog/index.json) are generated from the same installed registry, with exact per-type examples. Studio includes basic, topic-recommended or explicitly chosen tools; fetching the catalog is optional.
+
 Developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
 
 ### 4. Make source-based courses open to inspection
@@ -75,7 +77,7 @@ The longer-term test is whether learners can solve an unfamiliar problem a week 
 
 We want authors to be able to publish a course to a shared catalog, maintain their own collection, or hand someone a single file. A community catalog could make high-quality material easier to find, especially for subjects too specialized to sustain a commercial platform.
 
-The current public catalog is a static collection of four pilots. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
+The current public catalog includes four subject pilots plus the ten-lesson CourseKit Toolbox. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
 
 ## How we will measure success
 

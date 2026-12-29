@@ -1,0 +1,57 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "plan.basket",
+    "version": 1,
+    "summary": "Build a feasible basket of items.",
+    "fields": [
+      "items",
+      "budget",
+      "target",
+      "variety",
+      "unit",
+      "answer"
+    ],
+    "tags": [
+      "business",
+      "finance",
+      "cooking",
+      "logistics"
+    ],
+    "usage": "items: 2–10 [name,cost in cents,amount] rows; all numeric entries integers, cost 1–100000 and amount 0–10000. budget/target 1–100000, variety 1–item count. unit labels the target; answer is a feasible array of counts 0–12.",
+    "example": {
+      "id": "practice",
+      "type": "plan.basket",
+      "q": "Get 6 units with at least two item types, spending at most $5.",
+      "items": [
+        [
+          "A",
+          100,
+          3
+        ],
+        [
+          "B",
+          150,
+          3
+        ],
+        [
+          "C",
+          300,
+          5
+        ]
+      ],
+      "budget": 500,
+      "target": 6,
+      "variety": 2,
+      "unit": "units",
+      "answer": [
+        1,
+        1,
+        0
+      ],
+      "why": "Combine two types without exceeding the budget."
+    }
+  }
+}

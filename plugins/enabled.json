@@ -1,9 +1,20 @@
 {
   "author.course": 1,
+  "classify.groups": 1,
+  "data.aggregate": 1,
   "data.contract": 1,
+  "data.table": 1,
+  "graph.route": 1,
   "graph.select": 1,
   "logic.table": 1,
   "math.congruence": 1,
   "math.fraction": 1,
+  "math.operation": 1,
+  "math.polynomial": 1,
+  "math.quantity": 1,
+  "math.range": 1,
+  "plan.constraints": 1,
+  "process.trace": 1,
+  "sequence.dependencies": 1,
   "sets.intersection": 1
 }

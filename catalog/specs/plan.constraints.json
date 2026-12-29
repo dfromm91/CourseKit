@@ -1,0 +1,116 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "plan.constraints",
+    "version": 1,
+    "summary": "Choose a feasible combination under several resource and count constraints.",
+    "fields": [
+      "metrics",
+      "items",
+      "rules",
+      "minItems",
+      "maxItems",
+      "answer"
+    ],
+    "tags": [
+      "business",
+      "logistics",
+      "engineering",
+      "finance",
+      "general"
+    ],
+    "usage": "metrics: 1–6 distinct column labels. items: 2–20 distinct rows [label, integer metric values 0–100000]. Each item may be chosen once. rules: 1–12 [metricLabel,min|max|eq,integer target 0–2000000]. Optional minItems/maxItems (default 1/all). answer is a feasible list of zero-based item indices; all feasible combinations accepted.",
+    "example": {
+      "id": "practice",
+      "type": "plan.constraints",
+      "q": "Pack at least 7 points of usefulness under 6 weight units.",
+      "metrics": [
+        "weight",
+        "usefulness"
+      ],
+      "items": [
+        [
+          "A",
+          2,
+          4
+        ],
+        [
+          "B",
+          4,
+          5
+        ],
+        [
+          "C",
+          3,
+          3
+        ],
+        [
+          "D",
+          3,
+          4
+        ]
+      ],
+      "rules": [
+        [
+          "weight",
+          "max",
+          6
+        ],
+        [
+          "usefulness",
+          "min",
+          7
+        ]
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": "Add both metrics; several combinations work."
+    },
+    "conformance": {
+      "accept": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "reject": [
+        [
+          1,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5
+        ],
+        null
+      ],
+      "invalid": {
+        "answer": [
+          1
+        ]
+      }
+    }
+  }
+}

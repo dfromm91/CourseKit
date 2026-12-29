@@ -1,0 +1,75 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "module": {
+    "id": "read-data",
+    "title": "Read a table and summarize data",
+    "goal": "Interpret a table and calculate a summary statistic.",
+    "body": "Each row is one observation; each column describes an attribute. Check the units and distinguish observed data from computed results. A mean divides a sum by the number of observations, but can be pulled by extreme values. The median is the middle of the ordered observations, or the average of the middle two when the count is even. Fill missing computed entries systematically; do not assume that a blank is zero.",
+    "example": "For 2, 3, 10, the mean is 5 but the median is 3. The larger value shifts the mean more strongly.",
+    "tasks": [
+      {
+        "id": "cells",
+        "type": "data.table",
+        "q": "Fill in the daily total and twice the daily total.",
+        "why": "Compute each entry from the first column, not from another row.",
+        "columns": [
+          "Daily total",
+          "Twice daily total",
+          "Three times daily total"
+        ],
+        "rows": [
+          [
+            2,
+            null,
+            6
+          ],
+          [
+            4,
+            8,
+            null
+          ]
+        ],
+        "answers": [
+          4,
+          12
+        ]
+      },
+      {
+        "id": "median",
+        "type": "data.aggregate",
+        "q": "Find the median of {values}.",
+        "why": "Sort, then average the two middle observations.",
+        "values": [
+          9,
+          2,
+          5,
+          1
+        ],
+        "operation": "median"
+      },
+      {
+        "id": "mean",
+        "type": "data.aggregate",
+        "q": "Find the mean of {values}. Round to two decimals if needed.",
+        "why": "Sum the observations and divide by their count.",
+        "values": [
+          2,
+          3,
+          10,
+          8
+        ],
+        "operation": "mean",
+        "tolerance": 0.005
+      }
+    ],
+    "v": 1,
+    "tags": [
+      "statistics",
+      "data",
+      "math",
+      "science"
+    ]
+  }
+}

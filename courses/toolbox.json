@@ -1,0 +1,425 @@
+{
+  "format": 1,
+  "version": 1,
+  "id": "toolbox",
+  "title": "CourseKit Toolbox",
+  "category": "Learning",
+  "description": "Explore interactive exercise types that verify structure, generate practice and accept alternate correct solutions.",
+  "level": "Beginner",
+  "minutes": 45,
+  "author": "CourseKit",
+  "rights": "0BSD",
+  "theme": "academia",
+  "cover": "geometry",
+  "sources": [],
+  "units": [
+    {
+      "id": "quantities",
+      "title": "Equivalent numerical answers",
+      "lessons": [
+        {
+          "id": "units",
+          "title": "Measure with equivalent units",
+          "goal": "Convert units and recognize the same quantity written differently.",
+          "body": "A quantity consists of a value and a unit. A conversion factor changes the numerical value while preserving the physical amount. When converting centimetres to metres, multiply by 0.01. Some conversions also have an offset: temperature in degrees Celsius plus 273.15 gives temperature in kelvins. Always pay attention to both the scale and origin.",
+          "example": "150 cm × 0.01 = 1.5 m.",
+          "tasks": [
+            {
+              "id": "length",
+              "type": "math.quantity",
+              "q": "Express 1.5 metres using any listed unit.",
+              "why": "100 cm and 1000 mm both equal one metre.",
+              "units": [
+                [
+                  "m",
+                  1
+                ],
+                [
+                  "cm",
+                  0.01
+                ],
+                [
+                  "mm",
+                  0.001
+                ]
+              ],
+              "answer": 1.5,
+              "tolerance": 1e-06
+            },
+            {
+              "id": "temperature",
+              "type": "math.quantity",
+              "q": "Express 273.15 kelvins in any listed unit.",
+              "why": "Add 273.15 to Celsius to obtain kelvins.",
+              "units": [
+                [
+                  "K",
+                  1
+                ],
+                [
+                  "°C",
+                  1,
+                  273.15
+                ]
+              ],
+              "answer": 273.15,
+              "tolerance": 0.0001
+            }
+          ]
+        },
+        {
+          "id": "bounds",
+          "title": "Satisfy bounds",
+          "goal": "Distinguish inclusive and exclusive inequalities.",
+          "body": "An inclusive lower bound permits equality; an exclusive lower bound does not. A constraint may describe a range of valid numbers rather than a single answer. If a situation requires whole units, do not submit a fractional number even when it lies within the bounds.",
+          "example": "For integers 2 < x < 8, valid values are 3, 4, 5, 6, 7.",
+          "tasks": [
+            {
+              "id": "range",
+              "type": "math.range",
+              "q": "Give an integer strictly between 2 and 8.",
+              "why": "The endpoints are excluded.",
+              "min": 2,
+              "max": 8,
+              "openMin": true,
+              "openMax": true,
+              "integer": true,
+              "answer": 4
+            },
+            {
+              "id": "minimum",
+              "type": "math.range",
+              "q": "Give a nonnegative number less than 1.",
+              "why": "Zero is allowed, but 1 is not.",
+              "min": 0,
+              "max": 1,
+              "openMax": true,
+              "answer": 0.5
+            }
+          ]
+        },
+        {
+          "id": "polynomial",
+          "title": "Recognize equivalent polynomials",
+          "goal": "Expand and combine integer polynomial terms.",
+          "body": "A polynomial is a sum of coefficient times a nonnegative integer power of a variable. Moving terms around or combining terms of the same degree leaves the polynomial unchanged. When multiplying binomials, distribute both terms in one factor across both terms in the other. The exercise accepts an expanded sum, not a factored expression.",
+          "example": "(x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6.",
+          "tasks": [
+            {
+              "id": "expand",
+              "type": "math.polynomial",
+              "q": "Expand (x + 2)(x + 3). Type powers with ^, for example x^2.",
+              "why": "Distribute and combine like powers.",
+              "answer": "x^2+5x+6"
+            },
+            {
+              "id": "combine",
+              "type": "math.polynomial",
+              "q": "Simplify 3x^2 + 2x - x^2 - 2x + 4.",
+              "why": "The linear terms cancel and two quadratic terms remain.",
+              "answer": "2x^2+4"
+            }
+          ]
+        },
+        {
+          "id": "arithmetic",
+          "title": "Practice without repeated authoring",
+          "goal": "Use exact arithmetic across generated examples.",
+          "body": "The same exercise can produce many examples without storing a separate question and answer for each. For division, multiply quotient and divisor to obtain the dividend. This guarantees an exact integer result. Changing numbers checks the same underlying skill, not a new competency.",
+          "example": "A dividend of 36 and divisor 4 gives quotient 9, since 9 × 4 = 36.",
+          "tasks": [
+            {
+              "id": "sum",
+              "type": "math.operation",
+              "q": "Compute {x} + {y}.",
+              "why": "Add both values.",
+              "operation": "add",
+              "left": [
+                -20,
+                20
+              ],
+              "right": [
+                -20,
+                20
+              ]
+            },
+            {
+              "id": "divide",
+              "type": "math.operation",
+              "q": "Compute {x} ÷ {y}.",
+              "why": "Find the quotient whose product with the divisor is the dividend.",
+              "operation": "divide",
+              "left": [
+                2,
+                12
+              ],
+              "right": [
+                2,
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structures",
+      "title": "Work with structured information",
+      "lessons": [
+        "read-data@1",
+        {
+          "id": "classify",
+          "title": "Sort information into categories",
+          "goal": "Classify items without requiring a one-to-one mapping.",
+          "body": "Classification assigns each item to one of a set of categories. Unlike matching pairs, each category may contain many items. Sometimes a label is ambiguous in isolation: the same word can serve different grammatical roles depending on a sentence. Use context when available, and allow all supported categories if a question deliberately leaves context unspecified.",
+          "example": "In “the run was fun,” run is a noun; in “they run,” it is a verb.",
+          "tasks": [
+            {
+              "id": "words",
+              "type": "classify.groups",
+              "q": "Classify each English word in isolation. Choose any grammatically valid role listed.",
+              "why": "Without sentence context, run and blue can have multiple uses.",
+              "groups": [
+                "noun",
+                "verb",
+                "adjective"
+              ],
+              "items": [
+                "cat",
+                "run",
+                "blue",
+                "idea"
+              ],
+              "answers": [
+                0,
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                0
+              ]
+            },
+            {
+              "id": "shape",
+              "type": "classify.groups",
+              "q": "Classify each figure by whether it has exactly three sides.",
+              "why": "All triangles have three sides; squares and rectangles have four.",
+              "groups": [
+                "three sides",
+                "not three sides"
+              ],
+              "items": [
+                "equilateral triangle",
+                "square",
+                "scalene triangle",
+                "rectangle"
+              ],
+              "answers": [
+                0,
+                1,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "dependencies@1",
+        {
+          "id": "trace",
+          "title": "Trace changing state",
+          "goal": "Apply updates in sequence and read current values.",
+          "body": "A process can be modeled as a state: a collection of named values. Each operation changes one value, leaving the others unchanged. Later operations use the current state, not the initial state. Writing a row after each update makes errors visible. The arrow means assignment, not a mathematical equality claim.",
+          "example": "Starting count=2 and total=3: count←count+1 gives 3, total←total+count gives 6, total←total×2 gives 12.",
+          "tasks": [
+            {
+              "id": "state",
+              "type": "process.trace",
+              "q": "Fill the values after each displayed step.",
+              "why": "Use the updated count in the second step.",
+              "names": [
+                "count",
+                "total"
+              ],
+              "initial": [
+                2,
+                3
+              ],
+              "steps": [
+                [
+                  "add",
+                  0,
+                  1
+                ],
+                [
+                  "add-from",
+                  1,
+                  0
+                ],
+                [
+                  "multiply",
+                  1,
+                  2
+                ]
+              ],
+              "inspect": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "id": "copy",
+              "type": "process.trace",
+              "q": "Follow the assignments.",
+              "why": "Copy reads the source value at that moment, not a permanent link.",
+              "names": [
+                "x",
+                "y"
+              ],
+              "initial": [
+                4,
+                0
+              ],
+              "steps": [
+                [
+                  "copy",
+                  1,
+                  0
+                ],
+                [
+                  "add",
+                  0,
+                  3
+                ]
+              ],
+              "inspect": [
+                [
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "title": "Reason about multiple solutions",
+      "lessons": [
+        "plan-resources@1",
+        {
+          "id": "routes",
+          "title": "Find the cheapest route",
+          "goal": "Find a path minimizing the sum of positive edge costs.",
+          "body": "A weighted graph attaches a cost to every connection. The shortest route in a weighted graph means the least total cost, not necessarily the fewest edges. For undirected edges you can travel either way; directed edges allow travel in the listed direction only. Positive costs mean an optimal route need not repeat a vertex. Multiple routes may tie for optimal cost.",
+          "example": "A→B costs 2 and B→D costs 3, for total 5. A→C→D can also cost 5. A direct edge costing 7 is more expensive.",
+          "tasks": [
+            {
+              "id": "minimum",
+              "type": "graph.route",
+              "q": "Find a minimum-cost path from A to D.",
+              "why": "The two indirect routes tie at cost 5.",
+              "nodes": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "edges": [
+                [
+                  "A",
+                  "B",
+                  2
+                ],
+                [
+                  "B",
+                  "D",
+                  3
+                ],
+                [
+                  "A",
+                  "C",
+                  1
+                ],
+                [
+                  "C",
+                  "D",
+                  4
+                ],
+                [
+                  "A",
+                  "D",
+                  7
+                ]
+              ],
+              "start": "A",
+              "end": "D",
+              "shortest": true,
+              "answer": "A,B,D"
+            },
+            {
+              "id": "budget",
+              "type": "graph.route",
+              "q": "Find a directed path from Start to Finish costing at most 8.",
+              "why": "Follow only forward listed edges and add their costs.",
+              "nodes": [
+                "Start",
+                "X",
+                "Y",
+                "Finish"
+              ],
+              "edges": [
+                [
+                  "Start",
+                  "X",
+                  4
+                ],
+                [
+                  "X",
+                  "Finish",
+                  4
+                ],
+                [
+                  "Start",
+                  "Y",
+                  3
+                ],
+                [
+                  "Y",
+                  "Finish",
+                  2
+                ],
+                [
+                  "Finish",
+                  "Start",
+                  1
+                ]
+              ],
+              "start": "Start",
+              "end": "Finish",
+              "directed": true,
+              "maxCost": 8,
+              "answer": "Start,Y,Finish"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "graph.select",
+    "version": 1,
+    "summary": "Construct a simple graph from permitted edges and check connectivity, cycles, matching and degrees.",
+    "fields": [
+      "vertices",
+      "edges",
+      "rules",
+      "answer"
+    ],
+    "tags": [
+      "math",
+      "logic",
+      "engineering"
+    ],
+    "usage": "vertices: 2–10 distinct uppercase single letters. edges: unique sorted simple edge strings like AB. rules one or more connected:true, acyclic:true, matching:true, edgeCount, degrees:[[\"A\",2]]. answer verified edge subset; accepts any satisfying rules.",
+    "example": {
+      "id": "practice",
+      "type": "graph.select",
+      "q": "Build a spanning tree.",
+      "vertices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "edges": [
+        "AB",
+        "AC",
+        "BC"
+      ],
+      "rules": {
+        "connected": true,
+        "acyclic": true
+      },
+      "answer": [
+        "AB",
+        "BC"
+      ],
+      "why": "Connect all vertices without a cycle."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "AB",
+          "BC"
+        ],
+        [
+          "AC",
+          "BC"
+        ],
+        [
+          "AB",
+          "AC"
+        ]
+      ],
+      "reject": [
+        [
+          "AB"
+        ],
+        [
+          "AB",
+          "AC",
+          "BC"
+        ],
+        [
+          "AB",
+          "AB"
+        ],
+        [
+          "XY"
+        ]
+      ],
+      "invalid": {
+        "answer": [
+          "AB"
+        ]
+      }
+    }
+  }
+}

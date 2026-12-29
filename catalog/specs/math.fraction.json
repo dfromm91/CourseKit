@@ -1,0 +1,44 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "math.fraction",
+    "version": 1,
+    "summary": "Accept any equivalent fraction written as a/b.",
+    "fields": [
+      "answer"
+    ],
+    "tags": [
+      "math",
+      "science",
+      "cooking"
+    ],
+    "usage": "answer: signed integer fraction string a/b; ≤6 digits per component, nonzero denominator. Equivalent fractions accepted via exact cross products.",
+    "example": {
+      "id": "practice",
+      "type": "math.fraction",
+      "q": "Write one half as a fraction.",
+      "answer": "1/2",
+      "why": "Both parts scale together."
+    },
+    "conformance": {
+      "accept": [
+        "1/2",
+        "2/4",
+        " -3 / -6 "
+      ],
+      "reject": [
+        "1/0",
+        "1/3",
+        "-1/2",
+        "0.5",
+        "",
+        null
+      ],
+      "invalid": {
+        "answer": "1/0"
+      }
+    }
+  }
+}

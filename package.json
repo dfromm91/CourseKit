@@ -1,6 +1,6 @@
 {
   "name": "coursekit-local",
-  "version": "0.1.0-alpha.5",
+  "version": "0.1.0-alpha.6",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,9 @@
     "release:check": "node tools/release.js",
     "release:refresh": "node tools/release.js --refresh",
     "bench": "node benchmarks/measure.js",
-    "build:site": "npm run build && node tools/site.js"
+    "build:site": "npm run build && node tools/site.js",
+    "catalog:refresh": "node tools/catalog.js",
+    "catalog:check": "node tools/catalog.js --check"
   },
   "license": "0BSD"
 }

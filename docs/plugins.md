@@ -63,6 +63,7 @@ A plugin file contains one self-contained `export default function` declaration.
 | reference(task) | Optional function producing a valid response for test coverage when there is no answer field |
 | artifact(task, response) | Optional synchronous hook returning a compiled course for an explicit download after success |
 | example | A task fixture, accept and reject arrays, plus invalid overrides that must fail validation |
+| authoring | Optional metadata: tags (subject strings), usage (precise field contract, constraints and limitations). Included in the generated AI catalog. |
 
 Run `node tools/ck.js plugins` to exercise every enabled example. Include alternate valid answers, malformed attempts, boundary cases and incorrect configurations. Add project-specific tests for custom controls, accessibility and generated variants. The fixture runner checks seed zero and cannot establish full correctness.
 
@@ -71,3 +72,7 @@ Run `node tools/ck.js plugins` to exercise every enabled example. Include altern
 Enabled plugins run with the privileges of the build process and of the browser player. They are trusted project code. The manifest is a selection mechanism, not a sandbox or a signature. Review all changes before running the CLI on a new checkout. No submitted package can choose a filesystem path or fetch a plugin. Project maintainers choose the enabled implementations. A course can only refer to registered identifiers.
 
 The compiler records the exact activity versions it used. An older player rejects a package with a missing type or mismatched version. Preserve an older player build for incompatible changes. Bump versions when grading semantics or public fields change. One player supports a single implementation per identifier. Never put secrets in a plugin or its test fixtures.
+
+## Discover and demonstrate capabilities
+
+Run npm run catalog:refresh to regenerate [AI.md](../AI.md) and [catalog/index.json](../catalog/index.json) plus individual specifications, module and course indexes. Use npm run catalog:check to detect drift. Studio recommends a small subset or lets authors choose exact tools. The same example is used for author discovery and plugin conformance. Try [Toolbox](https://coursekit.onrender.com/#course/toolbox) for eleven additional validators and generators. Use a narrowly scoped spec rather than asking an AI to read all plugin code.

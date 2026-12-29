@@ -1,0 +1,33 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "multi",
+    "version": 1,
+    "summary": "Choose several options.",
+    "fields": [
+      "options",
+      "answer"
+    ],
+    "tags": [
+      "general"
+    ],
+    "usage": "2–12 unique options; answer is a nonempty array of distinct zero-based indices.",
+    "example": {
+      "id": "practice",
+      "type": "multi",
+      "q": "Select the even numbers.",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "why": "2 and 4 are divisible by 2."
+    }
+  }
+}

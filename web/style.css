@@ -173,3 +173,17 @@ nav{gap:28px}
 @media(max-width:900px){.studio-layout{grid-template-columns:1fr}.studio-header{align-items:flex-start;flex-direction:column}.welcome-hero{grid-template-columns:1fr 1fr;padding:24px}.hero-visual{min-height:260px}.hero-copy h1{font-size:44px}.create-banner{align-items:flex-start;flex-direction:column}.help-grid{grid-template-columns:1fr;gap:8px}}
 @media(max-width:620px){header{position:static}.bar{height:auto}.welcome-hero{grid-template-columns:1fr;gap:22px;padding:24px}.hero-copy h1{font-size:44px}.hero-copy>p{font-size:15px}.hero-visual{min-height:170px}.visual-card{padding:10px;margin:10px}.grid article{display:flex}.grid article canvas{height:145px;object-position:center}.grid{grid-template-columns:1fr}.hero-actions{gap:8px}.hero-actions a{flex:1}.catalog-section{margin-top:30px}.studio-panel{padding:18px}.studio-steps{gap:9px;padding:10px;font-size:12px}.studio-steps b{width:21px;height:21px}.field-grid{grid-template-columns:1fr;gap:0}.studio-header{margin:20px 0}.footer-links{gap:12px}.create-banner{padding:20px}.catalog-title h2{font-size:25px}nav{gap:20px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.studio-options{border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}
+.studio-options>summary{cursor:pointer;font-weight:650}
+.studio-options .field{margin-top:12px}
+.capability-list{max-height:280px;overflow:auto;border:1px solid var(--line);padding:8px;border-radius:8px}
+.capability-list label{align-items:flex-start;border-bottom:1px solid var(--line);padding:9px}
+.capability-list small{display:block;color:var(--tone);font-size:12px;margin-top:2px}
+.studio-warnings{padding:10px;background:var(--tint);border-radius:8px;margin:12px 0;overflow-wrap:anywhere}
+.table-scroll{max-width:100%;overflow:auto;margin:12px 0}
+.practice-table{width:100%;border-collapse:collapse;font-size:14px}
+.practice-table td,.practice-table th{border:1px solid var(--line);padding:9px;text-align:left}
+.practice-table th{background:var(--tint)}
+.practice-table input{width:100%;min-width:68px;padding:8px}
+.trace-step{min-width:0;border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:10px}
+.trace-step legend{padding:0 5px;font-weight:600}

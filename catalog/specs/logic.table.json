@@ -1,0 +1,66 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "logic.table",
+    "version": 1,
+    "summary": "Complete a bounded Boolean truth table. Values are computed from a safe postfix expression.",
+    "fields": [
+      "variables",
+      "expr"
+    ],
+    "tags": [
+      "logic",
+      "math",
+      "programming"
+    ],
+    "usage": "variables: 1–4 distinct lowercase single letters. expr: valid postfix expression ≤32 tokens of variables, Boolean literals, not/and/or/xor/implies/iff. Derived truth table, T-first row order.",
+    "example": {
+      "id": "practice",
+      "type": "logic.table",
+      "q": "Evaluate p implies q.",
+      "variables": [
+        "p",
+        "q"
+      ],
+      "expr": [
+        "p",
+        "q",
+        "implies"
+      ],
+      "why": "Only T, F fails."
+    },
+    "conformance": {
+      "accept": [
+        [
+          true,
+          false,
+          true,
+          true
+        ]
+      ],
+      "reject": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          null,
+          true,
+          true
+        ],
+        []
+      ],
+      "invalid": {
+        "expr": [
+          "p",
+          "and"
+        ]
+      }
+    }
+  }
+}

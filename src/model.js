@@ -82,7 +82,8 @@ export function validateCourse(c) {
       for (const a of l.tasks) {
         if(a.cite!==undefined)guard(cited(a.cite),a.id+' broken answer reference')
         const cap=registry.get(a.type)
-        guard(cap&&isText(a.q)&&isText(a.why),'unknown capability or absent q/why')
+        guard(cap,'unknown capability '+String(a.type).slice(0,120)+' in '+a.id)
+        guard(isText(a.q)&&isText(a.why),a.id+' absent q/why')
         try {cap.validate(a)} catch(e) {throw Error(a.id+' '+e.message)}
         used.add(a.type)
       }
@@ -111,6 +112,7 @@ export function readPackage(raw) {
   return validateCourse(c)
 }
 export function compile(input,modules=new Map()) {
+  guard(input!==null&&typeof input==='object'&&!Array.isArray(input),'CK01 expected course object')
   const {units,defaults={},templates={},requires={},...rest}=input
   const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
   guard(object(defaults)&&object(templates)&&object(requires),'CK11 invalid authoring options')
@@ -120,7 +122,9 @@ export function compile(input,modules=new Map()) {
   for(const [name,v] of Object.entries(requires)){
     guard(registry.has(name)&&registry.get(name).version===v,'CK12 incompatible capability '+name)
   }
-  function expand({use,...task}){
+  function expand(raw){
+    guard(object(raw),'invalid task: expected an object')
+    const {use,...task}=raw
     if(use===undefined)return {...defaults,...task}
     guard(validKey(use)&&Object.hasOwn(templates,use),'CK11 unknown template '+String(use))
     return {...defaults,...templates[use],...task}
@@ -128,11 +132,16 @@ export function compile(input,modules=new Map()) {
   guard(sequence(units),'CK03 expected units')
   const lessons=[]
   for(const u of units) {
-    guard(sequence(u.lessons),'CK03 expected lessons')
+    guard(object(u)&&validKey(u.id),'CK03 expected unit object with valid id')
+    guard(sequence(u.lessons),'CK03 expected lessons in '+u.id)
     for(const item of u.lessons) {
       const l=typeof item==='string'?modules.get(item):item
       guard(l&&(typeof item!=='string'||item===l.id+'@'+l.v),'CK10 missing module '+String(item))
-      lessons.push({needs:[],teaches:[l.id],...l,unit:u.id,tasks:l.tasks.map(expand)})
+      guard(object(l)&&validKey(l.id),'CK03 expected lesson object with valid id in '+u.id)
+      try{
+        guard(sequence(l.tasks),'missing tasks: provide a nonempty tasks array')
+        lessons.push({needs:[],teaches:[l.id],...l,unit:u.id,tasks:l.tasks.map(expand)})
+      }catch(e){throw Error('CK06 '+l.id+' '+e.message)}
     }
   }
   const c=validateCourse({sources:[],...rest,units:units.map(({title,id})=>({title,id})),lessons})

@@ -1,0 +1,28 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "themes": [
+    {
+      "id": "adventure",
+      "label": "Adventure",
+      "description": "Warm game-like quest theme."
+    },
+    {
+      "id": "academia",
+      "label": "Academia",
+      "description": "Quiet study and reading theme."
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal",
+      "description": "Dark technical theme."
+    }
+  ],
+  "covers": [
+    "geometry",
+    "castle",
+    "chip",
+    "bowl"
+  ]
+}

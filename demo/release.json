@@ -1,13 +1,29 @@
 {
-  "release": "0.1.0-alpha.5",
+  "release": "0.1.0-alpha.6",
   "plugins": {
     "author.course": {
       "version": 1,
       "sha256": "87fe0e236e60f4b1ca98437907bcc49eef8fd2b831b4e5abdf317764f1b6a1bd"
     },
+    "classify.groups": {
+      "version": 1,
+      "sha256": "b12bfe87e6c0b235de5ef7b3c9a6a4bd10d832b43383b29c7b9472acf9e1b411"
+    },
+    "data.aggregate": {
+      "version": 1,
+      "sha256": "1620e887b9932084f09b8450d75395aa1aba0e5bc30343eba1aec2c43c171333"
+    },
     "data.contract": {
       "version": 1,
       "sha256": "0dab4b82eb2da4e10bb572510109cdb772abdd0766b3f9417cfda3bd7b70cb32"
+    },
+    "data.table": {
+      "version": 1,
+      "sha256": "977cc04d27b6597f65f0f9c9041544fbd558c917d2ebdea7c87f64c483aa7be1"
+    },
+    "graph.route": {
+      "version": 1,
+      "sha256": "7247ed9a15cd8ba3380a33f4069fde3aa24ccd01c981818fe6701db8a7a057a2"
     },
     "graph.select": {
       "version": 1,
@@ -25,13 +41,44 @@
       "version": 1,
       "sha256": "eaae4822056a313b54ba4071daa0a99e96bd1f337c3f6b4f0db8ebe214701c87"
     },
+    "math.operation": {
+      "version": 1,
+      "sha256": "2f2b7aee844cf98247b6d4bbbb184d0ea7ed48d98b5ef13e766d90c750b50b0e"
+    },
+    "math.polynomial": {
+      "version": 1,
+      "sha256": "8fb64008006f43f9bffe2f3591016d872ada5cda60f74238505da658b6d11813"
+    },
+    "math.quantity": {
+      "version": 1,
+      "sha256": "e146cdfa563f49e267a8f79ff782a3a8fca5922244f58d00833eda58c4400044"
+    },
+    "math.range": {
+      "version": 1,
+      "sha256": "cead0497a67850160f5e72f4e3b815a38b03bcafe389528c4e72109f73be7574"
+    },
+    "plan.constraints": {
+      "version": 1,
+      "sha256": "1917e9909d6c6f75ea555e1daade9b7319cea21c47a9a3de9ca0e3ff45159024"
+    },
+    "process.trace": {
+      "version": 1,
+      "sha256": "53cfa28dbc36e9c743261a24884f133c405988c65020f0c68647bebfddd07280"
+    },
+    "sequence.dependencies": {
+      "version": 1,
+      "sha256": "a27b0257ba8c3f43a5eb896dad91707c9f950c7647970cb7b9b2060243fc9ceb"
+    },
     "sets.intersection": {
       "version": 1,
       "sha256": "76bfe85aaf4988a2c9e9c3001371335d8f0eefca39c19e392138f6bb3faea27f"
     }
   },
   "modules": {
-    "groups@1": "69ba3ae23780633cb7a32a306204d9c2ac2628098a2ebe11ca42531d2e2e1a10"
+    "dependencies@1": "313b92f8afcbde6ba2304d9efa8c5c159b6d42ca48c45d729858c4f734eb529b",
+    "groups@1": "69ba3ae23780633cb7a32a306204d9c2ac2628098a2ebe11ca42531d2e2e1a10",
+    "plan-resources@1": "bc330734490b61f90f1ce1d756889ae6ec1508601c0251876494ce21f5416d4f",
+    "read-data@1": "124216dc1754449ab68fc516905b8198b0cdf48e00975e4c08e73e1ecee3a378"
   },
   "courses": {
     "academy": {
@@ -93,7 +140,25 @@
         "sets.intersection": 1
       },
       "sha256": "cd61ce11dddc8417486cc0cc2287ccfcd2870c234e34af8f9c3ec5d53e06df7a"
+    },
+    "toolbox": {
+      "version": 1,
+      "lock": {
+        "choice": 1,
+        "classify.groups": 1,
+        "data.aggregate": 1,
+        "data.table": 1,
+        "graph.route": 1,
+        "math.operation": 1,
+        "math.polynomial": 1,
+        "math.quantity": 1,
+        "math.range": 1,
+        "plan.constraints": 1,
+        "process.trace": 1,
+        "sequence.dependencies": 1
+      },
+      "sha256": "53fd227409996bd84e4006e2b0275bf4e75a9566e0117e6b5d4578be8a77d3cf"
     }
   },
-  "player": "53683d7292c17836d8e59fa0c131ff25674aa36ea353b35ac53aff440c7e65ca"
+  "player": "7af0cf9a9982024e3cadac94366bcf5ef8d322573e6695c7c7af2b8ce2e67a5d"
 }

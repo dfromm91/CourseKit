@@ -1,0 +1,43 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "math.polynomial",
+    "version": 1,
+    "summary": "Compare expanded single-variable integer polynomials exactly, regardless of term order or like terms.",
+    "fields": [
+      "answer"
+    ],
+    "tags": [
+      "math",
+      "algebra",
+      "science"
+    ],
+    "usage": "answer is an expanded polynomial string in x (integer coefficients with ≤6 digits per term; exponent 0–8, ≤20 terms). Learner may reorder and combine like terms. Supports optional * and spaces, not parentheses, multiplication of polynomials, division or general symbolic equivalence.",
+    "example": {
+      "id": "practice",
+      "type": "math.polynomial",
+      "q": "Expand (x + 2)(x + 3). Give a sum of terms.",
+      "answer": "x^2+5x+6",
+      "why": "Multiply all four terms and combine like terms."
+    },
+    "conformance": {
+      "accept": [
+        "6+5x+x^2",
+        "x^2+2x+3x+6",
+        "1*x^2+5*x+6"
+      ],
+      "reject": [
+        "x^2+6x+5",
+        "(x+2)(x+3)",
+        "x^9",
+        "alert(1)",
+        null
+      ],
+      "invalid": {
+        "answer": "x^50"
+      }
+    }
+  }
+}

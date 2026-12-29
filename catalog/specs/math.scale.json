@@ -1,0 +1,25 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "math.scale",
+    "version": 1,
+    "summary": "Generate multiplication practice from a seed.",
+    "fields": [
+      "max"
+    ],
+    "tags": [
+      "math",
+      "general"
+    ],
+    "usage": "max 2–1000; q must include {x} and {y}. Derived answer.",
+    "example": {
+      "id": "practice",
+      "type": "math.scale",
+      "q": "{x} groups of {y}. How many?",
+      "max": 12,
+      "why": "Multiply the number of groups by the size of each group."
+    }
+  }
+}

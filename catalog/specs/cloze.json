@@ -1,0 +1,26 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "cloze",
+    "version": 1,
+    "summary": "Fill a blank.",
+    "fields": [
+      "answer"
+    ],
+    "tags": [
+      "general"
+    ],
+    "usage": "As text, but q must contain ___.",
+    "example": {
+      "id": "practice",
+      "type": "cloze",
+      "q": "The opposite of hot is ___.",
+      "answer": [
+        "cold"
+      ],
+      "why": "Cold describes the opposite temperature."
+    }
+  }
+}

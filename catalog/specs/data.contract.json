@@ -1,0 +1,42 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "data.contract",
+    "version": 1,
+    "summary": "Repair a JSON payload. Diagnose types, fields and values by path.",
+    "fields": [
+      "starter",
+      "answer"
+    ],
+    "tags": [
+      "programming",
+      "data"
+    ],
+    "usage": "starter and answer are JSON strings (≤5000 chars); answer valid object or array; comparison independent of property order, exact values and types. Starter must be invalid or differ from answer. No code execution.",
+    "example": {
+      "id": "practice",
+      "type": "data.contract",
+      "q": "Return two seats and an empty waiting list.",
+      "starter": "{\"seats\":\"2\"}",
+      "answer": "{\"seats\":2,\"waiting\":[]}",
+      "why": "Return a number and an array."
+    },
+    "conformance": {
+      "accept": [
+        "{\"seats\":2,\"waiting\":[]}",
+        "{ \"waiting\": [], \"seats\": 2 }"
+      ],
+      "reject": [
+        "{}",
+        "{\"seats\":\"2\",\"waiting\":[]}",
+        "{",
+        null
+      ],
+      "invalid": {
+        "answer": "bad"
+      }
+    }
+  }
+}

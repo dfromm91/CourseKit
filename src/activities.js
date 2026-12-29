@@ -13,7 +13,7 @@ export function register(id, descriptor) {
   const fields=descriptor.fields??['answer']
   guard(Array.isArray(fields)&&fields.every(isText),'invalid public fields')
   guard(descriptor.artifact===undefined||typeof descriptor.artifact==='function','invalid artifact handler')
-  registry.set(id, {view, validate, grade, generate, version, fields, summary:descriptor.summary, reference:descriptor.reference, artifact:descriptor.artifact})
+  registry.set(id, {view, validate, grade, generate, version, fields, summary:descriptor.summary, reference:descriptor.reference, artifact:descriptor.artifact,example:descriptor.example,authoring:descriptor.authoring})
 }
 export function manifests(){
   return Array.from(registry,([id,{version,view,fields,summary}])=>({id,version,view,fields,summary}))

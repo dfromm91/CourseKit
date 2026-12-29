@@ -1,0 +1,50 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "data.aggregate",
+    "version": 1,
+    "summary": "Compute a statistic from supplied data values; answer is derived automatically.",
+    "fields": [
+      "values",
+      "operation",
+      "tolerance"
+    ],
+    "tags": [
+      "statistics",
+      "math",
+      "science",
+      "business"
+    ],
+    "usage": "values: 1–100 finite numbers within ±1,000,000. operation sum|mean|median|min|max|range|count. Optional nonnegative tolerance (default 0). {values} placeholder required in q; replaced by comma-separated values. No answer key needed.",
+    "example": {
+      "id": "practice",
+      "type": "data.aggregate",
+      "q": "Find the median of {values}.",
+      "values": [
+        9,
+        2,
+        5,
+        1
+      ],
+      "operation": "median",
+      "why": "Sort the values; average the middle two."
+    },
+    "conformance": {
+      "accept": [
+        3.5,
+        "3.50"
+      ],
+      "reject": [
+        5,
+        2,
+        "",
+        null
+      ],
+      "invalid": {
+        "operation": "mode"
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "math.congruence",
+    "version": 1,
+    "summary": "Find any integer satisfying several residue or coprimality constraints.",
+    "fields": [
+      "min",
+      "max",
+      "rules",
+      "answer"
+    ],
+    "tags": [
+      "math",
+      "logic",
+      "programming"
+    ],
+    "usage": "min/max integers ±1000000; rules: 1–8 [\"mod\",modulus,residue] or [\"coprime\",modulus] arrays, modulus 2–1000000. answer: valid integer witness, any valid solution accepted.",
+    "example": {
+      "id": "practice",
+      "type": "math.congruence",
+      "q": "Find an odd multiple of 3 from 1 to 20.",
+      "min": 1,
+      "max": 20,
+      "rules": [
+        [
+          "mod",
+          2,
+          1
+        ],
+        [
+          "mod",
+          3,
+          0
+        ]
+      ],
+      "answer": 3,
+      "why": "Any of 3, 9 or 15 works."
+    },
+    "conformance": {
+      "accept": [
+        3,
+        "9",
+        15
+      ],
+      "reject": [
+        6,
+        21,
+        "1.5",
+        "",
+        null
+      ],
+      "invalid": {
+        "answer": 6
+      }
+    }
+  }
+}

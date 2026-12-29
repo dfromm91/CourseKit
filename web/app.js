@@ -35,7 +35,7 @@ function download(filename,obj) {
 function addLocalCourse(c,replace=false){
  const i=catalog.findIndex(x=>x.id===c.id)
  if(i!==-1){guard(replace&&!builtInIds.has(c.id)&&c.version>catalog[i].version,'A course with this ID is already in your library. Choose a unique ID.');catalog[i]=c;localCourses=localCourses.map(x=>x.id===c.id?c:x)}
- else{guard(localCourses.length<25,'Your local library has 25 imported courses. Remove one before adding another.');catalog.push(c);localCourses.push(c)}
+ else{if(Object.keys(store[c.id]??{}).length)guard(confirm('Saved progress exists for this course ID. Reuse it only if this is the same course. Cancel to keep your progress unchanged and choose a different ID.'),'Import canceled; choose a different course ID.');guard(localCourses.length<25,'Your local library has 25 imported courses. Remove one before adding another.');catalog.push(c);localCourses.push(c)}
  try{localStorage.setItem('ck.courses.1',JSON.stringify(localCourses))}catch{warn();alert('Course added for this session. Browser storage is full or unavailable; download the course before closing.')}
  category='All courses';query=''
 }

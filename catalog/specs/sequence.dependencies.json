@@ -1,0 +1,96 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "sequence.dependencies",
+    "version": 1,
+    "summary": "Order steps respecting a partial order; accept any topological ordering.",
+    "fields": [
+      "steps",
+      "before"
+    ],
+    "tags": [
+      "general",
+      "programming",
+      "logic",
+      "cooking",
+      "business"
+    ],
+    "usage": "steps: 2–12 distinct labels (≤120 characters). before: 1–60 unique [earlierLabel,laterLabel] pairs. No cycles, distinct endpoints; unrelated steps may appear in either order. Reference is calculated. Grade verifies a permutation and every dependency.",
+    "example": {
+      "id": "practice",
+      "type": "sequence.dependencies",
+      "q": "Order the workflow: approve after review, publish after approve, and collect data before review. Archive may happen at any point.",
+      "steps": [
+        "collect",
+        "review",
+        "approve",
+        "publish",
+        "archive"
+      ],
+      "before": [
+        [
+          "collect",
+          "review"
+        ],
+        [
+          "review",
+          "approve"
+        ],
+        [
+          "approve",
+          "publish"
+        ]
+      ],
+      "why": "Follow the dependency chain; archive is independent in this example."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "collect",
+          "review",
+          "approve",
+          "publish",
+          "archive"
+        ],
+        [
+          "archive",
+          "collect",
+          "review",
+          "approve",
+          "publish"
+        ]
+      ],
+      "reject": [
+        [
+          "publish",
+          "collect",
+          "review",
+          "approve",
+          "archive"
+        ],
+        [
+          "collect",
+          "review",
+          "approve",
+          "publish",
+          "publish"
+        ],
+        null
+      ],
+      "invalid": {
+        "before": [
+          [
+            "collect",
+            "review"
+          ],
+          [
+            "review",
+            "collect"
+          ]
+        ]
+      }
+    }
+  }
+}

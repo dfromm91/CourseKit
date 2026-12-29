@@ -12,7 +12,7 @@ test('studio accepts fenced author JSON and portable packages with identical out
  const c=studioCompile(raw,mods)
  assert.deepEqual(studioCompile('```json\n'+raw+'\n```',mods),c)
  assert.deepEqual(studioCompile(JSON.stringify(c),mods),c)
- assert.throws(()=>parseStudioText('<script>alert(1)</script>'),/not complete JSON/)
+ assert.throws(()=>parseStudioText('<script>alert(1)</script>'),/not a complete course file/)
  assert.throws(()=>parseStudioText('x'.repeat(1_000_001)),/too large/)
  f.units[0].lessons[0].tasks[0].type='javascript.eval'
  assert.throws(()=>studioCompile(JSON.stringify(f),mods),/unknown capability/)
@@ -20,7 +20,7 @@ test('studio accepts fenced author JSON and portable packages with identical out
 test('one-unit append preserves content and existing progress, rejects duplicate units and competencies',()=>{
  const original=studioCompile(JSON.stringify(fixture()),mods)
  const l={...fixture().units[0].lessons[0],id:'next',needs:['count']}
- const p={unit:{id:'two',title:'More',lessons:[l]},minutes:5}
+ const p={courseId:original.id,baseVersion:original.version,unit:{id:'two',title:'More',lessons:[l]},minutes:5}
  const c=studioAppend(original,JSON.stringify(p),mods)
  assert.equal(c.version,original.version+1)
  assert.equal(c.minutes,original.minutes+5)
@@ -29,6 +29,8 @@ test('one-unit append preserves content and existing progress, rejects duplicate
  record(progress,'count/blocks',true,0)
  assert.ok(status(c,progress).done.has('count'))
  assert.equal(status(c,progress).next.id,'next')
+ assert.throws(()=>studioAppend(c,JSON.stringify(p),mods),/current version/)
+ p.baseVersion=c.version
  assert.throws(()=>studioAppend(c,JSON.stringify(p),mods),/new unit ID/)
  p.unit.id='three';assert.throws(()=>studioAppend(c,JSON.stringify(p),mods),/duplicate competency|unique identifiers/)
 })

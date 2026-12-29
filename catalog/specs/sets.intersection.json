@@ -1,0 +1,73 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "sets.intersection",
+    "version": 1,
+    "summary": "Find shared elements in two sets, in any order.",
+    "fields": [
+      "left",
+      "right"
+    ],
+    "tags": [
+      "math",
+      "logic",
+      "general"
+    ],
+    "usage": "left/right distinct string arrays of at most 12 each, with at least one common element. Answer derived; select every common element. Partial credit only for subsets without extras.",
+    "example": {
+      "id": "practice",
+      "type": "sets.intersection",
+      "q": "Select the intersection.",
+      "left": [
+        "a",
+        "b",
+        "c"
+      ],
+      "right": [
+        "c",
+        "b",
+        "d"
+      ],
+      "why": "Only b and c occur twice."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "b",
+          "c"
+        ],
+        [
+          "c",
+          "b"
+        ]
+      ],
+      "reject": [
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "b",
+          "b",
+          "c"
+        ],
+        [
+          "b",
+          "c",
+          "d"
+        ],
+        [],
+        null
+      ],
+      "invalid": {
+        "right": [
+          "x"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "modules": [
+    {
+      "key": "dependencies@1",
+      "title": "Plan with prerequisite relationships",
+      "goal": "Find any order that respects dependencies.",
+      "needs": [],
+      "teaches": [
+        "dependencies"
+      ],
+      "tags": [
+        "programming",
+        "business",
+        "logic",
+        "general"
+      ],
+      "capabilities": [
+        "sequence.dependencies",
+        "choice"
+      ],
+      "definition": "modules/dependencies@1.json"
+    },
+    {
+      "key": "groups@1",
+      "title": "Think in equal groups",
+      "goal": "Find a total from equal groups.",
+      "needs": [],
+      "teaches": [
+        "groups"
+      ],
+      "tags": [
+        "math"
+      ],
+      "capabilities": [
+        "math.scale"
+      ],
+      "requiredSource": {
+        "id": "groups",
+        "title": "Equal groups",
+        "edition": "Version 1",
+        "rights": "0BSD"
+      },
+      "definition": "modules/groups@1.json"
+    },
+    {
+      "key": "plan-resources@1",
+      "title": "Make a feasible resource plan",
+      "goal": "Select items meeting several independent constraints.",
+      "needs": [],
+      "teaches": [
+        "plan-resources"
+      ],
+      "tags": [
+        "business",
+        "logistics",
+        "math",
+        "finance"
+      ],
+      "capabilities": [
+        "plan.constraints"
+      ],
+      "definition": "modules/plan-resources@1.json"
+    },
+    {
+      "key": "read-data@1",
+      "title": "Read a table and summarize data",
+      "goal": "Interpret a table and calculate a summary statistic.",
+      "needs": [],
+      "teaches": [
+        "read-data"
+      ],
+      "tags": [
+        "statistics",
+        "data",
+        "math",
+        "science"
+      ],
+      "capabilities": [
+        "data.table",
+        "data.aggregate"
+      ],
+      "definition": "modules/read-data@1.json"
+    }
+  ]
+}

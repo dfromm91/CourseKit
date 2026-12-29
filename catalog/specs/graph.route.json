@@ -1,0 +1,87 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "graph.route",
+    "version": 1,
+    "summary": "Find a simple directed or undirected weighted path under a budget or with minimum total cost.",
+    "fields": [
+      "nodes",
+      "edges",
+      "start",
+      "end",
+      "directed",
+      "shortest",
+      "maxCost",
+      "answer"
+    ],
+    "tags": [
+      "math",
+      "algorithms",
+      "logistics",
+      "engineering",
+      "business"
+    ],
+    "usage": "nodes 2–15 distinct non-comma labels; edges 1–100 unique [from,to,positive integer cost ≤100000] triples. directed optional false. Set exactly one of shortest:true or maxCost (positive integer ≤1500000). start/end distinct. answer is verified comma-separated witness, not a unique solution. No vertex revisits.",
+    "example": {
+      "id": "practice",
+      "type": "graph.route",
+      "q": "Find a cheapest route from A to D.",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "edges": [
+        [
+          "A",
+          "B",
+          2
+        ],
+        [
+          "B",
+          "D",
+          3
+        ],
+        [
+          "A",
+          "C",
+          1
+        ],
+        [
+          "C",
+          "D",
+          4
+        ],
+        [
+          "A",
+          "D",
+          7
+        ]
+      ],
+      "start": "A",
+      "end": "D",
+      "shortest": true,
+      "answer": "A,B,D",
+      "why": "Both indirect routes cost five."
+    },
+    "conformance": {
+      "accept": [
+        "A,B,D",
+        "A, C, D"
+      ],
+      "reject": [
+        "A,D",
+        "D,A",
+        "A,B,C,D",
+        "A,B,A,C,D",
+        null
+      ],
+      "invalid": {
+        "answer": "A,D"
+      }
+    }
+  }
+}

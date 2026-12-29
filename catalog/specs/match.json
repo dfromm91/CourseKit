@@ -1,0 +1,32 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "match",
+    "version": 1,
+    "summary": "Match terms with unique labels.",
+    "fields": [
+      "left",
+      "answer"
+    ],
+    "tags": [
+      "general"
+    ],
+    "usage": "left and answer are aligned lists of 2–12 unique strings. Partial credit per correct pair.",
+    "example": {
+      "id": "practice",
+      "type": "match",
+      "q": "Match each term to its definition.",
+      "left": [
+        "square",
+        "triangle"
+      ],
+      "answer": [
+        "four equal sides",
+        "three sides"
+      ],
+      "why": "Match the defining number of sides."
+    }
+  }
+}

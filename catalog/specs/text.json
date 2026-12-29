@@ -1,0 +1,26 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.6",
+  "capability": {
+    "id": "text",
+    "version": 1,
+    "summary": "Enter a short answer.",
+    "fields": [
+      "answer"
+    ],
+    "tags": [
+      "general"
+    ],
+    "usage": "answer is a nonempty array of accepted string aliases; case and repeated spaces ignored.",
+    "example": {
+      "id": "practice",
+      "type": "text",
+      "q": "What is the capital of France?",
+      "answer": [
+        "Paris"
+      ],
+      "why": "Paris is the capital."
+    }
+  }
+}
