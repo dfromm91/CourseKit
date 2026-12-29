@@ -125,7 +125,7 @@ Return ONLY a JSON object {"courseId":"${course.id}","baseVersion":${course.vers
 
 // Advisory diagnostics do not alter portable public projection or forbid private extras.
 export function studioWarnings(raw,course){
- const obj=parseStudioText(raw),warnings=[]
+ const obj=parseStudioText(raw),warnings=practiceWarnings(obj)
  if(course.theme&&!themes.some(t=>t.id===course.theme))warnings.push('Unknown theme: '+course.theme+'. Use adventure, academia or terminal.')
  if(course.cover&&!covers.includes(course.cover))warnings.push('Unknown cover: '+course.cover+'. The player will use fallback artwork.')
  const units=obj.unit?[obj.unit]:obj.units
@@ -152,4 +152,47 @@ export function compatibleEdition(old,next){
    const tasks=new Map(current.tasks.map(t=>[t.id,JSON.stringify(t)]))
    return l.tasks.every(t=>tasks.get(t.id)===JSON.stringify(t))
  })
+}
+
+// These are prompts for human review. The compiler still rejects malformed tasks.
+export function practiceWarnings(obj){
+ const units=obj?.unit?[obj.unit]:obj?.units
+ const lessons=obj?.lock?obj.lessons:Array.isArray(units)?units.flatMap(u=>u?.lessons??[]):[]
+ const notes=[]
+ const clean=x=>typeof x==='string'?x.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase():''
+ for(const l of Array.isArray(lessons)?lessons:[]){
+  for(const raw of Array.isArray(l?.tasks)?l.tasks:[]){
+   const t={...obj.defaults,...obj.templates?.[raw?.use],...raw}
+   const prefix=l.id+'/'+t.id+' · '
+   const why=clean(t.why)
+   if(!why)notes.push(prefix+'Explain why the answer is correct.')
+   if(['choice','multi'].includes(t.type)&&Array.isArray(t.options)){
+    const options=t.options.map(clean)
+    if(new Set(options).size!==options.length)notes.push(prefix+'Repeated options after ignoring case and spacing.')
+    if(options.some(s=>s.length>=5&&why.includes(s)))notes.push(prefix+'Explanation repeats an option. Check that it also gives a reason.')
+   }
+   if(notes.length>=20)return notes.slice(0,20)
+  }
+ }
+ return notes
+}
+
+export function splitSource(source,size,headings=true){
+ guard(typeof source==='string'&&source.trim()&&source.length<=1000000,'Enter up to one million characters of text or Markdown.')
+ guard(Number.isInteger(size)&&size>=500&&size<=50000,'Choose a whole number from 500 to 50,000.')
+ const parts=[]
+ let part=''
+ for(let section of headings?source.split(/^(?=#{1,6}[ \t])/m):[source]){
+  if(part&&part.length+section.length>size){parts.push(part);part=''}
+  while(section.length>size){
+   let end=section.lastIndexOf('\n',size-1)+1
+   if(end<size/2)end=section.lastIndexOf(' ',size-1)+1
+   if(end<size/2)end=size
+   if(/[\uD800-\uDBFF]/.test(section[end-1]))end--
+   parts.push(section.slice(0,end));section=section.slice(end)
+  }
+  part+=section
+ }
+ if(part)parts.push(part)
+ return parts
 }

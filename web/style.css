@@ -313,3 +313,21 @@ a.stop:hover{border-color:var(--accent)}
 #edit-prompt,#edit-reply{font:14px/1.5 ui-monospace,monospace;background:var(--paper)}
 .revision{border-top:1px solid var(--line);margin:20px 0;padding:22px 0}
 .revision .actions{padding-block:16px;border-block:1px solid var(--line)}
+
+/* Studio review and small screens */
+.changes,.exercise-edit{margin:1rem 0;border:1px solid var(--tone);border-radius:12px;padding:.75rem;overflow-wrap:anywhere;min-width:0}
+.changes summary,.exercise-edit summary{cursor:pointer;font-weight:700;padding:.6rem 0}
+.changes>div{padding:.8rem 0}
+.changes del,.changes ins{display:block;white-space:pre-wrap;padding:.65rem;margin:.25rem 0;text-decoration:none;border-left:4px solid #c55;background:#d454541c}
+.changes ins{border-color:#2c9976;background:#34a07a20}
+#form-fields [aria-invalid=true],.exercise-edit.invalid{outline:2px solid #d05849}
+#form-fields fieldset{min-width:0}
+#form-fields textarea{resize:vertical}
+@media(max-width:600px){
+ button,select,input:not([type=radio],[type=checkbox]),summary,.check-line,.choice{min-height:44px}
+ button,.matrix-cell{min-width:44px}
+ textarea,input,select{font-size:16px;scroll-margin-block:6rem}
+ .studio-panel,.studio-layout,.field,.actions,.matrix-eqn,.studio-wrap,.panel,.content{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .matrix-eqn,.table-scroll,.trace{overflow-x:auto}
+ .mode-switch,.actions{flex-wrap:wrap}
+}

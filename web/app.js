@@ -126,7 +126,12 @@ function upload(progress){
     store=recovered;canSaveProgress=true;bookmark={};persist();$('dialog').close();render()
    }else{
     const c=studioCompile(raw,browserModules)
-    addLocalCourse(c,confirmEdition(c));location.hash=path(c)
+    if(catalog.some(x=>x.id===c.id)){
+     studioInput=raw;studioMode='new';openReview=true
+     $('dialog').close()
+     if(location.hash==='#create')studioPage()
+     else location.hash='create'
+    }else{addLocalCourse(c);location.hash=path(c)}
    }
  }catch(e){alert(progress?'Progress could not be restored. '+e.message:'Import failed. '+e.message+' To repair an AI response, use Create a course.')}
  }

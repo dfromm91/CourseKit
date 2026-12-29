@@ -1,7 +1,7 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.8",
+  "release": "0.1.0-alpha.9",
   "capability": {
     "id": "math.fraction",
     "version": 1,

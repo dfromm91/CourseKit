@@ -4,7 +4,9 @@
 
 [Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#create) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
-## What you can try in Alpha 8
+## What you can try in Alpha 9
+
+Open [Course Studio](https://coursekit.onrender.com/#create), select **Try a sample response**, then **Form View**. Edit a lesson or exercise and select **Check my course**. Switch to **Raw JSON** for nested plugin settings. Studio previews changes before applying repairs or updating saved courses. [See the Studio walkthrough](docs/studio.md).
 
 The [public player](https://coursekit.onrender.com) includes six courses with 152 lessons, 30 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
 

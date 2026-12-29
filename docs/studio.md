@@ -40,3 +40,17 @@ See [the two-persona audit](usability-audit-alpha6.md) for observed failures, fi
 [Customize Linear Algebra](https://coursekit.onrender.com/#copy/linear-algebra) or choose **Customize course** on any course page. Name your copy and select a lesson. Ask for extra exercises, a different pace or a lab. Copy the request to your preferred AI and paste its JSON response back, or start a manual draft. Choose **Preview changes** and review the lesson before saving.
 
 Each copy starts with separate progress and keeps the source credits and original exercises. Edits apply to one lesson at a time. CourseKit checks the course, lesson and revision before accepting an edit. Check the answers yourself, too. Your copy lives in this browser. Download its course package and back up progress separately before switching devices.
+
+## Review a draft visually
+
+In Create a course, paste a response, load a file or try the sample. Select **Form View**, choose a lesson and open an exercise. Edits immediately update the draft. Use **Raw JSON** to inspect the result or change nested tables, rules or plugin-specific structures. Inline validation catches empty text and invalid exercises. **Check my course** validates the whole draft before saving. A personal course also offers **Edit a lesson → Open in Form View**.
+
+Review before and after values by lesson and exercise ID. A changed ID appears as a removal and an addition. Select **Preview correction** to inspect an AI repair before applying it. Compatible imports require confirmation. A conflicting ID, changed graded task or removed task offers a separate copy with fresh progress. Download a backup before clearing site data.
+
+## Work through a long document
+
+Expand **Split a long text or Markdown source**. Paste text or choose a .txt or .md file up to 1 MB. Paste extracted text for PDFs. Choose a character limit and prepare parts. Heading mode groups Markdown sections that fit together. Long sections split near a line or word boundary. The character limit applies to source text, excluding request instructions.
+
+Keep the source tab open. Copy the course request and first part into the same AI message. Import the result in a second tab. For subsequent parts use **Add a unit** with the current saved course, include its generated request and the selected part, and review each new unit before saving. Only the text you share leaves the player.
+
+Studio and the CLI check for duplicate options after case and whitespace normalization and explanations that repeat an option of five or more characters. Read the explanation before changing it. Exact duplicate options and missing explanations still fail compilation.

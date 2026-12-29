@@ -1,3 +1,5 @@
+import {studioAuthor} from '../src/studio.js'
+import {reviewChanges} from './editor.js'
 import {esc} from './views.js'
 import {forkCourse,lessonRequest,reviseLesson} from '../src/customize.js'
 
@@ -59,6 +61,7 @@ function editPage(c,chosen){
    <div id="edit-preview"></div>
    <div class="actions">
     <a href="#${path(c)}">Open my course →</a>
+    <button id="edit-visual">Open in Form View</button>
     <button id="edit-download">Download current edition</button>
    </div>
   </section>
@@ -74,6 +77,10 @@ function editPage(c,chosen){
  }
  target.onchange=mode.onchange=goal.oninput=invalidate
  reply.oninput=clear
+ $('#edit-visual').onclick=()=>{
+  studioInput=JSON.stringify({...studioAuthor(c),version:c.version+1},null,2)
+  studioMode='new';openVisual=true;location.hash='create'
+ }
  $('#edit-download').onclick=()=>download(c.id+'.coursekit',c)
  $('#edit-generate').onclick=()=>{
   invalidate()
@@ -100,6 +107,7 @@ function editPage(c,chosen){
    const added=after.tasks.slice(before.tasks.length)
    note.textContent='Review the revised lesson below. '+added.length+' new exercises. Nothing has been saved yet.'
    preview.innerHTML=`<section class="revision"><h2>${esc(after.title)}</h2>
+    ${reviewChanges(c,next)}
     ${lessonMaterial(next,after)}
     ${added.map(t=>`<details><summary>New exercise · ${esc(t.q)}</summary><p>${esc(t.why)}</p><pre>${esc(JSON.stringify(t,null,2))}</pre></details>`).join('')}
     <div class="actions"><button class="primary" id="edit-save">Save changes</button><button id="edit-cancel">Keep editing</button></div>

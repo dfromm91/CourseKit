@@ -1,3 +1,4 @@
+import {practiceWarnings} from '../src/studio.js'
 import {testPlugins} from './plugins.js'
 import {scope,applyUnit,usage} from './author.js'
 import {indexSource,search,verifyRefs,evidence} from './source.js'
@@ -46,6 +47,7 @@ try {
   else if(cmd==='new')write(file,load('examples/minimal.json'),{flag:'wx'})
   else if(cmd==='preview')preview('dist')
   else if(['check','build','inspect'].includes(cmd)) {
+    if(cmd==='check')for(const f of (file?[file]:list('courses')))for(const note of practiceWarnings(json(f)))console.warn(f+' · '+note)
     const courses=(file?[file]:list('courses')).map(buildCourse)
     if(new Set(courses.map(c=>c.id)).size!==courses.length) throw Error('duplicate course ID')
     for(const c of courses) {

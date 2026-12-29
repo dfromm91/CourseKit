@@ -233,3 +233,35 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [x] Support personal forks with independent progress and preview scoped edits (tests/customize.test.js).
 - [x] Make longer courses navigable and preserve earlier imports (tests/library.test.js).
 - [x] Keep local drafts out of public builds and serve real preview downloads (tests/site.test.js).
+
+## Alpha 9 and follow-up stories
+
+### Authoring
+- [x] 1.1 Edit lesson text and common exercise fields in sync with raw JSON, validate before saving and keep format 1 (tests/editor_browser.py). Nested structures still use JSON.
+- [x] 1.2 Compare lesson and exercise IDs, keys and content before repair or update. Preserve incompatible editions separately (tests/editor.test.js and tests/editor_browser.py).
+- [x] 1.3 Split pasted or local text and Markdown by heading or size, copy sequential part requests (tests/editor.test.js and tests/editor_browser.py).
+- [x] 1.4 Share option and explanation warnings between Studio and check (tests/editor.test.js).
+- [ ] 1.5 Optional direct provider integration after privacy review. Require deliberate key persistence, a request estimate, retry bounds and a manual fallback.
+- [ ] Extend 1.1 with structured controls for nested plugin fields and pinned module overrides.
+
+### Study
+- [ ] 2.1 Schedule offline reviews from first attempts, test due dates with a fixed clock.
+- [ ] 2.2 Add a collapsible Unicode scratchpad with per-lesson persistence and clear.
+- [ ] 2.3 Round-trip lesson Markdown notes in versioned progress backups, including old saves.
+
+### Sharing
+- [ ] 3.1 Round-trip a compressed mini-course fragment, warn above 8 KB and bound decompression.
+- [ ] 3.2 Browse a configurable static catalog with competencies, license and lesson count, validate imports and handle offline mode.
+- [ ] 3.3 Export supported flashcards to CSV with escaped prompts, answers and explanations.
+
+### Extensions and devices
+- [ ] 4.1 Specify isolated third-party validators with restricted storage and networking, message validation and resource limits before enabling code imports.
+- [ ] 4.2 Finish touch and virtual keyboard testing on phones. Chromium smoke coverage at 360 px is in tests/editor_browser.py. Verify every control at 44 px.
+
+### Generation efficiency and quality
+- [ ] 5.1 Compare measured model usage with from-scratch generation at matched quality.
+- [ ] 5.2 Recommend reusable modules from prerequisites and goals.
+- [ ] 5.3 Expose seeded exercise templates in the editor.
+- [ ] 5.4 Track coverage by source section and competency.
+- [ ] 5.5 Measure retention with independent assessments.
+- [ ] 5.6 Apply a sequence of scoped lesson patches to a fork with one review and rollback.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.9
+
+- Edit readings and exercise fields visually. Compare corrections and imports by ID.
+- Split text and Markdown locally. Review likely duplicate answers and missing explanations.
+- Improve small-screen sizing and add an offline Chromium editor test.
+
 ## 0.1.0-alpha.8
 
 - Added Linear Algebra to the public and offline libraries.

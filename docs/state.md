@@ -1,4 +1,6 @@
-# Alpha 0.1.0-alpha.8
+# Alpha 0.1.0-alpha.9
+
+Studio adds visual editing, inline comparisons, local source splitting and question quality checks. The offline Chromium smoke test covers 360 px layouts and saving a changed answer as a separate edition. Physical keyboards on mobile devices and full touch coverage remain open.
 
 The public library contains six courses with 152 lessons and four reusable modules. Ten built-ins and twenty [activity plugins](../plugins/enabled.json) provide 30 graded activity types. Two [lesson widgets](widgets.md) let authors add ungraded exploration. The [standalone player](../demo/CourseKit.html) contains the same catalog and reading font as the site.
 
