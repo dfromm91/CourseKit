@@ -265,3 +265,10 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [ ] 5.4 Track coverage by source section and competency.
 - [ ] 5.5 Measure retention with independent assessments.
 - [ ] 5.6 Apply a sequence of scoped lesson patches to a fork with one review and rollback.
+
+## Alpha 10 · Standalone visual authoring
+
+- [x] Start from a blank course on a dedicated page. Configure a cover, theme and optional sequential progression. Build, reorder and preview lessons without an import.
+- [x] Use the installed activity catalog and labs, save a browser draft and export a validated course. See tests/builder.test.js.
+- [x] Exercise the offline flow at 360 and 1280 px, including reload, preview grading, JSON export and a separate edition after changing a key. See tests/builder_browser.py.
+- [ ] Support resizing arbitrary nested plugin structures and editing custom prerequisite graphs in the visual editor.

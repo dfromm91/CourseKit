@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.10
+
+- Create opens a dedicated visual editor with an outline, local drafts, graded previews and JSON export.
+- Edit personal courses and review changes before saving. AI and import links remain available.
+
 ## 0.1.0-alpha.9
 
 - Edit readings and exercise fields visually. Compare corrections and imports by ID.

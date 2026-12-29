@@ -331,3 +331,71 @@ a.stop:hover{border-color:var(--accent)}
  .matrix-eqn,.table-scroll,.trace{overflow-x:auto}
  .mode-switch,.actions{flex-wrap:wrap}
 }
+
+/* Visual course editor */
+.author-tabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--tint);width:fit-content}
+.author-tabs a{padding:10px 17px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:650}
+.author-tabs [aria-current]{background:var(--sheet);box-shadow:0 1px 4px #142a221c}
+.builder-top{margin:24px 0}
+.builder-top h1{font-size:32px;margin-bottom:4px}
+.builder-grid{display:grid;grid-template-columns:minmax(240px,27%) minmax(0,1fr);gap:24px;align-items:start}
+.builder .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.builder .outline{padding:20px;position:sticky;top:90px;overflow:auto;max-height:calc(100vh - 110px)}
+.outline .eyebrow{margin:0 8px 14px}
+.outline-unit{border-top:1px solid var(--line);padding-top:14px;margin:10px 0}
+.outline-unit strong{padding-left:8px;font-size:14px}
+.outline-unit>.row{gap:4px;margin-bottom:5px}
+.outline-unit>.row>div{display:flex;gap:4px}
+.outline .wide,.outline-link{width:100%}
+.outline-link{justify-content:flex-start;text-align:left;padding:11px;gap:12px;border-color:transparent}
+.outline-link span{color:var(--tone);font-size:12px;font-variant-numeric:tabular-nums}
+.outline-link b{font-weight:550}
+.outline-link[aria-current]{background:var(--tint);color:var(--accent)}
+.outline-link[aria-current] b{font-weight:700}
+.outline small{display:block;text-align:center;margin-top:16px}
+.builder .quiet-btn,.outline-add{background:transparent;color:var(--accent);border-color:transparent;padding:9px}
+.builder .mini{height:36px;width:36px;padding:0;font-size:18px}
+.builder .workspace{padding:clamp(18px,3.4vw,40px)}
+.workspace h2,.workspace h3{margin:0}
+.builder .field{margin:15px 0}
+.builder .field-grid{gap:16px}
+.builder .field-grid .field{margin:0 0 14px}
+.builder .field input,.builder .field textarea,.builder .field select{background:var(--sheet);font-size:16px}
+.builder textarea{resize:vertical}
+.builder fieldset{border:none;min-width:0;margin:0;padding:0}
+.builder legend{padding:0;font-weight:650;font-size:14px}
+.cover-choices>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.cover-choices button{display:block;text-transform:capitalize;font-size:12px;padding:3px}
+.cover-choices canvas{border-radius:7px;margin-bottom:3px}
+.cover-choices button[aria-pressed=true]{outline:2px solid var(--accent);background:var(--tint)}
+#builder-error:not(:empty),#save-problem{color:var(--bad);font-weight:600}
+#builder-error:not(:empty){border-left:4px solid;padding:10px;margin-bottom:16px}
+#builder-popup{width:min(92%,740px);max-width:740px;max-height:88dvh}
+.builder :is(input,textarea,select,[tabindex]){scroll-margin:110px 0 30px}
+.builder .practice-card,.builder .extra-block{background:var(--paper);border:1px solid var(--line);padding:20px;border-radius:14px;margin:18px 0}
+.builder .nested{display:flex;flex-wrap:wrap;gap:8px}
+.nested>.field,.nested>.nested{flex:1 1 90px;margin:4px 0 8px}
+.builder .option-line{display:flex;align-items:center;gap:6px;margin-top:8px}
+.option-line .field{font-size:0;margin:0;gap:0;flex:1}
+.correct-mark{display:grid;place-items:center;min-width:44px;height:46px;cursor:pointer;border-radius:10px}
+.correct-mark:has(:checked){background:var(--tint)}
+@media(max-width:840px){
+ .builder-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .builder .outline{position:static;max-height:300px}
+ .builder .mini{width:44px;height:44px}
+ .builder .field-grid{grid-template-columns:1fr;gap:0}
+ .cover-choices>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .builder .practice-card{padding:12px}
+ .builder .tools{gap:5px}
+ .builder-top .tools button{padding:9px 10px}
+}
+.builder .show-outline{display:none}
+.builder .workspace #work-title{margin-block:4px 16px}
+.builder .workspace #work-title:focus{outline:none}
+@media(max-width:840px){
+ .builder .outline{padding:0}
+ .builder .show-outline{display:flex;justify-content:space-between;width:100%;border:none;padding:12px 16px}
+ .show-outline[aria-expanded=false]+.outline-body,.outline-body .eyebrow{display:none}
+ .builder .outline-body{padding:0 16px 16px}
+ .builder-top{margin:16px 0}
+}

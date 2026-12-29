@@ -19,8 +19,8 @@ function studioPage(){
  const locals=catalog.filter(c=>!builtInIds.has(c.id))
  const extending=studioMode==='extend'&&locals.length>0
  main.innerHTML=`<section class="studio-wrap">
- <a class="subnav" href="#library">← Back to courses</a>
- <div class="studio-header"><div><h1>Create a course</h1><p>Use the AI you already have. CourseKit turns its response into an interactive course you can study here.</p></div><div class="privacy-tag"><span aria-hidden="true">◎</span> Files are checked on this device</div></div>
+ ${authorTabs(false)}
+ <div class="studio-header"><div><h1>Create a course with AI</h1><p>Use the AI you already have. CourseKit turns its response into an interactive course you can study here.</p></div><div class="privacy-tag"><span aria-hidden="true">◎</span> Files are checked on this device</div></div>
  <div class="studio-steps"><a href="#request-step"><b>1</b> Create a request</a><a href="#import-step"><b>2</b> Import the response</a></div>
  <div class="studio-layout">
  <section class="panel studio-panel" id="request-step"><h2>1. Tell us what you want to learn</h2>

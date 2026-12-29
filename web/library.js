@@ -41,11 +41,11 @@ function catalogHero(active){
  return `<section class="welcome-hero">
   <div class="hero-copy">
    <h1>Learn by doing.<br><em>Make it yours.</em></h1>
-   <p>Practice with instant feedback, or turn your notes into an interactive course using the AI you already have.</p>
+   <p>Practice with instant feedback. Build an interactive course from scratch or turn your notes into lessons with AI.</p>
    <div class="hero-actions">
     ${current?`<a class="btn primary large" href="#${path(active.c,current)}">Resume lesson →</a>`:
       '<button class="primary large" id="browse-courses">Browse courses ↓</button>'}
-    <a class="btn secondary large" href="#create">Create a course</a>
+    <a class="btn secondary large" href="#editor">Create a course</a>
    </div>
    <p class="hero-note">${current?esc(active.c.title)+' · '+esc(current.title):
      'Free to use &nbsp; · &nbsp; No account required &nbsp; · &nbsp; Works offline'}</p>
@@ -59,7 +59,7 @@ function createCard(){
   <div class="cover-icon" aria-hidden="true">+</div>
   <h3>Build your own course</h3>
   <p>Start with a topic, a PDF or your own notes. Choose the kinds of practice you want.</p>
-  <a href="#create" class="btn secondary">Open Course Studio →</a>
+  <a href="#editor" class="btn secondary">Open visual editor →</a>
  </article>`
 }
 
@@ -150,7 +150,7 @@ function landing(c){
    <div class="workbar">
     <a class="btn" href="#guide/${c.id}/${current.id}">Read any lesson</a>
     <a class="btn" href="#copy/${c.id}">Customize course</a>
-    ${builtInIds.has(c.id)?'':`<a class="btn" href="#edit/${c.id}">Edit a lesson</a>`}
+    ${builtInIds.has(c.id)?'':`<a class="btn" href="#editor/${c.id}">Edit course</a><a class="btn" href="#edit/${c.id}">Edit a lesson with AI</a>`}
     <button id="save">↓ Download course</button>
     ${builtInIds.has(c.id)?'':'<button id="remove-course">Remove from library</button>'}
    </div>

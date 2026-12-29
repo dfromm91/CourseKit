@@ -1,4 +1,6 @@
-# Alpha 0.1.0-alpha.9
+# Alpha 0.1.0-alpha.10
+
+Create opens the [visual editor](https://coursekit.onrender.com/#editor). Authors can build from scratch, recover local drafts, preview exercises and save or export a course. AI authoring remains at #create. See [Studio](studio.md) for limitations.
 
 Studio adds visual editing, inline comparisons, local source splitting and question quality checks. The offline Chromium smoke test covers 360 px layouts and saving a changed answer as a separate edition. Physical keyboards on mobile devices and full touch coverage remain open.
 

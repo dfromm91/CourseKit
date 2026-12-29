@@ -9,7 +9,7 @@ const button=(href,label)=>`<a class="btn primary" href="#${href}">${esc(label)}
 const art=name=>`<canvas aria-hidden="true" data-art="${esc(name)}"></canvas>`
 let store={},theme='auto',category='',query=''
 const builtInIds=new Set(catalog.map(c=>c.id))
-let localCourses=[]
+let localCourses=[],librarySnapshot="[]"
 let bookmark={}
 try{bookmark=JSON.parse(localStorage.getItem('ck.resume.1')||'{}')||{}}catch{}
 function progressFor(c){
@@ -20,7 +20,7 @@ try{debugging=sessionStorage.getItem('ck.debug.1')==='on'}catch{}
 function setDebug(on){
  debugging=on
  try{sessionStorage.setItem('ck.debug.1',on?'on':'off')}catch{}
- $('dialog').close()
+ $('#library-settings').close()
  render()
 }
 $('#debug-all').onchange=e=>setDebug(e.target.checked)
@@ -42,6 +42,7 @@ try{
 }
 try{
  const saved=JSON.parse(localStorage.getItem('ck.courses.1')||'[]')
+ librarySnapshot=JSON.stringify(saved)
  if(!Array.isArray(saved))throw Error('Invalid library')
  for(const raw of saved){
   try{
@@ -64,12 +65,14 @@ if(retained.length){
   download('saved-course-'+(i+1)+'.json',retained[i])
  })
  $('#retained-note').hidden=false
- $('#retained-note').onclick=()=>$('dialog').showModal()
+ $('#retained-note').onclick=()=>$('#library-settings').showModal()
 }
 function saveCourses(){
  if(!canSaveCourses)return false
  try{
-  localStorage.setItem('ck.courses.1',JSON.stringify([...localCourses,...retained]))
+  const raw=JSON.stringify([...localCourses,...retained])
+  localStorage.setItem('ck.courses.1',raw)
+  librarySnapshot=raw
   return true
  }catch{
   warn('Your course list could not be saved. Download any new courses before closing this tab.')
@@ -97,11 +100,15 @@ function confirmEdition(c){
  guard(confirm('Replace “'+old.title+'” v'+old.version+' with “'+c.title+'” v'+c.version+'? Existing activities and progress are kept. Readings may change and new activities may need completion. Cancel to download a backup first.'),'Update canceled.')
  return true
 }
-function addLocalCourse(c,replace=false){
+function addLocalCourse(c,replace=false,requireSave=false){
+ const prior=localCourses.slice(),before=catalog.slice()
  const i=catalog.findIndex(x=>x.id===c.id)
  if(i!==-1){guard(replace&&!builtInIds.has(c.id)&&c.version>catalog[i].version,'A course with this ID is already in your library. Choose a unique ID.');catalog[i]=c;localCourses=localCourses.map(x=>x.id===c.id?c:x)}
  else{if(Object.keys(store[c.id]??{}).length)guard(confirm('Saved progress exists for this course ID. Reuse it only if this is the same course. Cancel to keep your progress unchanged and choose a different ID.'),'Import canceled; choose a different course ID.');guard(localCourses.length<25,'Your local library has 25 imported courses. Remove one before adding another.');catalog.push(c);localCourses.push(c)}
- saveCourses()
+ if(!saveCourses()&&requireSave){
+  catalog.splice(0,catalog.length,...before);localCourses=prior
+  throw Error('Browser storage is full or unavailable.')
+ }
  category='';query=''
 }
 function removeLocalCourse(c){
@@ -123,12 +130,12 @@ function upload(progress){
    if(progress){
     const recovered=checkSave(JSON.parse(raw))
     if(!confirm('Replace current progress with this backup?'))return
-    store=recovered;canSaveProgress=true;bookmark={};persist();$('dialog').close();render()
+    store=recovered;canSaveProgress=true;bookmark={};persist();$('#library-settings').close();render()
    }else{
     const c=studioCompile(raw,browserModules)
     if(catalog.some(x=>x.id===c.id)){
      studioInput=raw;studioMode='new';openReview=true
-     $('dialog').close()
+     $('#library-settings').close()
      if(location.hash==='#create')studioPage()
      else location.hash='create'
     }else{addLocalCourse(c);location.hash=path(c)}
@@ -147,7 +154,7 @@ $('#theme').onchange=e=>{
  const course=catalog.find(c=>c.id===id)
  document.body.dataset.theme=theme==='auto'?(course?.theme||'adventure'):theme
 }
-$('#settings').onclick=()=>$('dialog').showModal()
+$('#settings').onclick=()=>$('#library-settings').showModal()
 $('#backup').onclick=()=>download('coursekit.progress.json',store)
 $('#restore').onclick=()=>upload(true)
 function draw(){main.querySelectorAll('canvas').forEach(paint)}
@@ -277,8 +284,8 @@ function render(){
  const l=c&&c.lessons.find(x=>x.id===lid)
  document.body.dataset.subject=c&&isMathCourse(c)?'math':''
  document.body.dataset.theme=theme==='auto'?(c?.theme||'adventure'):theme
- const section=['edit','copy'].includes(page)?'create':['progress','practice','create'].includes(page)?page:'library'
- const names={library:'Course library',create:'Course Studio',practice:'Practice',progress:'Your progress'}
+ const section=['edit','copy','editor','create'].includes(page)?'editor':['progress','practice'].includes(page)?page:'library'
+ const names={editor:page==='editor'?'Visual course editor':'Course Studio',library:'Course library',create:'Course Studio',practice:'Practice',progress:'Your progress'}
  const title=c&&['copy','edit'].includes(page)?'Customize '+c.title:c?(l&&(page!=='course'||debugging||status(c,data(c)).available(l))?l.title+' · ':'')+c.title:names[section]
  document.title=title+' · CourseKit'
  document.querySelectorAll('nav a').forEach(a=>{
@@ -296,6 +303,7 @@ function render(){
  else if(l&&(page==='preview'||debugging))lesson(c,l,0,true)
  else if(l&&status(c,data(c)).available(l))lesson(c,l)
  else if(c)landing(c)
+ else if(page==='editor')builderPage(id)
  else if(page==='create')studioPage()
  else if(['progress','practice'].includes(page))overview(page==='practice')
  else library()

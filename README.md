@@ -2,11 +2,13 @@
 
 **Turn a topic or source document into a course people can practice, share and improve.** CourseKit gives authors a common player, a compact JSON format and a growing set of reusable lessons and exercise types. A learner can download the result and study offline.
 
-[Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#create) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
+[Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#editor) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
-## What you can try in Alpha 9
+## What you can try in Alpha 10
 
-Open [Course Studio](https://coursekit.onrender.com/#create), select **Try a sample response**, then **Form View**. Edit a lesson or exercise and select **Check my course**. Switch to **Raw JSON** for nested plugin settings. Studio previews changes before applying repairs or updating saved courses. [See the Studio walkthrough](docs/studio.md).
+Open the [visual course editor](https://coursekit.onrender.com/#editor) to start from a blank course. Give it a title and choose **Write first lesson**. Add a reading, mark the correct answer and explain it. **Preview** lets you try the lesson with the same graders learners use. **Review & save** checks the entire course before you add it to your library or download a single JSON file.
+
+Drafts stay in this browser. You can work offline without an AI account. For AI requests, source splitting or existing files, choose [AI & import](https://coursekit.onrender.com/#create). [Read the Studio walkthrough](docs/studio.md).
 
 The [public player](https://coursekit.onrender.com) includes six courses with 152 lessons, 30 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
 
@@ -22,7 +24,7 @@ The [public player](https://coursekit.onrender.com) includes six courses with 15
 
 [Customize Linear Algebra](https://coursekit.onrender.com/#copy/linear-algebra) or choose **Customize course** on any course page. Name your copy and select a lesson. Ask for extra exercises, a different pace or a lab. Copy the request to your preferred AI and paste its JSON response back, or start a manual draft. Choose **Preview changes** and review the lesson before saving.
 
-Each copy starts with separate progress and keeps the source credits and original exercises. Edits apply to one lesson at a time. CourseKit checks the course, lesson and revision before accepting an edit. Check the answers yourself, too. Your copy lives in this browser. Download its course package and back up progress separately before switching devices.
+Each copy starts with separate progress and keeps the source credits and original exercises. AI requests apply to one lesson at a time. For whole-course visual changes, open **Edit course** on the personal edition. CourseKit checks the course, lesson and revision before accepting an edit. Check the answers yourself, too. Your copy lives in this browser. Download its course package and back up progress separately before switching devices.
 
 **Review an entire course.** Open **Library settings → Unlock all courses for debugging**. Choose any lesson in any course, including personal imports. Use **Jump to activity** to inspect a later exercise directly. A banner stays visible. Answers give feedback without changing XP, review history or completions. **Exit debug mode** restores prerequisites. This setting lasts for the tab session when session storage is available.
 
@@ -30,7 +32,7 @@ Each copy starts with separate progress and keeps the source credits and origina
 
 ## Give an AI the right context
 
-In [Create](https://coursekit.onrender.com/#create), expand **Customize practice tools and appearance**. The player can generate four kinds of requests. Each explains the format, how lessons fit together, and who handles grading and progress.
+In [AI & import](https://coursekit.onrender.com/#create), expand **Customize practice tools and appearance**. The player can generate four kinds of requests. Each explains the format, how lessons fit together, and who handles grading and progress.
 
 | Practice tools | What goes into the request |
 | --- | --- |
@@ -182,9 +184,9 @@ Open [the local preview](http://127.0.0.1:4173). Restart preview after each buil
 
 ## Create a course with your AI
 
-No coding, API key or CourseKit account required. Open the player, choose **Create**, enter a topic and goal, and copy the generated request into your AI chat. If you have a PDF or notes, attach them in that AI conversation (not on CourseKit). Paste its returned JSON or select its course file in Studio. The same compiler used by the CLI checks the file locally. Inspect the result, then add it to your courses or download it. The browser saves imported courses and progress locally when storage is available.
+No coding, API key or CourseKit account required. Open the player, choose **Create → AI & import**, enter a topic and goal, and copy the generated request into your AI chat. If you have a PDF or notes, attach them in that AI conversation (not on CourseKit). Paste its returned JSON or select its course file in Studio. The same compiler used by the CLI checks the file locally. Inspect the result, then add it to your courses or download it. The browser saves imported courses and progress locally when storage is available.
 
-If a lesson fails validation, Studio generates a focused repair request and can apply the corrected lesson without rewriting the whole course. To add a unit to a personal course, choose **Create → Add a unit to my course**. The AI receives the existing outline and competency IDs, then returns only the added unit. CourseKit merges and validates it locally while retaining old lesson/task IDs.
+If a lesson fails validation, Studio generates a focused repair request and can apply the corrected lesson without rewriting the whole course. To add a unit to a personal course, choose **Create → AI & import → Add a unit to my course**. The AI receives the existing outline and competency IDs, then returns only the added unit. CourseKit merges and validates it locally while retaining old lesson/task IDs.
 
 The copyable authoring kit is provider-neutral. A user needs access to an AI that can return text; their provider's own file and usage limits still apply. CourseKit does not call AI services, upload documents, or automatically verify factual accuracy. Community submission and moderation remain future work.
 
