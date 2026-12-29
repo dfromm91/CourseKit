@@ -76,3 +76,7 @@ The compiler records the exact activity versions it used. An older player reject
 ## Discover and demonstrate capabilities
 
 Run npm run catalog:refresh to regenerate [AI.md](../AI.md) and [catalog/index.json](../catalog/index.json) plus individual specifications, module and course indexes. Use npm run catalog:check to detect drift. Studio recommends a small subset or lets authors choose exact tools. The same example is used for author discovery and plugin conformance. Try [Toolbox](https://coursekit.onrender.com/#course/toolbox) for eleven additional validators and generators. Use a narrowly scoped spec rather than asking an AI to read all plugin code.
+
+## Roadmap (planned, not installed)
+
+See [the proposed plugin and media roadmap](plugin-roadmap.md) and [PL backlog stories](../BACKLOG.md#post-alpha-6--plugin-and-media-ecosystem) for prioritized work, architectural dependencies and acceptance criteria. Prefer composing installed tools before proposing a new ID. Planned identifiers are not valid course types until the enabled registry and generated catalog list them.
