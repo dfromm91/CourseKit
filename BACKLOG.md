@@ -95,7 +95,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 ## I • Courses — D, E, F, G
 - [x] I01 Academy learner authors, validates and publishes a course. · Local .coursekit export and reimport in tests/build.test.js
 - [x] I02 ArmQuest covers registers, memory, progressive projects and code validation. · tests/views.test.js and courses/
-- [ ] I03 Discrete math covers logic through graph theory with an independent assessment.
+- [ ] I03 Discrete math covers logic through graph theory with an independent assessment. · Alpha 4: 62 lessons and cumulative assessment implemented and tested; independent assessment/review still open (docs/discrete.md).
 - [ ] I04 Plant Powered covers nutrition, cooking and a weekly plan with reviewed data.
 - [x] I05 Demonstrate real cross-course lesson or capability reuse. · courses/ and tests/core.test.js
 - [ ] I06 Independently review each course for accuracy, teaching quality and usability.

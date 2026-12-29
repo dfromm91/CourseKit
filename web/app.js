@@ -99,11 +99,15 @@ function reference(c,citation,label){
  const name=src.url?`<a target="_blank" rel="noreferrer" href="${esc(src.url)}">${esc(src.title)} ↗</a>`:esc(src.title)
  return `<details class="evidence"><summary>${esc(label)}</summary><p>${name}<br>${esc(citation.locator)} · ${esc(src.edition)}<br>${esc(src.rights)}</p></details>`
 }
-function reading(c,l){
+function paragraphs(text){return text.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replaceAll('\n','<span class="linebreak"></span>')+'</p>').join('')}
+function lessonMaterial(c,l){
  const claims=(l.claims||[]).map(cl=>'<aside>'+esc(cl.text)+reference(c,cl,'Claim source')+'</aside>').join('')
- return `<h1>${esc(l.title)}</h1><p>${esc(l.body)}</p>${l.example?'<pre>'+esc(l.example)+'</pre>':''}
- ${flowView(l.flow)}${claims}${reference(c,l,'Source & reference')}`
+ const sections=(l.sections||[]).map(s=>'<section class="reading-section"><h2>'+esc(s.title)+'</h2>'+paragraphs(s.text)+(s.example?'<pre>'+esc(s.example)+'</pre>':'')+'</section>').join('')
+ const writing=(l.writing||[]).map(w=>'<section class="written"><h3>Written practice</h3>'+paragraphs(w.prompt)+'<p class="muted">Work this out independently before revealing the model solution. This exercise is ungraded.</p><details><summary>Compare with the model solution</summary>'+paragraphs(w.solution)+'</details></section>').join('')
+ return `<div class="lesson-reading">${paragraphs(l.body)}${sections}${l.example?'<pre>'+esc(l.example)+'</pre>':''}
+ ${flowView(l.flow)}${claims}${writing}${reference(c,l,'Source & reference')}</div>`
 }
+function reading(c,l){return '<h1>'+esc(l.title)+'</h1>'+lessonMaterial(c,l)}
 function guide(c,l){
  const index=c.lessons.indexOf(l),link=i=>'#guide/'+c.id+'/'+c.lessons[i].id
  const available=status(c,data(c)).available(l)
@@ -127,7 +131,8 @@ function lesson(c,l,index,preview=false){
  main.innerHTML=`<section class="content"><div class="row"><a href="#${preview?'guide/'+c.id+'/'+l.id:path(c)}">← ${preview?'Reading mode':esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
  <div class="panel"><div class="eyebrow">${l.kind==='project'?'★ Project':l.kind==='assessment'?'★ Assessment':l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
  ${preview?'<p><strong>Preview · No XP or progress is saved.</strong></p>':''}
- ${reading(c,l)}
+ <h1>${esc(l.title)}</h1>
+ ${index===0||!l.sections?lessonMaterial(c,l):'<details class="reading-revisit"><summary>Read lesson and worked examples</summary>'+lessonMaterial(c,l)+'</details>'}
  ${explored?'<section class="lab"></section>':''}
  ${tested.length?'<p><small>Brings together · '+esc(tested.join(' · '))+'</small></p>':''}
 

@@ -1,6 +1,9 @@
 {
   "author.course": 1,
   "data.contract": 1,
+  "graph.select": 1,
+  "logic.table": 1,
+  "math.congruence": 1,
   "math.fraction": 1,
   "sets.intersection": 1
 }

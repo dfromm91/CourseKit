@@ -36,6 +36,18 @@ This walkthrough is exercised in [the build tests](../tests/build.test.js). Work
 
 [sets.intersection](../plugins/sets.intersection.js) renders checkboxes and computes the correct set from two supplied lists. It accepts any order, awards fractional credit for a proper nonempty subset and flags extraneous selections. Only a full solution earns XP. The same renderer supports math problems and course-planning examples. The current validator requires at least one common member.
 
+## Grade structural answers
+
+The Discrete Mathematics plugins accept data only and validate independently of a canonical wording or exact construction.
+
+| Type | Task-specific fields | What it checks |
+| --- | --- | --- |
+| `logic.table` | `variables:["p","q"]`, `expr:["p","q","implies"]` | All rows in T-first order; computes expected Boolean values. Operators: not, and, or, xor, implies, iff; Boolean constants permitted. |
+| `math.congruence` | `min:0`, `max:30`, `rules:[["mod",3,2],["coprime",5]]`, `answer:2` | Integer in bounds satisfying every residue/coprime constraint. The answer field is a verified witness, not the unique accepted response. |
+| `graph.select` | `vertices:["A","B","C"]`, `edges:["AB","AC","BC"]`, `rules:{"connected":true,"acyclic":true}`, `answer:["AB","BC"]` | Any eligible edge subset satisfying the rules. Supports edgeCount, connected, acyclic, matching and per-vertex degrees (array of [vertex, integer] pairs). |
+
+These controls can support digital logic, integer constraint puzzles, connectivity, systems design and other topics without course-specific UI. The graph renderer exposes selected edges, degrees and component counts in text as well as a diagram. The truth table uses labeled row selectors. Neither plugin relies on inference or arbitrary code execution.
+
 ## API 1
 
 A plugin file contains one self-contained `export default function` declaration. Put helpers inside the factory and omit top-level imports, surrounding statements and trailing semicolons. The offline builder embeds the same function. The factory also receives compile, readPackage, instance and assess for activities that need to validate real course artifacts. See [Academy projects](academy.md#a-learner-created-project). It supplies guard(condition, message), whole(number, lower, upper), isText(value) and esc(text). Use esc for HTML text or quoted attributes, or create DOM nodes with textContent. Never interpret course or learner text as code.

@@ -53,6 +53,8 @@ A register exercise should accept different programs that compute the same resul
 
 **Write your own.** The [plugin tutorial](docs/plugins.md) installs a third validator with one JavaScript file and a manifest entry. The same code runs in the CLI and offline player. Study [math.fraction](plugins/math.fraction.js) for a grading rule that reuses the text input or [sets.intersection](plugins/sets.intersection.js) for a plugin that supplies its own control and partial-credit feedback.
 
+The expanded Discrete Mathematics course adds [logic.table](plugins/logic.table.js), [math.congruence](plugins/math.congruence.js) and [graph.select](plugins/graph.select.js). Their reusable models generate truth tables from Boolean expressions, accept any valid integer witness and grade graph selections against structural constraints.
+
 Developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
 
 ### 4. Make source-based courses open to inspection
@@ -65,7 +67,7 @@ The alpha includes [instructions for an authoring agent](skills/course-builder/S
 
 ### 5. Give learners a reason to come back
 
-Short lessons lead to practice, then to challenges that draw on earlier skills. Feedback should explain the mistake. A learner can retry without losing access. First-attempt performance stays separate from completion, and XP is awarded once per solved activity. Review timing and grading run on the learner's device.
+Lessons may include structured reading sections, worked examples and written practice with revealable model solutions. Longer explanations are appropriate when they help learners reason. Practice leads to challenges that draw on earlier skills. Feedback should explain the mistake. A learner can retry without losing access. First-attempt performance stays separate from completion, and XP is awarded once per solved activity. Review timing and grading run on the learner's device.
 
 The longer-term test is whether learners can solve an unfamiliar problem a week later. A rising XP counter cannot answer that question. We want independent assessments, accessibility testing and learner studies before making claims about effectiveness.
 
@@ -93,13 +95,13 @@ The [backlog](BACKLOG.md) tracks individual acceptance checks and the [project s
 
 ## Play
 
-Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) and open the saved file in a modern browser. The four pilots run offline with no account, subscription or API key. External reading links need a connection. Start with **CourseKit Academy → View course → Start course**.
+Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) and open the saved file in a modern browser. The four pilots run offline with no account, subscription or API key. External reading links need a connection. Start with **Discrete Mathematics → View course → Start course** for a proof-oriented course, or **CourseKit Academy** to learn the framework.
 
 | Pilot | Lessons | Try this |
 | --- | ---: | --- |
 | [CourseKit Academy](docs/academy.md) | 26 | Trace the compiler, player and plugins, then ship your own mini-course |
 | ArmQuest | 6 | Write a short program for a four-register teaching model |
-| Discrete mathematics | 9 | Work through logic, counting and graph problems |
+| [Discrete Mathematics](docs/discrete.md) | 62 | Work through proofs, number theory, counting, probability, recurrence analysis and graph construction |
 | Plant Powered | 8 | Assemble a grocery basket within a budget using mock prices |
 
 **Explore the interfaces.** Choose **Read any lesson** and jump to the workshop, **Studio · Ship your own mini-course**. Choose **Try without credit** to experiment before completing the prerequisites. Repair the key, run both test cases, download the resulting package and import it back into your library. The [Academy field guide](docs/academy.md) links each unit to its implementation.
@@ -137,4 +139,4 @@ Read the [author and extension guide](docs/authoring.md) for the format, PDF wor
 
 See [contribution and release steps](CONTRIBUTING.md), [the changelog](CHANGELOG.md) and [feedback templates](https://github.com/dfromm91/CourseKit/issues/new/choose). Run `npm run release:check` to confirm your checkout reproduces the demo and its dependency manifest.
 
-The checklist identifies work and evidence. To report a problem, open an issue with your browser or Node version, a minimal reproducible input, expected result and actual result. Remove private sources, usage logs and learner records. Discuss proposed changes before submitting. Read the [ArmQuest audit and architecture decisions](docs/architecture.md). Follow [AGENTS.md](AGENTS.md) for verification. No license has been selected.
+The checklist identifies work and evidence. To report a problem, open an issue with your browser or Node version, a minimal reproducible input, expected result and actual result. Remove private sources, usage logs and learner records. Discuss proposed changes before submitting. Read the [ArmQuest audit and architecture decisions](docs/architecture.md). Follow [AGENTS.md](AGENTS.md) for verification. Original project code and educational content are licensed under [0BSD](LICENSE). Referenced third-party material retains its original rights.

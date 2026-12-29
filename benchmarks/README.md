@@ -4,9 +4,9 @@ Run `npm run bench`. The fixture compiles Plant Powered and Discrete Mathematics
 
 | Representation | Bytes |
 | --- | ---: |
-| Two courses with inline copies | 15,635 |
-| Two courses with an existing module | 14,591 |
-| Two courses plus the module once | 15,123 |
+| Two courses with inline copies | 168,160 |
+| Two courses with an existing module | 167,116 |
+| Two courses plus the module once | 167,648 |
 | 24 explicit practice questions | 4,451 |
 | One generator and a seed interval | 200 |
 

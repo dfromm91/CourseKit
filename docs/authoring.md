@@ -8,6 +8,23 @@ Choose a decision the learner will make. Write a worked example, one realistic m
 
 Each lesson needs id, title, goal, body and tasks. Optional fields include example, boss, needs and teaches. Lowercase IDs start with a letter, can contain digits and hyphens and are at most 48 characters. Avoid the reserved name constructor. Default needs is empty. Default teaches contains the lesson ID. One lesson must supply each required competency. Cycles fail compilation. Progress keys are course ID and lesson/task pair. Preserve IDs through reordering. Change the task ID if mastery would mean something new.
 
+## Longer readings and written practice
+
+Add a lesson-level `sections` array (1–12 entries) to provide structured instruction; each entry has a title, text and optional example. Separate paragraphs with blank lines. Each field is plain text, limited to 5,000 characters. The player escapes content, presents all reading before the first exercise and makes it reopenable for later activities.
+
+For an exercise that cannot be safely graded automatically, add a `writing` array (1–8 entries), each containing prompt and solution strings. The model answer is hidden until the learner opens it. These prompts are deliberately ungraded and do not confer XP or gate progress. Teach the criteria for a good answer, especially when many valid proofs or arguments exist. Do not claim mastery from completion alone.
+
+```json
+"sections": [
+  {"title": "Why the rule works", "text": "Explain the definition.\n\nGive a reason it applies.", "example": "A small worked example."}
+],
+"writing": [
+  {"prompt": "Justify the conclusion in your own words.", "solution": "A model argument, not the only accepted wording."}
+]
+```
+
+All of these fields are optional and old format-1 packages remain valid. See [Discrete Mathematics](discrete.md) for a full-course example.
+
 ## Activities
 
 All tasks have id, type, q and why. Course defaults are shallow task defaults. Task fields take precedence.
@@ -20,6 +37,9 @@ All tasks have id, type, q and why. Course defaults are shallow task defaults. T
 | order / match | Ordered unique answer strings. Match also requires aligned left labels |
 | math.scale | Integer max from 2 to 1000 and both {x} and {y} in q |
 | plan.basket | Items as [name, cents, units], budget in cents, unit, target, variety and a feasible answer vector |
+| logic.table | variables (1–4 lowercase letters) and expr (bounded postfix Boolean expression) |
+| math.congruence | min, max, rules and valid integer answer witness |
+| graph.select | vertices, edges, rules and valid edge-list answer witness |
 | arm.words | Cases as [input, expected] and answer program. Only mov, add, sub and w0 through w3, at most ten lines |
 
 The program model wraps unsigned 32-bit arithmetic. It cannot run native code. The answer key ships with the course. Use it for practice rather than secure assessment.

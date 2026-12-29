@@ -16,6 +16,8 @@ function publicData(c,lock){
   const units=c.units.map(u=>pickFields(u,['id','title']))
   const lessons=c.lessons.map(l=>{
     const lesson=pickFields(l,['id','unit','title','body','goal','example','needs','teaches','boss','graph','v','kind','assesses','ref','locator'])
+    if(l.sections)lesson.sections=l.sections.map(s=>pickFields(s,['title','text','example']))
+    if(l.writing)lesson.writing=l.writing.map(s=>pickFields(s,['prompt','solution']))
     if(l.flow)lesson.flow=l.flow.map(step=>pickFields(step,['name','detail','sample']))
     if(l.claims)lesson.claims=l.claims.map(cl=>({text:cl.text,...cite(cl)}))
     lesson.tasks=l.tasks.map(a=>{
@@ -59,6 +61,10 @@ export function validateCourse(c) {
       deps.set(l.id,l.needs)
       if(l.ref!==undefined||l.locator!==undefined)guard(cited(l),'broken source reference')
       if(l.claims!==undefined)guard(sequence(l.claims)&&l.claims.every(x=>cited(x)&&isText(x.text)),'invalid claim or source')
+      if(l.sections!==undefined)guard(Array.isArray(l.sections)&&whole(l.sections.length,1,12)&&
+        l.sections.every(s=>s&&isText(s.title)&&isText(s.text)&&(s.example===undefined||isText(s.example))),'invalid reading sections')
+      if(l.writing!==undefined)guard(Array.isArray(l.writing)&&whole(l.writing.length,1,8)&&
+        l.writing.every(s=>s&&isText(s.prompt)&&isText(s.solution)),'invalid written practice')
       if(l.flow!==undefined)guard(Array.isArray(l.flow)&&whole(l.flow.length,2,8)&&
         l.flow.every(s=>s&&isText(s.name)&&s.name.length<=60&&isText(s.detail)&&
         (s.sample===undefined||isText(s.sample))),'invalid flow')

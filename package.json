@@ -1,9 +1,11 @@
 {
   "name": "coursekit-local",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node tools/ck.js build",
     "test": "node --test",
@@ -13,5 +15,6 @@
     "release:check": "node tools/release.js",
     "release:refresh": "node tools/release.js --refresh",
     "bench": "node benchmarks/measure.js"
-  }
+  },
+  "license": "0BSD"
 }

@@ -2,7 +2,7 @@
   "id":"plugin-lab","version":1,"format":1,"title":"Plugin Lab",
   "category":"Authoring","theme":"adventure","cover":"chip","minutes":5,
   "description":"Make a validator work for more than one correct answer. Then explore partial credit.",
-  "level":"Beginner","author":"CourseKit","rights":"Original pilot • license pending",
+  "level":"Beginner","author":"CourseKit","rights":"Original CourseKit content • 0BSD",
   "requires":{"math.fraction":1,"sets.intersection":1},
   "sources":[{"id":"sdk","title":"CourseKit plugin guide","edition":"API 1","rights":"Project documentation",
     "url":"https://github.com/dfromm91/CourseKit/blob/main/docs/plugins.md"}],

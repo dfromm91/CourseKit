@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-alpha.3",
+  "release": "0.1.0-alpha.4",
   "plugins": {
     "author.course": {
       "version": 1,
@@ -8,6 +8,18 @@
     "data.contract": {
       "version": 1,
       "sha256": "0dab4b82eb2da4e10bb572510109cdb772abdd0766b3f9417cfda3bd7b70cb32"
+    },
+    "graph.select": {
+      "version": 1,
+      "sha256": "bf90e603009c97f79398bb6918fb6802f90b73b82424ebb4a48258103abc294e"
+    },
+    "logic.table": {
+      "version": 1,
+      "sha256": "6d8419a2ef176930973c0993072178e7618c2bba0924aaf6a4774534d214a37d"
+    },
+    "math.congruence": {
+      "version": 1,
+      "sha256": "962d2239aa174a72185287e7f4785c731c3478ab7994c6f41bd6918671474422"
     },
     "math.fraction": {
       "version": 1,
@@ -38,7 +50,7 @@
         "sets.intersection": 1,
         "text": 1
       },
-      "sha256": "4d7388d0d7149d96fab939b6fc3d34117f8ae9516bf628ceda62e4b7b8b360a0"
+      "sha256": "901e9640c888009a68c3bcab176442010d93c98249e07a3b4e88c211d0b8b8e4"
     },
     "armquest": {
       "version": 2,
@@ -46,18 +58,22 @@
         "arm.words": 1,
         "number": 1
       },
-      "sha256": "20e2db403ccc523fe87c208cbad92d2016bfbcb58386a7fde957a9ac54cb9415"
+      "sha256": "bbc2cf85cdacb4796425d7b994e1aad54390513fc9b7804d3b5284549c64c95b"
     },
     "discrete": {
-      "version": 2,
+      "version": 3,
       "lock": {
         "choice": 1,
+        "graph.select": 1,
+        "logic.table": 1,
+        "math.congruence": 1,
         "math.scale": 1,
         "multi": 1,
         "number": 1,
+        "order": 1,
         "sets.intersection": 1
       },
-      "sha256": "08f240130a4050f08616fde79d2e6e2acd33315fb713cbf0656e2a1e0c100260"
+      "sha256": "37dea5d28320b058871f527428302f230c8eb79622c870592106741b45147984"
     },
     "plant": {
       "version": 2,
@@ -68,7 +84,7 @@
         "number": 1,
         "plan.basket": 1
       },
-      "sha256": "6280144c73b3f6e32116924bac511bc3d5d1335ee63ad1667b2a4342c8a53b74"
+      "sha256": "8175ea5b396fbb6b22ef1a25812d78b6d006a12fea64b3cbbb07d17d588ee7c4"
     },
     "plugin-lab": {
       "version": 1,
@@ -76,8 +92,8 @@
         "math.fraction": 1,
         "sets.intersection": 1
       },
-      "sha256": "3e2f9327e06f88c7252b4e5127232c9b70b19a4315460b2fbd98ac3e9939ebc7"
+      "sha256": "cd61ce11dddc8417486cc0cc2287ccfcd2870c234e34af8f9c3ec5d53e06df7a"
     }
   },
-  "player": "bdb765299cfce1baaecf09ae9ab0a522624917d5982b2216c0da3a8c861a1c3e"
+  "player": "e08fed53dddde73e8e3bab447393988d8d73d7b462ecb74c119a64c36babf679"
 }

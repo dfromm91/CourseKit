@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.4
+
+- Expand Discrete Mathematics to 10 units, 62 lessons, 225 graded activities and 55 ungraded written prompts with model solutions. Include cumulative checkpoints and a 13-question final with seven written proofs or applications.
+- Structured reading and written-practice fields work for any course; old format-1 courses remain compatible. Three versioned plugins add truth tables, congruence witnesses and graph construction.
+- Keep original task and module IDs, while new activities reopen prior completions until practiced. The new package needs a player with the new plugins.
+- License original CourseKit code and content under Zero-Clause BSD (0BSD). Third-party works remain under their own terms.
+- Automated checks cover curriculum progression and plugin grading; independent instructional review and real-browser accessibility checks remain open.
+
 ## 0.1.0-alpha.3
 
 - Academy now includes six units, 26 lessons and 56 activities about component interfaces. Existing task IDs are preserved. Added exercises require fresh practice.

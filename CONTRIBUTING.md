@@ -2,7 +2,7 @@
 
 ## Suggest a change
 
-Open a [GitHub issue](https://github.com/dfromm91/CourseKit/issues/new/choose) for a bug, grading error or extension idea. Identify the question, intended outcome and the smallest example that demonstrates it. Keep private documents, usage logs and progress files off GitHub. The project has no selected license. Discuss contributions and distribution rights with the maintainer before submitting content.
+Open a [GitHub issue](https://github.com/dfromm91/CourseKit/issues/new/choose) for a bug, grading error or extension idea. Identify the question, intended outcome and the smallest example that demonstrates it. Keep private documents, usage logs and progress files off GitHub. The framework and original contributed content use 0BSD (see LICENSE). Only contribute original material or material you have the right to distribute. Retain third-party rights metadata.
 
 ## Submit a course or plugin
 

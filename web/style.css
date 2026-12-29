@@ -108,3 +108,17 @@ dialog::backdrop{background:#10231e88}
 #controls pre{max-height:380px;overflow:auto}
 .actions{align-items:stretch}
 .actions button,.actions a{overflow-wrap:anywhere}
+
+.lesson-reading p{line-height:1.68;white-space:normal}
+.linebreak{display:block}
+.reading-section{margin:26px 0}
+.reading-section h2{font-size:1.22rem;line-height:1.3;margin:0 0 .5rem}
+.reading-section pre{line-height:1.6}
+.written{padding:16px;border:1px solid var(--line);border-radius:var(--radius);margin:18px 0;background:var(--sheet)}
+.written .muted{color:var(--tone);font-size:.87rem}
+.reading-revisit>summary{font-weight:bold}
+.graph-choice{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px}
+.graph-choice .diagram{min-width:180px;max-width:240px}
+.edge-options{display:grid;grid-template-columns:repeat(3,minmax(52px,1fr));gap:8px}
+.edge-options label{display:flex;gap:4px;align-items:center}
+.trace select{min-width:85px}
