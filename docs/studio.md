@@ -1,5 +1,7 @@
 # Course Studio
 
+[Open the public CourseKit site](https://coursekit.onrender.com) · [Create a course](https://coursekit.onrender.com/#create)
+
 **People use their own AI. CourseKit supplies the authoring language, compiler, validators and player.** All four pilot courses are available without an account. A custom learner course stays in the user's browser; there is no server upload or model call.
 
 ## Make a course
@@ -29,4 +31,4 @@ The build produces index.html (public player), CourseKit.html (identical offline
 
 The app uses trusted build-time validators. It never executes newly imported code. Import text is bounded to 1 MB; at most 25 personal courses per browser. Local browser storage can be cleared or fail; export course files and progress backups. Updating a personal course through the unit workflow preserves IDs and completion records. Personal course packages are not submitted to the public catalog. Do not paste sensitive material into any AI without checking its data-handling terms. The static hosting provider may receive ordinary request metadata. No CourseKit analytics or model calls are added.
 
-The AI kit does not guarantee that every AI can generate correct JSON or high-quality lessons. The nontechnical path has contract and end-to-end simulated tests; independent user research, broad device/accessibility checks, factual review and community publishing remain open.
+The AI kit does not guarantee that every AI can generate correct JSON or high-quality lessons. The nontechnical path has contract and end-to-end simulated tests plus a live desktop Chrome smoke test for prompt creation, paste validation, local import and reload; independent user research, broad device/accessibility checks, factual review and community publishing remain open.

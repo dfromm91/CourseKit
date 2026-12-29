@@ -2,7 +2,7 @@
 
 **Turn a topic or source document into a course people can practice, share and improve.** CourseKit gives authors a common player, a compact JSON format and a growing set of reusable lessons and exercise types. A learner can download the result and study offline.
 
-[Create a course in the browser](#create-a-course-with-your-ai) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
+[Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#create) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
 ## Why this project exists
 

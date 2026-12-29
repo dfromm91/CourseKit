@@ -110,7 +110,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] J07 Document GitHub release and submission steps. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
 - [ ] J08 Validate community submissions in CI.
 - [x] J09 Pin releases to locked dependencies. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
-- [ ] J10 Document and test independent static hosting. · build:site produces static assets and offline copy; docs/studio.md. Public Render verification still pending.
+- [x] J10 Document and test independent static hosting. · build:site, docs/studio.md, live [Render site](https://coursekit.onrender.com) and byte comparison of downloads.
 
 ## K • Efficiency research — establish fixtures early, measure after I
 - [x] K01 Specify matched conditions, quality gates and metrics. · benchmarks/README.md
@@ -143,7 +143,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] P03 Targeted lesson repair without replacing unrelated content · tests/studio.test.js
 - [x] P04 Expand an imported course with a single unit and stable progress · tests/studio.test.js
 - [x] P05 Store imported courses locally; download whenever needed · web/app.js
-- [ ] P06 Verify live static deployment and real-browser user journey
+- [x] P06 Verify live static deployment and real-browser user journey · Render live; actual Chrome smoke test for request creation, paste/validation, import, reload and cleanup. Full mobile and keyboard audit remains open.
 - [ ] P07 Independent nontechnical-user usability study
 - [ ] P08 Moderated public course submissions and discovery beyond curated catalog
 
