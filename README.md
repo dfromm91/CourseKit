@@ -4,7 +4,11 @@
 
 [Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#editor) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
-## What you can try in Alpha 10
+## What you can try in Alpha 11
+
+**Study over several days.** [Daily review](https://coursekit.onrender.com/#practice) opens individual exercises, with missed first attempts prioritized among due items. Open the scratchpad for temporary work or keep lesson notes in your progress backup. Course downloads exclude both.
+
+**Build and revise.** Try **Browse types** to find exercises by subject or example, duplicate a lesson, set prerequisites and undo changes. Matrix activities have editable dimensions and a grid that matches the player. [See the usability checks](docs/usability-alpha11.md).
 
 Open the [visual course editor](https://coursekit.onrender.com/#editor) to start from a blank course. Give it a title and choose **Write first lesson**. Add a reading, mark the correct answer and explain it. **Preview** lets you try the lesson with the same graders learners use. **Review & save** checks the entire course before you add it to your library or download a single JSON file.
 

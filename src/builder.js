@@ -78,7 +78,7 @@ export function buildVisualCourse(draft,sequential=false,only=null){
   if(!isText(u.title))throw Object.assign(Error('Name unit '+(ui+1)+'.'),{lessonId:u.lessons[0].id})
   for(const [i,l] of u.lessons.entries()){
    const at=u.title+' / '+(l.title||'Lesson '+(i+1))+' · '
-   const require=(ok,msg)=>{if(!ok)throw Object.assign(Error(at+msg),{lessonId:l.id})}
+   const require=(ok,msg,taskId)=>{if(!ok)throw Object.assign(Error(at+msg),{lessonId:l.id,taskId})}
    require(isText(l.title),'Enter a lesson title.')
    require(isText(l.body),'Write the reading.')
    if(!l.goal?.trim())l.goal=l.title
@@ -90,7 +90,7 @@ export function buildVisualCourse(draft,sequential=false,only=null){
    for(const [j,t] of l.tasks.entries()){
     if(t.type==='number'&&t.tolerance===null)delete t.tolerance
     const msg=exerciseIssue(t)
-    require(!msg,'Exercise '+(j+1)+' · '+msg)
+    require(!msg,'Exercise '+(j+1)+' · '+msg,t.id)
    }
    if(sequential)l.needs=previous?[previous]:[]
    previous=l.id
@@ -101,4 +101,69 @@ export function buildVisualCourse(draft,sequential=false,only=null){
   if(!isText(c[key]))c[key]=value
  guard(validKey(c.id),'Invalid draft ID.')
  return compile(c)
+}
+
+// History is transient and bounded. A typing session is one edit. Moving
+// through the outline alone should never consume an undo step.
+export function draftHistory(initial){
+ const past=[],future=[]
+ const snapshot=({selected,...content})=>({selected,json:JSON.stringify(content)})
+ let current=snapshot(initial),group=null
+ function change(state,token){
+  const next=snapshot(state)
+  if(next.json!==current.json){
+   if(!token||group!==token)past.push(current)
+   future.length=0
+   group=token
+   let chars=0
+   for(let i=past.length-1;i>=0;i--){
+    chars+=past[i].json.length
+    if(i<past.length-30||chars>4000000){past.splice(0,i+1);break}
+   }
+  }else if(next.selected!==current.selected)group=null
+  current=next
+ }
+ function restore(from,to){
+  if(!from.length)return
+  group=null
+  to.push(current)
+  current=from.pop()
+  return {...JSON.parse(current.json),selected:current.selected}
+ }
+ return {change,undo:()=>restore(past,future),redo:()=>restore(future,past),
+  get canUndo(){return past.length>0},get canRedo(){return future.length>0}}
+}
+export function duplicateLesson(draft,lesson){
+ const u=draft.units.find(x=>x.lessons.includes(lesson))
+ const newLesson=addBuilderLesson(draft,u)
+ const copy={...structuredClone(lesson),id:newLesson.id,title:(lesson.title||'Untitled lesson').slice(0,4980)+' · Copy'}
+ delete copy.teaches
+ delete copy.v
+ u.lessons.pop()
+ u.lessons.splice(u.lessons.indexOf(lesson)+1,0,copy)
+ return copy
+}
+
+export function resizeGrid(grid,rows,columns,augmented=false){
+ guard(Number.isInteger(rows)&&rows>=1&&rows<=(augmented?3:4)&&
+  Number.isInteger(columns)&&columns>=(augmented?2:1)&&columns<=4,'Check grid dimensions.')
+ return Array.from({length:rows},(_,r)=>Array.from({length:columns},(_,c)=>{
+  const src=grid[r]
+  if(!src)return 0
+  if(augmented&&c===columns-1)return src.at(-1)
+  return c<src.length-Number(augmented)?src[c]:0
+ }))
+}
+
+// Requiring a lesson that already depends on us would create a cycle.
+export function blockedRequirements(lessons,lesson){
+ const blocked=new Set(lesson.teaches??[lesson.id])
+ const dependents=new Map()
+ for(const l of lessons)for(const k of l.needs??[]){
+  if(!dependents.has(k))dependents.set(k,[])
+  dependents.get(k).push(l)
+ }
+ for(const k of blocked)for(const l of dependents.get(k)??[])
+  for(const taught of l.teaches??[l.id])blocked.add(taught)
+ return blocked
 }

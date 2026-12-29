@@ -52,3 +52,34 @@ test('installed activity starters are independent and compile with the visual ed
   assert.notEqual(blankExercise(s.id).q,'edited')
  }
 })
+import {blockedRequirements,draftHistory,duplicateLesson,resizeGrid} from '../src/builder.js'
+test('history groups text changes, skips navigation and clears redo after a new edit',()=>{
+ const state={draft:newBuilderDraft(),selected:''},history=draftHistory(state)
+ state.selected='lesson-1';history.change(state)
+ assert.equal(history.canUndo,false)
+ for(const title of ['M','Mu','Music']){
+  state.draft.title=title;history.change(state,'typing')
+ }
+ const prior=history.undo()
+ assert.equal(prior.draft.title,'')
+ assert.equal(history.canUndo,false)
+ assert.equal(history.redo().draft.title,'Music')
+ history.undo();prior.draft.title='Jazz';history.change(prior)
+ assert.equal(history.canRedo,false)
+})
+test('duplicate creates independent competencies and disallows indirect cycles',()=>{
+ const d=newBuilderDraft(),u=d.units[0],a=u.lessons[0]
+ fill(a);a.teaches=['read','write']
+ const b=duplicateLesson(d,a),c=duplicateLesson(d,b)
+ b.needs=['write'];c.needs=[b.id]
+ assert.deepEqual([...blockedRequirements(u.lessons,a)],['read','write',b.id,c.id])
+ b.tasks[0].answer=0
+ assert.equal(a.tasks[0].answer,1)
+ d.title='Course'
+ assert.equal(buildVisualCourse(d).lessons.length,3)
+})
+test('resize preserves orientation, augmented constants and valid zeroes',()=>{
+ assert.deepEqual(resizeGrid([[1,2,7],[3,4,5]],2,4,true),[[1,2,0,7],[3,4,0,5]])
+ assert.deepEqual(resizeGrid([[1,2],[3,4]],3,1),[[1],[3],[0]])
+ assert.throws(()=>resizeGrid([],5,1))
+})

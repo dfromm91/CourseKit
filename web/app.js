@@ -1,3 +1,4 @@
+import {reviewQueue,studyBackup,readStudyBackup,restoreStudy,validateNotes} from '../src/study.js'
 import {compatibleEdition} from '../src/studio.js'
 import {widgetHost} from '../src/widgets.js'
 import {paint} from './art.js'
@@ -31,6 +32,9 @@ function warn(message='Browser storage unavailable. Download your courses and sa
  warning.textContent=message
 }
 // Keep old editions and unsupported files recoverable across unrelated imports.
+let lessonNotes={}
+try{lessonNotes=validateNotes(JSON.parse(localStorage.getItem('ck.notes.1')||'{}'))}
+catch{warn('Notes could not be loaded. Restore a valid progress backup or copy new notes before leaving.')}
 let canSaveProgress=true,canSaveCourses=true
 const retained=[]
 try{theme=localStorage.getItem('ck.theme')||theme}catch{warn()}
@@ -125,12 +129,16 @@ function upload(progress){
   try{
    const f=file.files[0]
    if(!f)return
-   if(f.size>(progress?2_000_000:1_000_000))throw Error(progress?'Progress file exceeds 2 MB.':'Course file exceeds 1 MB.')
+   if(f.size>(progress?32_000_000:1_000_000))throw Error(progress?'Progress file exceeds 32 MB.':'Course file exceeds 1 MB.')
    const raw=await f.text()
    if(progress){
-    const recovered=checkSave(JSON.parse(raw))
-    if(!confirm('Replace current progress with this backup?'))return
-    store=recovered;canSaveProgress=true;bookmark={};persist();$('#library-settings').close();render()
+    const recovered=readStudyBackup(JSON.parse(raw))
+    if(!confirm(recovered.notes?'Replace progress and private lesson notes with this backup?':'Replace progress? This older backup keeps your existing notes.'))return
+    restoreStudy(localStorage,recovered)
+    if(recovered.notes){lessonNotes=recovered.notes;pendingNotes.clear()}
+    store=recovered.progress;canSaveProgress=true;bookmark={}
+    try{localStorage.removeItem('ck.resume.1')}catch{}
+    $('#library-settings').close();render()
    }else{
     const c=studioCompile(raw,browserModules)
     if(catalog.some(x=>x.id===c.id)){
@@ -155,7 +163,7 @@ $('#theme').onchange=e=>{
  document.body.dataset.theme=theme==='auto'?(course?.theme||'adventure'):theme
 }
 $('#settings').onclick=()=>$('#library-settings').showModal()
-$('#backup').onclick=()=>download('coursekit.progress.json',store)
+$('#backup').onclick=()=>download('coursekit.progress.json',studyBackup(store,syncNotes()))
 $('#restore').onclick=()=>upload(true)
 function draw(){main.querySelectorAll('canvas').forEach(paint)}
 function reference(c,citation,label){
@@ -184,34 +192,36 @@ function guide(c,l){
  const available=debugging||status(c,data(c)).available(l)
  main.innerHTML=`<section class="content"><div class="row"><a href="#${path(c)}">← ${esc(c.title)}</a><small>Reading mode · ${index+1} of ${c.lessons.length}</small></div>
  <select id="jump" aria-label="Jump to a lesson">${c.units.map(u=>`<optgroup label="${esc(u.title)}">${c.lessons.filter(x=>x.unit===u.id).map(x=>`<option value="${x.id}" ${x===l?'selected':''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}</select>
- <section class="panel"><div class="eyebrow">${esc(c.units.find(u=>u.id===l.unit).title)}</div>${reading(c,l)}
+ <section class="panel"><div class="eyebrow">${esc(c.units.find(u=>u.id===l.unit).title)}</div>${reading(c,l)}${studyPanel()}
  ${l.graph?'<section class="lab"></section>':''}
  <hr><div class="row">${index?`<a href="${link(index-1)}">← Previous</a>`:''}
  ${available?`<a href="#${path(c,l)}">Practice this lesson</a>`:`<a href="#preview/${c.id}/${l.id}">Try without credit</a>`}
  ${index+1<c.lessons.length?`<a class="btn primary" href="${link(index+1)}">Next topic →</a>`:''}</div></section></section>`
  $('#jump').onchange=e=>{location.hash='guide/'+c.id+'/'+e.target.value}
  mountExploration(l)
+ attachStudy(c,l)
  if(l.graph)graphLab($('.lab'),l.graph)
 }
 
-function lesson(c,l,index,preview=false){
+function lesson(c,l,index,preview=false,daily=false){
  exploration.clear()
  if(index===undefined)index=Math.max(0,l.tasks.findIndex(t=>!data(c)[l.id+'/'+t.id]?.passed))
  const t=l.tasks[index],key=l.id+'/'+t.id,state=preview?{}:(store[c.id]??={}),a=instance(t,state[key]?.tries||0)
  const explored=l.graph||a.type==='math.scale'
  const tested=(l.assesses||[]).map(k=>c.lessons.find(other=>other.teaches.includes(k)).title)
 
- main.innerHTML=`<section class="content"><div class="row"><a href="#${preview&&!debugging?'guide/'+c.id+'/'+l.id:path(c)}">← ${preview&&!debugging?'Reading mode':esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
+ main.innerHTML=`<section class="content"><div class="row"><a href="#${daily?'practice':preview&&!debugging?'guide/'+c.id+'/'+l.id:path(c)}">← ${daily?'Daily review':preview&&!debugging?'Reading mode':esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
  <div class="panel"><div class="eyebrow">${l.kind==='project'?'★ Project':l.kind==='assessment'?'★ Assessment':l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
  ${debugging?`<label class="debug-picker">Jump to activity <select id="debug-task">${l.tasks.map((item,i)=>`<option value="${i}" ${i===index?'selected':''}>${i+1} · ${esc(item.type)} · ${esc(item.q.slice(0,60))}</option>`).join('')}</select></label>`:preview?'<p><strong>Preview · No XP or progress is saved.</strong></p>':''}
  <h1>${esc(l.title)}</h1>
- ${index===0||!l.sections?lessonMaterial(c,l):'<details class="reading-revisit"><summary>Read lesson and worked examples</summary>'+lessonMaterial(c,l)+'</details>'}
+ ${!daily&&(index===0||!l.sections)?lessonMaterial(c,l):'<details class="reading-revisit"><summary>Read lesson and worked examples</summary>'+lessonMaterial(c,l)+'</details>'}
  ${explored?'<section class="lab"></section>':''}
  ${tested.length?'<p><small>Brings together · '+esc(tested.join(' · '))+'</small></p>':''}
 
- <hr><h2 id="question">${(isMathCourse(c)?mathText:esc)(a.q)}</h2><form id="exercise" aria-labelledby="question"><div id="controls"></div>
+ <hr><h2 id="question">${(isMathCourse(c)?mathText:esc)(a.q)}</h2>${studyPanel()}<form id="exercise" aria-labelledby="question"><div id="controls"></div>
  <div role="status" class="feedback"></div><div class="actions"><button class="primary">Check answer</button></div></form></div></section>`
  mountExploration(l)
+ attachStudy(c,l)
  if(l.graph)graphLab($('.lab'),l.graph)
  else if(a.type==='math.scale')arrayLab($('.lab'))
  if(debugging)$('#debug-task').onchange=e=>{lesson(c,l,Number(e.target.value),true);$('#debug-task').focus()}
@@ -246,9 +256,10 @@ function lesson(c,l,index,preview=false){
    note.classList.add('good')
    $('#controls').querySelectorAll('input,select,textarea,button').forEach(n=>n.disabled=true)
    const st=status(c,state)
-   const next=index+1<l.tasks.length
-   if(!preview&&!next&&!st.next)note.textContent+='\n★ Course complete! You earned the '+c.title+' badge.'
-   $('.actions').innerHTML=next?'<button type="button" class="primary">Continue →</button>':
+   const next=!daily&&index+1<l.tasks.length
+   if(!daily&&!preview&&!next&&!st.next)note.textContent+='\n★ Course complete! You earned the '+c.title+' badge.'
+   const due=daily&&reviewQueue(catalog,store,Date.now()).filter(x=>x.ready)
+   $('.actions').innerHTML=daily?(due.length?button(reviewPath(due[0]),'Next review ('+due.length+' left)'):button('library','Daily review complete')):next?'<button type="button" class="primary">Continue →</button>':
      debugging?button(path(c),'Learning path')+'<a href="#guide/'+c.id+'/'+l.id+'">Read lesson</a>':
      preview?button('guide/'+c.id+'/'+l.id,'Return to reading')+'<a href="#library">Library</a>':
      button(path(c,st.next),st.next?'Next lesson':'See progress')+'<a href="#library">Library</a>'
@@ -265,26 +276,26 @@ function lesson(c,l,index,preview=false){
  }
 }
 function overview(practice){
- main.innerHTML=`<section class="content"><h1>${practice?'Practice':'Your progress'}</h1><p>${practice?'Due reviews appear first. Replay any lesson you’ve tried.':'First attempts measure recall. XP counts each solved activity once.'}</p><div id="list"></div></section>`
- const reviews=[]
+ main.innerHTML=`<section class="content"><h1>${practice?'Practice':'Your progress'}</h1><p>${practice?'Due reviews appear first. Choose an exercise you’ve tried to practice it again.':'First attempts measure recall. XP counts each solved activity once.'}</p><div id="list"></div></section>`
+ if(practice){
+  const queue=reviewQueue(catalog,store,Date.now())
+  $('#list').innerHTML=dailyPanel()+(queue.map(x=>`<a class="stop" href="#${reviewPath(x)}">
+   <span class="node">${x.i+1}</span><span>${esc(x.l.title)}<small>${esc(x.c.title)} · Exercise ${x.i+1} · ${x.ready?'Due now':'Review '+esc(new Date(x.due).toLocaleDateString())}</small></span>→</a>`).join('')||'Start a lesson to build your review queue. '+button('library','Find a course'))
+  return
+ }
  for(const c of catalog){
   const state=data(c),st=status(c,state),records=Object.values(state)
-  if(!practice)$('#list').insertAdjacentHTML('beforeend',`<a class="stop" href="#${path(c)}"><span class="node">${!st.next?'★':st.done.size}</span><span>${esc(c.title)}<small>${st.done.size} of ${c.lessons.length} lessons · ${records.filter(x=>x.first).length} / ${records.length} correct on first try</small></span>→</a>`)
-  for(const l of c.lessons){
-   const due=Math.min(...l.tasks.map(t=>state[l.id+'/'+t.id]?.due??Infinity))
-   if(Number.isFinite(due))reviews.push({c,l,due})
-  }
+  $('#list').insertAdjacentHTML('beforeend',`<a class="stop" href="#${path(c)}"><span class="node">${!st.next?'★':st.done.size}</span><span>${esc(c.title)}<small>${st.done.size} of ${c.lessons.length} lessons · ${records.filter(x=>x.first).length} / ${records.length} correct on first try</small></span>→</a>`)
  }
- if(practice)$('#list').innerHTML=reviews.sort((a,b)=>a.due-b.due).map(({c,l,due})=>`<a class="stop" href="#${path(c,l)}"><span>${esc(l.title)}<small>${esc(c.title)} · ${due<=Date.now()?'Due now':'Review '+new Date(due).toLocaleDateString()}</small></span>→</a>`).join('')||'Start a lesson to build your review queue. '+button('library','Find a course')
 }
 function render(){
  exploration.clear()
- const [page,id,lid]=location.hash.slice(1).split('/')
- const c=!page&&catalog.length===1?catalog[0]:['course','guide','preview','copy','edit'].includes(page)&&catalog.find(x=>x.id===id)
+ const [page,id,lid,taskId]=location.hash.slice(1).split('/')
+ const c=!page&&catalog.length===1?catalog[0]:['course','guide','preview','copy','edit','review'].includes(page)&&catalog.find(x=>x.id===id)
  const l=c&&c.lessons.find(x=>x.id===lid)
  document.body.dataset.subject=c&&isMathCourse(c)?'math':''
  document.body.dataset.theme=theme==='auto'?(c?.theme||'adventure'):theme
- const section=['edit','copy','editor','create'].includes(page)?'editor':['progress','practice'].includes(page)?page:'library'
+ const section=page==='review'?'practice':['edit','copy','editor','create'].includes(page)?'editor':['progress','practice'].includes(page)?page:'library'
  const names={editor:page==='editor'?'Visual course editor':'Course Studio',library:'Course library',create:'Course Studio',practice:'Practice',progress:'Your progress'}
  const title=c&&['copy','edit'].includes(page)?'Customize '+c.title:c?(l&&(page!=='course'||debugging||status(c,data(c)).available(l))?l.title+' · ':'')+c.title:names[section]
  document.title=title+' · CourseKit'
@@ -297,7 +308,12 @@ function render(){
  points()
  $('#debug-bar').hidden=!debugging
  $('#debug-all').checked=debugging
- if(c&&page==='copy')copyPage(c)
+ if(page==='review'){
+  const item=reviewQueue(catalog,store,Date.now()).find(x=>x.c===c&&x.l===l&&x.t.id===taskId)
+  if(item)lesson(c,l,item.i,debugging,!debugging)
+  else overview(true)
+ }
+ else if(c&&page==='copy')copyPage(c)
  else if(c&&page==='edit'&&!builtInIds.has(c.id))editPage(c,l)
  else if(l&&page==='guide')guide(c,l)
  else if(l&&(page==='preview'||debugging))lesson(c,l,0,true)

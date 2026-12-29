@@ -1,8 +1,8 @@
-# Alpha 0.1.0-alpha.10
+# Alpha 0.1.0-alpha.11
 
-Create opens the [visual editor](https://coursekit.onrender.com/#editor). Authors can build from scratch, recover local drafts, preview exercises and save or export a course. AI authoring remains at #create. See [Studio](studio.md) for limitations.
+[Create](https://coursekit.onrender.com/#editor) opens a visual editor with activity search, duplication, undo and redo, prerequisites and resizable matrix controls. [AI and import](https://coursekit.onrender.com/#create) remains a separate workflow. See [Studio](studio.md) for details.
 
-Studio adds visual editing, inline comparisons, local source splitting and question quality checks. The offline Chromium smoke test covers 360 px layouts and saving a changed answer as a separate edition. Physical keyboards on mobile devices and full touch coverage remain open.
+Daily review schedules individual exercises. Personal notes stay in local storage and travel in version 2 progress backups. Earlier progress files still load. Scratch work is scoped to a tab and lesson. No notes or scratch data are included in shared course packages.
 
 The public library contains six courses with 152 lessons and four reusable modules. Ten built-ins and twenty [activity plugins](../plugins/enabled.json) provide 30 graded activity types. Two [lesson widgets](widgets.md) let authors add ungraded exploration. The [standalone player](../demo/CourseKit.html) contains the same catalog and reading font as the site.
 
@@ -10,7 +10,7 @@ The public library contains six courses with 152 lessons and four reusable modul
 
 [Toolbox](https://coursekit.onrender.com/#course/toolbox) now includes scale placement, a shear and a ticket system. Studio can search all installed tools, include a compact directory or provide all examples without browsing. Imported course updates require confirmation and preservation of existing tasks. Debug mode is tab scoped and gives no credit.
 
-Verification used Node 24 with 56 passing tests, plugin conformance, clean builds, catalog checks and byte-for-byte release checks. Automated coverage includes the package round trip, matrix and number-line bounds, exact row operations, projectors, widget installation and teardown, search scope, progress isolation and edition compatibility. UI tests in the repository use a simulated DOM. Full mobile, keyboard, screen-reader and independent learner evaluation remain open. No measured token savings or learning gains are claimed.
+Verification used Node 24 with 78 passing tests, plugin conformance, clean builds, catalog checks and an offline Chromium walkthrough. [Review findings and the repeatable test plan](usability-alpha11.md) distinguish browser checks from independent user research. Physical phone keyboards, screen readers, learning outcomes and token savings still need evaluation.
 
 [Backlog](../BACKLOG.md) · [Plugin roadmap](plugin-roadmap.md) · [Prior simulated author audit](usability-audit-alpha6.md)
 

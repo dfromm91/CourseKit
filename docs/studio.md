@@ -12,7 +12,15 @@
 
 One new draft and one draft per edited course can be kept in browser storage. Drafts are local to that site or offline file. Save or download your work before clearing browser data. **Start over** discards the current new draft after confirmation. **Reset draft** returns an existing course to its saved edition.
 
-Use **Edit course** on a personal course to reopen the full editor. Updates keep existing prerequisites. When an exercise is altered or removed, CourseKit offers a separate edition with independent progress. For a built-in course, use **Customize course**, create a copy, then open that copy from the library.
+Use **Edit course** on a personal course to reopen the full editor. Updates keep existing prerequisites unless you change them. When an exercise is altered or removed, CourseKit offers a separate edition with independent progress. For a built-in course, use **Customize course**, create a copy, then open that copy from the library.
+
+## Revise a course
+
+- **Browse types** replaces the current exercise after confirmation if it contains work. **Add from library** adds a separate exercise. Search by topic, activity name or keyword. Review any example text and explanations after changing parameters.
+- **Duplicate** copies an exercise. **Duplicate lesson** copies a lesson and its exercises with a new lesson ID and an independent competency.
+- **Undo** and **Redo** apply within the current editor session. They group typing in a field and retain up to 30 changes, subject to a memory limit. Reloading keeps the draft and clears undo history.
+- In **Prerequisites**, select what a learner needs to complete first. Choices that would create a cycle or remove an assessment requirement are disabled. In a new draft, automatic sequencing overrides manual dependencies. Turn it off to use your own.
+- Matrix multiplication automatically matches the inner dimensions. Row reduction keeps the constants in the final column when you resize the system. Shrinking a grid drops excess cells. Use Undo to recover them.
 
 ## Make a course with AI
 

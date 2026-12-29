@@ -1,6 +1,6 @@
 {
   "name": "coursekit-local",
-  "version": "0.1.0-alpha.10",
+  "version": "0.1.0-alpha.11",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,7 +17,8 @@
     "bench": "node benchmarks/measure.js",
     "build:site": "node tools/site.js",
     "catalog:refresh": "node tools/catalog.js",
-    "catalog:check": "node tools/catalog.js --check"
+    "catalog:check": "node tools/catalog.js --check",
+    "review:ui": "npm run build && python3 tests/builder_browser.py && python3 tests/editor_browser.py && python3 tests/review_browser.py && python3 tests/gallery_browser.py && python3 tests/academy_browser.py"
   },
   "license": "0BSD"
 }

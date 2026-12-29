@@ -1,6 +1,6 @@
 import {esc,mathText,views,graphLab} from './views.js'
-import {freshId,newBuilderDraft,addBuilderLesson,buildVisualCourse,blankExercise,removeBuilderOption,exerciseIssue} from '../src/builder.js'
-import {commonTypes,capabilitySpecs,covers,themes} from '../src/catalog.js'
+import {blockedRequirements,draftHistory,duplicateLesson,resizeGrid,freshId,newBuilderDraft,addBuilderLesson,buildVisualCourse,blankExercise,removeBuilderOption,exerciseIssue} from '../src/builder.js'
+import {findTools,commonTypes,capabilitySpecs,covers,themes} from '../src/catalog.js'
 import {widgetSpecs} from '../src/widgets.js'
 import {instance,registry,assess,guard} from '../src/activities.js'
 import {studioAuthor,compatibleEdition,practiceWarnings} from '../src/studio.js'
@@ -28,7 +28,8 @@ function builderPage(id){
  if(inMemory&&inMemory.snapshot!==snapshot){offline=true;snapshot=inMemory.snapshot}
  if(!state&&snapshot)try{state=JSON.parse(snapshot)}catch{offline=true}
  if(!state?.draft?.units?.[0]?.lessons?.length)state={draft:newBuilderDraft(old),sequential:false,selected:''}
- const d=state.draft
+ const history=draftHistory(state)
+ let d=state.draft
  const all=()=>d.units.flatMap(u=>u.lessons)
  const selected=()=>all().find(l=>l.id===state.selected)
  const owner=l=>d.units.find(u=>u.lessons.includes(l))
@@ -36,7 +37,18 @@ function builderPage(id){
  const specs=capabilitySpecs().filter(s=>s.example)
  const labSpecs=widgetSpecs()
  let handlers=[],editing=null
- function persistDraft(){
+ function travel(direction){
+  const next=history[direction]()
+  if(!next)return
+  state=next;d=state.draft
+  display()
+  persistDraft()
+  $('#draft-status').textContent+=' · '+(direction==='undo'?'Undone':'Redone')
+ }
+ function persistDraft(token){
+  history.change(state,token)
+  $('#undo').disabled=!history.canUndo
+  $('#redo').disabled=!history.canRedo
   draftCache.set(key,{state,snapshot})
   try{
    if(offline)throw Error('Storage unavailable')
@@ -66,7 +78,7 @@ function builderPage(id){
     if(labelEl)labelEl.textContent=el.value||'Untitled'
    }
   }
-  const attrs=`data-bind="${handlers.push(change)-1}" placeholder="${esc(placeholder)}" maxlength="5000"`
+  const attrs=`data-property="${esc(k)}" data-bind="${handlers.push(change)-1}" placeholder="${esc(placeholder)}" maxlength="5000"`
   return `<label class="field">${esc(label)}${rows?`<textarea rows="${rows}" ${attrs}>${value}</textarea>`:`<input type="${number?'number':'text'}" ${attrs} value="${value}">`}</label>`
  }
  function select(label,values,current,fn){
@@ -75,7 +87,26 @@ function builderPage(id){
  function message(e){
   const alert=$('#builder-error')
   alert.textContent=e.message
-  alert.focus()
+  const l=selected(),i=l?.tasks.findIndex(t=>t.id===e.taskId)
+  const card=i>=0?$('#exercise-'+i):null
+  let target
+  if(card){
+   card.classList.add('issue')
+   const note=card.querySelector('.task-state')
+   note.setAttribute('role','alert')
+   target=card.querySelector('input:not([type=checkbox],[type=radio]):placeholder-shown,textarea:placeholder-shown')
+   if(!l.tasks[i].q.trim())target=card.querySelector('[data-property=q]')
+   else if(e.message.includes('correct answer'))target=card.querySelector('input[type=radio],input[type=checkbox]')
+   else if(e.message.includes('distinct'))target=card.querySelector('.option-line input[type=text]')
+   target??=card
+  }else if(e.message.includes('course title')||e.message.includes('lesson title'))target=$('.workspace [data-property=title]:placeholder-shown')
+  else if(e.message.includes('Write the reading'))target=$('[data-property=body]')
+  else if(e.message.includes('duration'))target=$('[data-property=minutes]')
+  if(target){
+   target.setAttribute('aria-invalid','true')
+   target.setAttribute('aria-describedby','builder-error')
+   target.focus({preventScroll:true});target.scrollIntoView({block:'center'})
+  }else alert.focus()
  }
  function redraw(target,save=true){
   display()
@@ -124,7 +155,10 @@ function builderPage(id){
    </div>`).join('')}
    ${action('+ Add unit',addUnit,'wide')}
    <small>${counted(all().length,'lesson')} · ${counted(all().reduce((n,l)=>n+l.tasks.length,0),'exercise')}</small>
-  </aside>`
+     ${action(old?'Reset draft':'Start over',()=>{
+      if(confirm('Discard this working draft? Saved courses are unaffected.')){forget();builderPage(id)}
+     },'quiet-btn')}
+  </div></aside>`
  }
  function setup(){
   return `<div class="row"><h2 tabindex="-1" id="work-title">Course details</h2>
@@ -141,11 +175,41 @@ function builderPage(id){
    <details><summary>Author and usage rights</summary>${field(d,'author','Author')}${field(d,'rights','Usage rights')}</details>
    <div class="actions">${action('Continue to lesson →',()=>choose(all()[0]),'primary')}</div>`
  }
+ function gridFields(obj,name,label,augmented=false){
+  const grid=obj[name],r=grid.length,c=grid[0].length
+  const sizes=(min,max)=>Array.from({length:max-min+1},(_,i)=>[String(min+i),String(min+i)])
+  function resize(rows,cols){
+   obj[name]=resizeGrid(grid,rows,cols,augmented)
+   if(obj.op==='product'&&name==='left')obj.right=resizeGrid(obj.right,cols,obj.right[0].length)
+   redraw()
+  }
+  const square=obj.op==='determinant'
+  const fixedRows=obj.op==='product'&&name==='right'
+  return `<fieldset class="edit-grid"><legend>${label}</legend>
+   <div class="dimension-controls">
+    ${fixedRows?'':select(square?'Size':'Rows',sizes(1,augmented?3:4),String(r),val=>resize(+val,square?+val:c))}
+    ${square?'':select(augmented?'Unknowns':'Columns',sizes(1,augmented?3:4),String(c-Number(augmented)),val=>resize(r,+val+Number(augmented)))}
+   </div>
+   <div class="entry-grid" style="--cols:${c}">${grid.map((row,i)=>row.map((_,j)=>field(row,j,label+' row '+(i+1)+', '+(augmented&&j===c-1?'constant':'column '+(j+1)),'',0,true)).join('')).join('')}</div>
+   ${augmented?'<small>Last column holds the constants.</small>':''}
+  </fieldset>`
+ }
+ function matrixFields(t){
+  const mode=select('Operation',[['product','Multiply'],['transpose','Transpose'],['determinant','Determinant']],t.op,op=>{
+   t.op=op
+   if(op==='product')t.right=resizeGrid([],t.left[0].length,1)
+   else delete t.right
+   if(op==='determinant')t.left=resizeGrid(t.left,t.left.length,t.left.length)
+   redraw()
+  })
+  return mode+gridFields(t,'left',t.right?'Left matrix':'Matrix')+(t.right?gridFields(t,'right','Right matrix'):'')
+ }
  function scalarFields(obj,keys,depth=0){
   if(depth>6)return ''
   return keys.map(k=>{
    const v=obj[k],label=Array.isArray(obj)?String(Number(k)+1):k.replace(/([A-Z])/g,' $1')
-   if(v===null||v===undefined)return ''
+   if(v===undefined)return ''
+   if(v===null)return field(obj,k,label,'',0,true)
    if(typeof v==='object')return `<fieldset class="nested"><legend>${esc(label)}</legend>${scalarFields(v,Object.keys(v),depth+1)}</fieldset>`
    if(typeof v==='boolean')return select(label,[['true','Yes'],['false','No']],String(v),s=>obj[k]=s==='true')
    return field(obj,k,label,'',typeof v==='string'&&(v.length>70||v.includes('\n'))?3:0,typeof v==='number')
@@ -168,6 +232,29 @@ function builderPage(id){
   }).join('')}
   ${list.length<12?action('+ Add '+label.toLowerCase(),()=>{list.push('');if(match)t.left.push('');redraw()},'outline-add'):''}</fieldset>`
  }
+ function activityPicker(choose){
+  const box=$('#builder-popup')
+  box.onclose=null
+  box.innerHTML=`<div class="row"><h2>Exercise library</h2><button id="picker-close">Cancel</button></div>
+   <label class="field">Search exercises<input id="picker-search" type="search" placeholder="Try fractions, routes or vocabulary" maxlength="100"></label>
+   <small id="picker-count" role="status"></small><div class="picker-list"></div>`
+  const search=$('#picker-search')
+  const tools=specs.map(s=>({...s,summary:exerciseLabels[s.id]||s.summary,tags:[...s.tags,s.summary]}))
+  function update(){
+   const hits=findTools(search.value,tools).sort((a,b)=>Number(commonTypes.includes(b.id))-Number(commonTypes.includes(a.id)))
+   $('#picker-count').textContent=hits.length?counted(hits.length,'exercise type'):'No results. Try a subject or clear your search.'
+   const list=box.querySelector('.picker-list')
+   list.innerHTML=hits.map((s,i)=>`<button data-hit="${i}"><strong>${esc(s.summary)}</strong><small>${esc(s.example.q)}</small></button>`).join('')
+   for(const btn of list.querySelectorAll('button'))btn.onclick=()=>{
+    const hit=hits[Number(btn.dataset.hit)]
+    box.close()
+    choose(hit.id)
+   }
+  }
+  search.oninput=update
+  $('#picker-close').onclick=()=>box.close()
+  update();box.showModal();search.focus()
+ }
  function taskCard(l,t,i){
   const advanced=!commonTypes.includes(t.type)
   const spec=specs.find(x=>x.id===t.type)
@@ -178,11 +265,14 @@ function builderPage(id){
    redraw('#exercise-'+i)
   }
   return `<section class="practice-card" id="exercise-${i}" tabindex="-1">
-   <div class="row"><h3>Exercise ${i+1}</h3><div class="tools">${arrows(l.tasks,t,'exercise')}${action('Remove',()=>remove(l.tasks,t,'this exercise'),'quiet-btn')}</div></div>
-   ${select('Exercise type',[...commonTypes.map(x=>[x,exerciseLabels[x]]),...specs.filter(s=>!commonTypes.includes(s.id)).map(s=>[s.id,s.summary])],t.type,replace)}
+   <div class="row"><h3>Exercise ${i+1}</h3><div class="tools">${arrows(l.tasks,t,'exercise')}${action('Duplicate',()=>{
+    l.tasks.splice(i+1,0,{...structuredClone(t),id:freshId('exercise',l.tasks)})
+    redraw('#exercise-'+(i+1))
+   },'quiet-btn')}${action('Remove',()=>remove(l.tasks,t,'this exercise'),'quiet-btn')}</div></div>
+   <div class="type-row">${select('Exercise type',[...commonTypes.map(x=>[x,exerciseLabels[x]]),...specs.filter(s=>!commonTypes.includes(s.id)).map(s=>[s.id,s.summary])],t.type,replace)}${action('Browse types',()=>activityPicker(replace))}</div>
    ${advanced?`<details><summary>How to configure this activity</summary><p>${esc(spec?.usage||'')}</p></details>`:''}
    ${field(t,'q','Question',t.type==='cloze'?'Use ___ for the missing word':'What would you like to ask?',2)}
-   ${advanced?scalarFields(t,spec?.fields||[]):t.type==='number'?`<div class="field-grid">${field(t,'answer','Correct answer','Enter a number',0,true)}${field(t,'tolerance','Allowed error','0',0,true)}</div>`:optionFields(t,i)}
+   ${t.type==='math.matrix'?matrixFields(t):advanced?scalarFields(t,spec?.fields||[]):t.type==='number'?`<div class="field-grid">${field(t,'answer','Correct answer','Enter a number',0,true)}${field(t,'tolerance','Allowed error','0',0,true)}</div>`:optionFields(t,i)}
    ${field(t,'why','Explanation','Explain why the answer is correct.',2)}
    <div class="row"><small class="task-state"></small>${action('Try exercise',()=>preview(l,i,true),'quiet-btn')}</div>
   </section>`
@@ -191,6 +281,7 @@ function builderPage(id){
   if(!w)return ''
   const prompt=field(w,'prompt','Lab instructions','',2)
   const help=`<p class="quiet">${esc(labSpecs.find(s=>s.id===w.type)?.usage||'')}</p>`
+  if(w.type==='math.rows')return prompt+gridFields(w,'rows','Augmented matrix',true)
   if(w.type!=='math.plane')return prompt+help+scalarFields(w,Object.keys(w).filter(k=>!['type','version','prompt'].includes(k)))
   const mode=select('Plane activity',[['map','Transform a vector'],['combine','Combine vectors'],['project','Project onto a line']],w.mode,v=>{
    w.mode=v
@@ -199,6 +290,29 @@ function builderPage(id){
    redraw('#lab-options')
   })
   return mode+prompt+help+scalarFields(w,['u','v','start'])
+ }
+ function requirements(l){
+  const lessons=all()
+  if(lessons.length<2)return ''
+  if(state.sequential)return '<p class="quiet">Lessons unlock in outline order. Change this in Course details to choose prerequisites individually.</p>'
+  const blocked=blockedRequirements(lessons,l)
+  const options=lessons.filter(x=>x!==l).flatMap(x=>{
+   const taught=x.teaches??[x.id]
+   return taught.map(skill=>{
+    const locked=blocked.has(skill)||l.assesses?.includes(skill)
+    const index=handlers.push(input=>{
+     const needs=new Set(l.needs??[])
+     if(input.checked)needs.add(skill)
+     else needs.delete(skill)
+     l.needs=[...needs]
+     $('#needs-count').textContent=String(l.needs.length)
+    })
+    return `<label class="check-line"><input type="checkbox" data-bind="${index}" ${l.needs?.includes(skill)?'checked':''} ${locked?'disabled':''}>
+     ${esc(x.title||'Untitled lesson')}${taught.length>1?' · '+esc(skill):''}${locked?(blocked.has(skill)?' (depends on this lesson)':' (assessed here)'):''}</label>`
+   })
+  })
+  return `<details class="requirements"><summary>Prerequisites (<span id="needs-count">${l.needs?.length||0}</span>)</summary>
+    <p class="quiet">Choose what learners must complete first.</p>${options.join('')}</details>`
  }
  function lessonForm(l){
   const u=owner(l)
@@ -222,9 +336,10 @@ function builderPage(id){
    redraw('#lab-options')
   }
   return `<div class="row"><h2 id="work-title" tabindex="-1">Lesson ${all().indexOf(l)+1}</h2>
-   <div class="tools">${arrows(u.lessons,l,'lesson')}${all().length>1?action('Delete lesson',deleteLesson,'quiet-btn'):''}</div></div>
+   <div class="tools">${arrows(u.lessons,l,'lesson')}${action('Duplicate lesson',()=>choose(duplicateLesson(d,l)),'quiet-btn')}${all().length>1?action('Delete lesson',deleteLesson,'quiet-btn'):''}</div></div>
    <div class="field-grid">${field(u,'title','Unit name')}${field(l,'title','Lesson title','Name this lesson')}</div>
    ${field(l,'goal','Learning goal (optional)','What will learners practice?')}
+   ${requirements(l)}
    ${field(l,'body','Reading','Explain the main idea. Leave a blank line between paragraphs.',5)}
    ${field(l,'example','Worked example (optional)','Show the steps or a concrete example.',2)}
    ${(l.sections||[]).map(s=>`<section class="extra-block">${field(s,'title','Section heading')}${field(s,'text','Section reading','',4)}${s.example!==undefined?field(s,'example','Example','',2):''}${action('Remove section',()=>remove(l.sections,s,'this section'),'quiet-btn')}</section>`).join('')}
@@ -237,7 +352,7 @@ function builderPage(id){
     ${labFields(l.widget)}</div>
    <hr><h2>Practice</h2>
    ${l.tasks.map((t,i)=>taskCard(l,t,i)).join('')}
-   <div class="row">${action('+ Add exercise',()=>addTask('choice'))}${action('Preview lesson →',()=>preview(l,0),'primary')}</div>
+   <div class="row"><div class="tools">${action('+ Add exercise',()=>addTask('choice'))}${action('Add from library',()=>activityPicker(addTask),'quiet-btn')}</div>${action('Preview lesson →',()=>preview(l,0),'primary')}</div>
    <hr><div class="row">${action('+ New lesson in this unit',()=>addLesson(u),'outline-add')}${action('Review course',review)}</div>`
  }
  function preview(l,i,single=false){
@@ -279,6 +394,7 @@ function builderPage(id){
   const final=copy?forkCourse(c,c.title.slice(0,105)+' · Revised',new Set([...catalog.map(x=>x.id),...Object.keys(store),...retained.map(x=>x?.id)])):c
   const notes=practiceWarnings(c)
   const box=$('#builder-popup')
+  box.onclose=null
   box.innerHTML=`<div class="row"><h2>Review course</h2><button id="back-editor">Keep editing</button></div>
    <h3>${esc(final.title)}</h3>
    <p>${counted(final.units.length,'unit')} · ${counted(final.lessons.length,'lesson')} · ${counted(final.lessons.reduce((n,l)=>n+l.tasks.length,0),'exercise')}</p>
@@ -319,10 +435,9 @@ function builderPage(id){
    ${authorTabs(true)}
    <div class="builder-top row">
     <div><h1>${l?esc(d.title||'Untitled course'):'Course editor'}</h1><small id="draft-status">${offline?'Storage unavailable · download before leaving':snapshot?'Draft saved on this device':'Changes save on this device'}</small></div>
-    <div class="tools">
-     ${action(old?'Reset draft':'Start over',()=>{
-      if(confirm('Discard this working draft? Saved courses are unaffected.')){forget();builderPage(id)}
-     },'quiet-btn')}
+    <div class="tools edit-tools">
+     ${action('Undo',()=>travel('undo'),'','id="undo" '+(history.canUndo?'':'disabled'))}
+     ${action('Redo',()=>travel('redo'),'','id="redo" '+(history.canRedo?'':'disabled'))}
      ${action('Preview',()=>preview(l||all()[0],0))}
      ${action('Review &amp; save',review,'primary')}
     </div>
@@ -350,7 +465,9 @@ function builderPage(id){
   root.querySelectorAll('[data-bind]').forEach(el=>el.oninput=()=>{
    handlers[el.dataset.bind](el)
    $('#builder-error').textContent=''
-   checkTasks();persistDraft()
+   root.querySelectorAll('.issue').forEach(n=>n.classList.remove('issue'))
+   root.querySelectorAll('[aria-invalid=true]').forEach(n=>{n.removeAttribute('aria-invalid');n.removeAttribute('aria-describedby')})
+   checkTasks();persistDraft(el.matches('input[type=text],input[type=number],textarea')?el:undefined)
   })
   root.querySelectorAll('[data-pick]').forEach(el=>el.onchange=()=>{
    handlers[el.dataset.pick](el)

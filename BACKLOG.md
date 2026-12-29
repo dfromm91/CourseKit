@@ -245,9 +245,9 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [ ] Extend 1.1 with structured controls for nested plugin fields and pinned module overrides.
 
 ### Study
-- [ ] 2.1 Schedule offline reviews from first attempts, test due dates with a fixed clock.
-- [ ] 2.2 Add a collapsible Unicode scratchpad with per-lesson persistence and clear.
-- [ ] 2.3 Round-trip lesson Markdown notes in versioned progress backups, including old saves.
+- [x] 2.1 Schedule offline reviews from first attempts, test due dates with a fixed clock.
+- [x] 2.2 Add a collapsible Unicode scratchpad with per-lesson persistence and clear.
+- [x] 2.3 Round-trip lesson Markdown notes in versioned progress backups, including old saves.
 
 ### Sharing
 - [ ] 3.1 Round-trip a compressed mini-course fragment, warn above 8 KB and bound decompression.
@@ -271,4 +271,12 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [x] Start from a blank course on a dedicated page. Configure a cover, theme and optional sequential progression. Build, reorder and preview lessons without an import.
 - [x] Use the installed activity catalog and labs, save a browser draft and export a validated course. See tests/builder.test.js.
 - [x] Exercise the offline flow at 360 and 1280 px, including reload, preview grading, JSON export and a separate edition after changing a key. See tests/builder_browser.py.
-- [ ] Support resizing arbitrary nested plugin structures and editing custom prerequisite graphs in the visual editor.
+- [ ] Support resizing remaining nested plugin structures beyond matrix activities and row reduction.
+
+## Alpha 11 · Editor and study review
+
+- [x] Keep changes reversible, duplicate lessons and exercises, and focus the exercise that blocked a save. See tests/builder.test.js and tests/review_browser.py.
+- [x] Support per-lesson prerequisites and disable cyclic choices. Resize matrix products and preserve augmented constants.
+- [x] Search the exercise library, inspect example questions and preview every installed advanced starter at 360 px. See tests/gallery_browser.py.
+- [x] Exercise stories 2.1–2.3 with fixed-time tests, clean-browser restore and shared-file privacy checks. See tests/study.test.js and tests/review_browser.py.
+- [ ] Conduct an observed review with first-time authors and returning learners. Use docs/usability-alpha11.md and record findings separately from simulated checks.

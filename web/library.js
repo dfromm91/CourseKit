@@ -70,7 +70,7 @@ function library(){
  const working=entries.filter(x=>x.st.started&&x.st.next)
  const active=working.find(x=>x.c.id===bookmark.course)||working[0]
  const count=catalog.reduce((n,c)=>n+c.lessons.length,0)
- main.innerHTML=`${catalogHero(active)}
+ main.innerHTML=`${catalogHero(active)}${dailyPanel()}
  <section class="catalog-section" aria-labelledby="catalog-title">
   <div class="row catalog-title">
    <div><h2 id="catalog-title" tabindex="-1">Course library</h2>

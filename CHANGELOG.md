@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.11
+
+- Search and duplicate exercises, undo edits, choose prerequisites and resize matrix grids.
+- Review the exact exercises due today and prioritize missed first attempts.
+- Write lesson notes and scratch work. Version 2 progress backups include notes and support importing earlier backups.
+- Run the offline browser review with `npm run review:ui`.
+
 ## 0.1.0-alpha.10
 
 - Create opens a dedicated visual editor with an outline, local drafts, graded previews and JSON export.

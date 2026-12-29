@@ -3,6 +3,7 @@ Requires Python Playwright and a local Chromium installation. Uses a fresh,
 offline context and only the locally built fixture. No accounts or network.
 """
 import json
+import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -11,7 +12,7 @@ from playwright.sync_api import sync_playwright, expect
 course = json.loads(Path("dist/academy.coursekit").read_text())
 url = Path("dist/index.html").resolve().as_uri()
 with sync_playwright() as pw, TemporaryDirectory() as tmp:
-    browser = pw.chromium.launch(executable_path=None if Path(pw.chromium.executable_path).exists() else shutil.which('chromium'))
+    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or (None if Path(pw.chromium.executable_path).exists() else shutil.which('chromium')))
     page = browser.new_page(offline=True, viewport={"width": 390, "height": 844})
     page.set_default_timeout(4500)
     errors = []
@@ -23,7 +24,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     fits()
     page.locator('a[href="#course/academy"]').click()
     fits()
-    page.get_by_text('Read any lesson').click()
+    page.get_by_role('link',name='Read any lesson',exact=True).click()
     page.locator('#jump').select_option("publish")
     expect(page.locator("h1")).to_have_text(course["lessons"][-1]["title"])
     assert page.locator("#exercise").count() == 0
@@ -80,9 +81,9 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             expect(page.locator("#points")).to_contain_text(str(completed*10)+" XP")
             fits()
             if j+1 < len(lesson["tasks"]):
-                page.locator('.actions button').last.click()
+                page.get_by_role('button',name='Continue →',exact=True).click()
             elif i+1 < len(course['lessons']):
-                page.locator('.actions .primary').click()
+                page.get_by_role('link',name='Next lesson').click()
     expect(page.locator(".feedback")).to_contain_text("Course complete")
     with page.expect_download() as download:
         page.get_by_role('button',name='Download my-trays.coursekit').click()

@@ -1,6 +1,6 @@
 # CourseKit AI authoring entrypoint
 
-Release 0.1.0-alpha.10 · course format 1 · catalog format 1
+Release 0.1.0-alpha.11 · course format 1 · catalog format 1
 
 Start with the compact [capability index](catalog/index.json). Follow the index links for relevant specifications, such as [math.matrix](catalog/specs/math.matrix.json) (each contains exact fields, constraints, an example and plugin conformance cases). Discover [interactive lesson widgets](catalog/widgets.json), [reusable modules](catalog/modules.json), [course competencies](catalog/courses.json), and [themes](catalog/themes.json). Use the version in the catalog matching the intended player. Existing packages pin actual capability versions. Do not assume tools missing from the index exist. If browsing is unavailable, use the self-contained instructions below. The player is the authority on validation, not this guide. The hosted mirror is https://coursekit.onrender.com/AI.md; repository https://github.com/dfromm91/CourseKit/blob/main/AI.md.
 
