@@ -1,4 +1,6 @@
-# Alpha 0.1.0-alpha.12
+# Alpha 0.1.0-alpha.13
+
+[CourseKit Academy](academy.md) now opens with an 11-lesson workshop. The full course has 36 lessons and 76 activities. The offline browser walkthrough covers the two labs, Python, the downloadable project and reimport. The original developer lessons retain their IDs.
 
 The [offline Python exercise](python.md) uses a bounded integer interpreter. The visual editor groups specialist activities by subject. Browser tests covered cancellation, adding a test, reload, loop limits and progress at 360 and 1280 pixels.
 
@@ -6,23 +8,23 @@ The [offline Python exercise](python.md) uses a bounded integer interpreter. The
 
 Daily review schedules individual exercises. Personal notes stay in local storage and travel in version 2 progress backups. Earlier progress files still load. Scratch work is scoped to a tab and lesson. No notes or scratch data are included in shared course packages.
 
-The public library contains six courses with 153 lessons and four reusable modules. Ten built-ins and twenty-one [activity plugins](../plugins/enabled.json) provide 31 graded activity types. Two [lesson widgets](widgets.md) let authors add ungraded exploration. The [standalone player](../demo/CourseKit.html) contains the same catalog and reading font as the site.
+The public library contains three courses with 135 lessons and four reusable modules. Ten built-ins and twenty-one [activity plugins](../plugins/enabled.json) provide 31 graded activity types. Two [lesson widgets](widgets.md) let authors add ungraded exploration. The [standalone player](../demo/CourseKit.html) contains the same catalog and reading font as the site.
 
 [Linear Algebra](https://coursekit.onrender.com/#course/linear-algebra) adds 37 lessons. Personal copies support scoped lesson edits with preview and separate progress. Static builds isolate public courses from earlier local drafts. See the [release notes](../CHANGELOG.md).
 
-[Toolbox](https://coursekit.onrender.com/#course/toolbox) now includes scale placement, a shear and a ticket system. Studio can search all installed tools, include a compact directory or provide all examples without browsing. Imported course updates require confirmation and preservation of existing tasks. Debug mode is tab scoped and gives no credit.
+The [public selection](../tools/published.js) includes Academy, Discrete Mathematics and Linear Algebra. ArmQuest, Plant Powered and Toolbox can still be built by explicit file path. Personal imports remain in the learner’s library. Studio can search all installed tools, include a compact directory or provide all examples without browsing. Imported course updates require confirmation and preservation of existing tasks. Debug mode is tab scoped and gives no credit.
 
 Verification used Node 24 with 82 passing tests, plugin conformance, clean builds, catalog checks and an offline Chromium walkthrough. [Review findings and the repeatable test plan](usability-alpha11.md) distinguish browser checks from independent user research. Physical phone keyboards, screen readers, learning outcomes and token savings still need evaluation.
 
 [Backlog](../BACKLOG.md) · [Plugin roadmap](plugin-roadmap.md) · [Prior simulated author audit](usability-audit-alpha6.md)
 
-## Live Alpha 7 checks
+## Historical checks for Alpha 7
 
 Render deployed [90254cc](https://github.com/dfromm91/CourseKit/commit/90254cc4c5a67e17aaca2200c2256562ca750df6). The public home page, offline player, Toolbox package, catalog index, widget specifications, matrix specification, AI guide and full authoring kit matched the local build byte for byte. The version endpoint reported 0.1.0-alpha.7.
 
 A desktop Chrome walkthrough verified the following on the public site.
 
-- In [the vector lab](https://coursekit.onrender.com/#guide/toolbox/matrix-lab) one arrow-key step changed the input from (1, 2) to (1, 1.5) and the image from (5, 2) to (4, 1.5). The matrix exercise accepted the column (0, −1). The activity picker opened the transpose question without completing the previous sequence.
+- In [the vector lab](../courses/toolbox.json) one arrow-key step changed the input from (1, 2) to (1, 1.5) and the image from (5, 2) to (4, 1.5). The matrix exercise accepted the column (0, −1). The activity picker opened the transpose question without completing the previous sequence.
 - The ticket lab reduced the second augmented row to (0, −3, −15). On the number line, typing 1.40 and pressing Right produced 1.41 and passed the square-root check. XP stayed at zero throughout debug mode. Exiting removed the debug banner.
 - In [Studio](https://coursekit.onrender.com/#create), searching for “projection widget” narrowed 32 tools to math.plane. With the topic “Linear algebra” and default learner settings, the custom request with this single example used 7,399 characters. Including every example used 20,845 characters. These are prompt character counts only.
 

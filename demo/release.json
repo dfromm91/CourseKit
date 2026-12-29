@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-alpha.12",
+  "release": "0.1.0-alpha.13",
   "plugins": {
     "author.course": {
       "version": 1,
@@ -104,11 +104,12 @@
   },
   "courses": {
     "academy": {
-      "version": 3,
+      "version": 4,
       "lock": {
         "author.course": 1,
         "choice": 1,
         "cloze": 1,
+        "code.python": 1,
         "data.contract": 1,
         "match": 1,
         "math.fraction": 1,
@@ -116,18 +117,13 @@
         "multi": 1,
         "number": 1,
         "order": 1,
+        "scale.place": 1,
         "sets.intersection": 1,
-        "text": 1
+        "text": 1,
+        "widget:math.plane": 1,
+        "widget:math.rows": 1
       },
-      "sha256": "901e9640c888009a68c3bcab176442010d93c98249e07a3b4e88c211d0b8b8e4"
-    },
-    "armquest": {
-      "version": 2,
-      "lock": {
-        "arm.words": 1,
-        "number": 1
-      },
-      "sha256": "bbc2cf85cdacb4796425d7b994e1aad54390513fc9b7804d3b5284549c64c95b"
+      "sha256": "419b1e3099006ff915be4b2c26056b7a4bb98b25da9094b5c61b36d9080442e1"
     },
     "discrete": {
       "version": 3,
@@ -162,17 +158,6 @@
       },
       "sha256": "eaaf5e51f34483b35bd51924271f3d5f386d3c21a4b1c53d1f3ef3b87dd52f8f"
     },
-    "plant": {
-      "version": 2,
-      "lock": {
-        "choice": 1,
-        "math.fraction": 1,
-        "math.scale": 1,
-        "number": 1,
-        "plan.basket": 1
-      },
-      "sha256": "8175ea5b396fbb6b22ef1a25812d78b6d006a12fea64b3cbbb07d17d588ee7c4"
-    },
     "plugin-lab": {
       "version": 1,
       "lock": {
@@ -180,31 +165,7 @@
         "sets.intersection": 1
       },
       "sha256": "cd61ce11dddc8417486cc0cc2287ccfcd2870c234e34af8f9c3ec5d53e06df7a"
-    },
-    "toolbox": {
-      "version": 4,
-      "lock": {
-        "choice": 1,
-        "classify.groups": 1,
-        "code.python": 1,
-        "data.aggregate": 1,
-        "data.table": 1,
-        "graph.route": 1,
-        "math.matrix": 1,
-        "math.operation": 1,
-        "math.polynomial": 1,
-        "math.quantity": 1,
-        "math.range": 1,
-        "number": 1,
-        "plan.constraints": 1,
-        "process.trace": 1,
-        "scale.place": 1,
-        "sequence.dependencies": 1,
-        "widget:math.plane": 1,
-        "widget:math.rows": 1
-      },
-      "sha256": "89b85a6d1f94a0507a2eeb3aa14dbb3a7f29f46bb136b3f05ff71d8bf2094831"
     }
   },
-  "player": "66a91217f00b26274bb9f0f56ba297b285cedc21cdd6738247a1da5440b01d5f"
+  "player": "523c80a0021b33ec72608be79e83c8fa0ddbf6c0936a917b3866bcb2a14dd0af"
 }

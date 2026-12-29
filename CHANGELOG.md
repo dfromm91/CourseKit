@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.13
+
+- Open CourseKit Academy with a hands-on authoring workshop. The updated course includes 36 lessons, 76 activities and a tested mini-course export.
+- Teach Python test design, visual labs, optional AI drafting, course customization, notes and daily review.
+- Publish only Academy, Discrete Mathematics and Linear Algebra in the default player and catalog. Keep the other course sources available for individual builds.
+
 ## 0.1.0-alpha.12
 
 - Group specialist exercises by subject and keep basic formats in the quick menu.

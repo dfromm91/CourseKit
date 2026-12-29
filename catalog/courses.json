@@ -1,21 +1,22 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.12",
+  "release": "0.1.0-alpha.13",
   "courses": [
     {
       "id": "academy",
-      "version": 3,
+      "version": 4,
       "title": "CourseKit Academy",
       "category": "Authoring",
       "level": "Beginner",
-      "description": "Trace a lesson from JSON to the player. Repair interface bugs and build a course you can share.",
-      "minutes": 135,
-      "lessonCount": 26,
+      "description": "Build your first lesson, test a Python exercise and share a playable course. Then see how the editor, plugins and player work together.",
+      "minutes": 195,
+      "lessonCount": 36,
       "capabilities": {
         "author.course": 1,
         "choice": 1,
         "cloze": 1,
+        "code.python": 1,
         "data.contract": 1,
         "match": 1,
         "math.fraction": 1,
@@ -23,11 +24,24 @@
         "multi": 1,
         "number": 1,
         "order": 1,
+        "scale.place": 1,
         "sets.intersection": 1,
-        "text": 1
+        "text": 1,
+        "widget:math.plane": 1,
+        "widget:math.rows": 1
       },
       "competencies": [
         "goal",
+        "visual",
+        "ai-draft",
+        "place",
+        "matrix-lab",
+        "row-lab",
+        "python",
+        "path",
+        "customize",
+        "daily",
+        "handoff",
         "identity",
         "choices",
         "boundary",
@@ -55,29 +69,6 @@
         "publish"
       ],
       "package": "../academy.coursekit"
-    },
-    {
-      "id": "armquest",
-      "version": 2,
-      "title": "ArmQuest",
-      "category": "Programming",
-      "level": "Beginner",
-      "description": "Trace tiny ARM64 programs and solve challenges in a register lab.",
-      "minutes": 24,
-      "lessonCount": 6,
-      "capabilities": {
-        "arm.words": 1,
-        "number": 1
-      },
-      "competencies": [
-        "mov",
-        "add",
-        "sub",
-        "double",
-        "memory",
-        "final"
-      ],
-      "package": "../armquest.coursekit"
     },
     {
       "id": "discrete",
@@ -228,81 +219,6 @@
         "capstone"
       ],
       "package": "../linear-algebra.coursekit"
-    },
-    {
-      "id": "plant",
-      "version": 2,
-      "title": "Plant Powered",
-      "category": "Everyday skills",
-      "level": "Beginner",
-      "description": "Read food labels, budget a vegan basket and plan a week of lunches.",
-      "minutes": 32,
-      "lessonCount": 8,
-      "capabilities": {
-        "choice": 1,
-        "math.fraction": 1,
-        "math.scale": 1,
-        "number": 1,
-        "plan.basket": 1
-      },
-      "competencies": [
-        "groups",
-        "labels",
-        "b",
-        "variety",
-        "scale",
-        "texture",
-        "basket",
-        "final"
-      ],
-      "package": "../plant.coursekit"
-    },
-    {
-      "id": "toolbox",
-      "version": 4,
-      "title": "CourseKit Toolbox",
-      "category": "Learning",
-      "level": "Beginner",
-      "description": "Try interactive tools for visual math, data analysis, planning and problem solving.",
-      "minutes": 65,
-      "lessonCount": 14,
-      "capabilities": {
-        "choice": 1,
-        "classify.groups": 1,
-        "code.python": 1,
-        "data.aggregate": 1,
-        "data.table": 1,
-        "graph.route": 1,
-        "math.matrix": 1,
-        "math.operation": 1,
-        "math.polynomial": 1,
-        "math.quantity": 1,
-        "math.range": 1,
-        "number": 1,
-        "plan.constraints": 1,
-        "process.trace": 1,
-        "scale.place": 1,
-        "sequence.dependencies": 1,
-        "widget:math.plane": 1,
-        "widget:math.rows": 1
-      },
-      "competencies": [
-        "units",
-        "bounds",
-        "polynomial",
-        "arithmetic",
-        "read-data",
-        "classify",
-        "dependencies",
-        "trace",
-        "plan-resources",
-        "routes",
-        "place",
-        "matrix-lab",
-        "row-lab",
-        "python"
-      ],
-      "package": "../toolbox.coursekit"
     }
   ]
 }

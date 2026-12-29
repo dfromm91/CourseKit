@@ -75,7 +75,7 @@ The compiler records the exact activity versions it used. An older player reject
 
 ## Discover and demonstrate capabilities
 
-Run npm run catalog:refresh to regenerate [AI.md](../AI.md) and [catalog/index.json](../catalog/index.json) plus individual specifications, module and course indexes. Use npm run catalog:check to detect drift. Studio recommends a small subset or lets authors choose exact tools. The same example is used for author discovery and plugin conformance. Try [Toolbox](https://coursekit.onrender.com/#course/toolbox) for graded exercises and visual labs. Use a narrowly scoped spec rather than asking an AI to read all plugin code.
+Run npm run catalog:refresh to regenerate [AI.md](../AI.md) and [catalog/index.json](../catalog/index.json) plus individual specifications, module and course indexes. Use npm run catalog:check to detect drift. Studio recommends a small subset or lets authors choose exact tools. The same example is used for author discovery and plugin conformance. Try [CourseKit Academy](https://coursekit.onrender.com/#course/academy) for graded exercises and visual labs. Use a narrowly scoped spec rather than asking an AI to read all plugin code.
 
 ## Interactive lesson widgets
 

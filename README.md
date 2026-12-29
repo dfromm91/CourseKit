@@ -4,9 +4,11 @@
 
 [Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#editor) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
-## What you can try in Alpha 12
+## What you can try in Alpha 13
 
-**[Run a Python exercise](https://coursekit.onrender.com/#course/toolbox/python).** Fix a staircase counting bug, experiment with inputs and run five tests offline. The [integer subset](docs/python.md) supports loops and branches. Authors can choose **Programming** in the exercise menu and edit starter code, a reference solution and tests in the form. Seven common exercise types remain directly available. Specialist activities are grouped by subject.
+**[Build your first lesson in CourseKit Academy](https://coursekit.onrender.com/#course/academy).** Start in the visual editor, turn one packing problem into several kinds of practice, then check the feedback and share the result. Follow the developer lessons to see how a course becomes a playable file.
+
+**[Run a Python exercise](https://coursekit.onrender.com/#course/academy/python).** Find out why a function that counts two trays correctly fails four other tests, experiment with inputs and run five tests offline. The [integer subset](docs/python.md) supports loops and branches. Authors can choose **Programming** in the exercise menu and edit starter code, a reference solution and tests in the form. Seven common exercise types remain directly available. Specialist activities are grouped by subject.
 
 **Study over several days.** [Daily review](https://coursekit.onrender.com/#practice) opens individual exercises, with missed first attempts prioritized among due items. Open the scratchpad for temporary work or keep lesson notes in your progress backup. Course downloads exclude both.
 
@@ -16,14 +18,14 @@ Open the [visual course editor](https://coursekit.onrender.com/#editor) to start
 
 Drafts stay in this browser. You can work offline without an AI account. For AI requests, source splitting or existing files, choose [AI & import](https://coursekit.onrender.com/#create). [Read the Studio walkthrough](docs/studio.md).
 
-The [public player](https://coursekit.onrender.com) includes six courses with 153 lessons, 31 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
+The [public player](https://coursekit.onrender.com) includes three courses with 135 lessons, 31 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
 
 | Try it | What to look for |
 | --- | --- |
 | [Study Linear Algebra](https://coursekit.onrender.com/#course/linear-algebra) | Work through 37 lessons, 153 graded exercises and 35 interactive labs. |
-| [Transform a point](https://coursekit.onrender.com/#guide/toolbox/matrix-lab) | Move the input vector. Watch the unit square and circle change, then compute the image in a matrix grid. |
-| [Solve a system](https://coursekit.onrender.com/#guide/toolbox/row-lab) | Step through exact row operations, go back a step and check two ticket prices. |
-| [Place a value](https://coursekit.onrender.com/#guide/toolbox/place) | Estimate a square root or place an anniversary on a timeline with the slider or numeric input. |
+| [Explore a matrix](https://coursekit.onrender.com/#guide/academy/matrix-lab) | Change a pair of tray counts and interpret the transformed quantities. |
+| [Solve a system](https://coursekit.onrender.com/#guide/academy/row-lab) | Step through row operations to recover the two tray counts. |
+| [Place a value](https://coursekit.onrender.com/#course/academy/place) | Find the number of tiles in three trays using a slider or numeric input. |
 | [Build a course](https://coursekit.onrender.com/#create) | Search for a tool, copy a tailored request, then drop in the JSON your AI returns. You can also write the file by hand. |
 
 ## Make a course your own
@@ -120,7 +122,7 @@ A register exercise should accept different programs that compute the same resul
 
 The expanded Discrete Mathematics course adds [logic.table](plugins/logic.table.js), [math.congruence](plugins/math.congruence.js) and [graph.select](plugins/graph.select.js). Their reusable models generate truth tables from Boolean expressions, accept any valid integer witness and grade graph selections against structural constraints.
 
-**Explore the toolbox.** [Fourteen short lessons](https://coursekit.onrender.com/#course/toolbox) cover quantities, polynomials, classification, tables, constraints, routes, matrices and scales. Ten built-in activities and twenty-one independently registered activity plugins share the [generated catalog](catalog/index.json). Two ungraded widgets use a [separate manifest](plugins/widgets.json).
+**Explore the tools.** [Academy’s opening workshop](https://coursekit.onrender.com/#course/academy) uses 11 lessons to show which learner mistakes different exercise types can reveal. Ten built-in activities and twenty-one independently registered activity plugins share the [generated catalog](catalog/index.json). Two ungraded widgets use a [separate manifest](plugins/widgets.json).
 
 Developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
 
@@ -142,7 +144,7 @@ The longer-term test is whether learners can solve an unfamiliar problem a week 
 
 We want authors to be able to publish a course to a shared catalog, maintain their own collection, or hand someone a single file. A community catalog could make high-quality material easier to find, especially for subjects too specialized to sustain a commercial platform.
 
-The current public catalog includes five subject pilots plus the 14-lesson CourseKit Toolbox. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
+The current public catalog includes CourseKit Academy, Discrete Mathematics and Linear Algebra. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
 
 ## How we will measure success
 
@@ -162,15 +164,13 @@ The [backlog](BACKLOG.md) tracks individual acceptance checks and the [project s
 
 ## Play
 
-Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) and open the saved file in a modern browser. All six courses run offline with no account, subscription or API key. External reading links need a connection. Start with **Discrete Mathematics → View course → Start course** for a proof-oriented course, or **CourseKit Academy** to learn the framework.
+Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) and open the saved file in a modern browser. All three courses run offline with no account, subscription or API key. External reading links need a connection. Start with **Discrete Mathematics → View course → Start course** for a proof-oriented course, or **CourseKit Academy** to learn the framework.
 
 | Course | Lessons | Try this |
 | --- | ---: | --- |
-| [CourseKit Academy](docs/academy.md) | 26 | Trace the compiler, player and plugins, then ship your own mini-course |
-| ArmQuest | 6 | Write a short program for a four-register teaching model |
+| [CourseKit Academy](docs/academy.md) | 36 | Build a lesson, test a Python exercise and ship your own mini-course |
 | [Discrete Mathematics](docs/discrete.md) | 62 | Work through proofs, number theory, counting, probability, recurrence analysis and graph construction |
-| Plant Powered | 8 | Assemble a grocery basket within a budget using mock prices |
-| [CourseKit Toolbox](courses/toolbox.json) | 13 | Experiment with interactive exercises and visual labs |
+| [Linear Algebra](courses/linear-algebra.json) | 37 | Explore transformations, solve systems and test your reasoning in 35 visual labs |
 
 **Explore the interfaces.** Choose **Read any lesson** and jump to the workshop, **Studio · Ship your own mini-course**. Choose **Try without credit** to experiment before completing the prerequisites. Repair the key, run both test cases, download the resulting package and import it back into your library. The [Academy field guide](docs/academy.md) links each unit to its implementation.
 
@@ -207,7 +207,9 @@ node tools/ck.js check demo.json
 node tools/ck.js build demo.json
 ```
 
-Edit demo.json between creation and validation. The last command builds just that course. Import `dist/stacks.coursekit` into the library player or put the author JSON in `courses/` and run `npm run build` for a combined library. Use `node tools/ck.js inspect demo.json` to inspect expanded data.
+Edit demo.json between creation and validation. The last command builds just that course. Import `dist/stacks.coursekit` into the library player to study it privately.
+
+The [public selection](tools/published.js) drives the default build, site and course index. To include a course in a combined build, put its JSON under `courses/`, add the matching ID to `publicIds` and rebuild the catalog and player. ArmQuest, Plant Powered and Toolbox remain [source examples](courses/). For a standalone copy of a single example, run `node tools/ck.js build courses/toolbox.json`. Use `node tools/ck.js inspect demo.json` to inspect expanded data.
 
 For AI-assisted authoring give an agent the [builder instructions](skills/course-builder/SKILL.md). Try “Build one unit about ratios using the equal-groups lesson. Add one new assessment. Validate it and report any missing evidence.” The player itself never needs a model.
 

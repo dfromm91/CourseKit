@@ -27,7 +27,7 @@ Place this field beside the lesson's body and tasks. The example uses the two **
 | `math.plane` in `project` mode | Nonzero direction `u` and input `start`, omit `v` | Which input changes leave the projection fixed? |
 | `math.rows` | Augmented `rows` such as `[[1,2,5],[3,4,11]]` | Which operation will clear the next entry? |
 
-Plane values are pairs from −5 to 5 in half steps. Matrix coefficients additionally allow thousandths. Axes rescale together. A row lab accepts 1–3 equations with 1–3 variables and an appended constant column. Entries are integers from −30 to 30. Reduction uses exact fractions and stops after the coefficient columns, including for inconsistent systems. Try [the shear](https://coursekit.onrender.com/#guide/toolbox/matrix-lab) and [the ticket system](https://coursekit.onrender.com/#guide/toolbox/row-lab).
+Plane values are pairs from −5 to 5 in half steps. Matrix coefficients additionally allow thousandths. Axes rescale together. A row lab accepts 1–3 equations with 1–3 variables and an appended constant column. Entries are integers from −30 to 30. Reduction uses exact fractions and stops after the coefficient columns, including for inconsistent systems. Try [the tray transformation](https://coursekit.onrender.com/#guide/academy/matrix-lab) and [the tray system](https://coursekit.onrender.com/#guide/academy/row-lab).
 
 ## Register a custom interaction
 

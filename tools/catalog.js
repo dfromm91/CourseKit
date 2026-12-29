@@ -1,3 +1,4 @@
+import {publicInputs,verifySelection} from './published.js'
 import {widgetSpecs} from '../src/widgets.js'
 // Generate AI-facing docs from the same trusted registry as the player.
 import './plugins.js'
@@ -12,9 +13,7 @@ const list=dir=>readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>re
 export const mods=new Map(list('modules').map(m=>[m.id+'@'+m.v,m]))
 const specs=capabilitySpecs()
 export function publicCourses(){
- const courses=list('courses').map(s=>compile(s,mods))
- if(new Set(courses.map(c=>c.id)).size!==courses.length)throw Error('Duplicate public course ID')
- return courses
+ return verifySelection(publicInputs.map(path=>compile(read(path),mods)))
 }
 const header={catalogFormat:CATALOG_FORMAT,courseFormat:1,release}
 const json=o=>JSON.stringify(o,null,2)+'\n'

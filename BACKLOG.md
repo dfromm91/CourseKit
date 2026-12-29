@@ -2,6 +2,12 @@
 
 Checked items must have evidence in this repository. Open items include partially implemented work. Dependencies after each epic are starting points. Each line describes the acceptance check.
 
+## Alpha 13 • Academy and the public library
+
+- [x] Publish only Academy, Discrete Mathematics and Linear Algebra. Check the index, packages and removal of unlisted outputs after an explicit local build (tests/site.test.js).
+- [x] Teach visual authoring, optional AI drafting, labs, Python, revisions, sharing and review with a single example. Retain the developer route (courses/academy.json, docs/academy.md).
+- [x] Complete all 76 activities offline, export the mini-course, import it and check both outcomes in Chromium (tests/academy_browser.py). Verify the 360 and 1280 pixel coding flows (tests/code_browser.py).
+
 ## A • Foundations — start here
 - [x] A01 Audit ArmQuest at a pinned revision and identify what changes (docs/architecture.md).
 - [x] A02 Document stack, cost assumptions, risks and alternatives (docs/architecture.md).

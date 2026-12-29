@@ -1,19 +1,28 @@
 # CourseKit Academy · field guide
 
-Academy follows a two-tray packing question from a source passage to the learner’s saved review. You can inspect an interface by looking at the data the sender creates, the checks the receiver makes and what survives the handoff.
+The [36-lesson course](https://coursekit.onrender.com/#course/academy) follows one packing question from a source passage to the learner’s saved review. You can inspect an interface by looking at the data the sender creates, the checks the receiver makes and what survives the handoff.
 
 Choose **Read any lesson** from a course page to browse explanations. Locked lessons offer **Try without credit**. The preview runs the same grader without storing attempts, XP or review dates. Return to the learning path for tracked practice.
+
+## Pick a starting point
+
+**Build a lesson.** Start with [the visual editor walkthrough](https://coursekit.onrender.com/#guide/academy/visual). Keep the [editor](https://coursekit.onrender.com/#editor) in another tab. Use the same two trays in the reading and the first question. Test an incorrect answer as well as a correct one. You can finish the workshop without AI. The optional prompt exercise covers source selection, review and targeted repair.
+
+**Try a lab.** Open [the Python exercise](https://coursekit.onrender.com/#course/academy/python) and run the starter with two trays. Try zero next. Which test distinguishes a correct counting rule from a lucky answer? Compare that with [placing a value](https://coursekit.onrender.com/#course/academy/place) and [exploring a matrix](https://coursekit.onrender.com/#guide/academy/matrix-lab). Decide which mistake each activity exposes.
+
+**Work on CourseKit.** Start at [the first developer lesson](https://coursekit.onrender.com/#guide/academy/identity) to trace each handoff. Finish by exporting and reimporting a mini-course that passes both a positive and a negative test.
 
 ## Follow a single question
 
 | Unit | What you do | Inspect the implementation |
 | --- | --- | --- |
-| 1 · Follow one question | Predict the control’s response and repair a choice key | [Input readers](../web/views.js), [packing fixture](../examples/packing.json) |
-| 2 · Compile a reusable lesson | Expand a template, resolve a module, trace prerequisites and repair a dependency lock | [Course compiler](../src/model.js), [equal groups](../modules/groups.json) |
-| 3 · Source material and AI authoring | Audit claims, update one unit and account for a repair request | [Source indexing](../tools/source.js), [scoped edits](../tools/author.js) |
-| 4 · Build and test an extension | Follow plugin installation, dispatch and partial credit through two working validators | [Plugin loader](../tools/plugins.js), [runtime registration](../src/plugins.js), [grader](../src/activities.js) |
-| 5 · Trace the player and its state | Follow an attempt into a review date, then move progress between devices | [Player](../web/app.js), [state transitions](../src/model.js) |
-| 6 · Debug and publish | Diagnose a build, prove a wrong key can compile and export a tested course | [Project plugin](../plugins/author.course.js), [rebuild checks](../tools/release.js) |
+| 1 · Build your first course | Choose an activity, preview a fix, revise one lesson and share a working course | [Visual editor](../web/builder.js), [Python lab](python.md), [widgets](widgets.md) |
+| 2 · Follow one question | Predict the control’s response and repair a choice key | [Input readers](../web/views.js), [packing fixture](../examples/packing.json) |
+| 3 · Compile a reusable lesson | Expand a template, resolve a module, trace prerequisites and repair a dependency lock | [Course compiler](../src/model.js), [equal groups](../modules/groups.json) |
+| 4 · Source material and AI authoring | Audit claims, update one unit and account for a repair request | [Source indexing](../tools/source.js), [scoped edits](../tools/author.js) |
+| 5 · Build and test an extension | Follow plugin installation, dispatch and partial credit through two working validators | [Plugin loader](../tools/plugins.js), [runtime registration](../src/plugins.js), [grader](../src/activities.js) |
+| 6 · Trace the player and its state | Follow an attempt into a review date, then move progress between devices | [Player](../web/app.js), [state transitions](../src/model.js) |
+| 7 · Debug and publish | Diagnose a build, prove a wrong key can compile and export a tested course | [Project plugin](../plugins/author.course.js), [rebuild checks](../tools/release.js) |
 
 ## Reproduce the handoffs locally
 
@@ -67,6 +76,6 @@ Any trusted plugin may provide an artifact(task, response) hook that returns one
 
 ## Verification
 
-`npm test` exercises all 56 Academy activities through the built player with simulated DOM controls. It checks no-credit preview, progression, downloaded bytes, reimport and both grades in the new course. `npm run release:check` compares a clean rebuild to the tracked player.
+`npm test` exercises all 76 Academy activities through the built player with simulated DOM controls. It checks no-credit preview, progression, downloaded bytes, reimport and both grades in the new course. `npm run release:check` compares a clean rebuild to the tracked player.
 
 For an optional real browser check run `npm run build` and then `python3 tests/academy_browser.py` with Python Playwright and Chromium installed. The script operates on the generated local catalog, with networking disabled. It checks narrow and wide viewports, a reload, answers, download and reimport. It requires a browser binary in addition to the Python package.

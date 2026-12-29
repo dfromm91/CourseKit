@@ -1,6 +1,6 @@
 # Python practice
 
-[Try the staircase exercise](https://coursekit.onrender.com/#course/toolbox/python). Change the code, choose an integer input, then use **Run** to see printed values and the return value. **Run tests** compares results with all the visible cases. Only **Check answer** records an attempt during graded practice. The editor supports automatic indentation on Enter, an Indent button and Ctrl/Command + Enter to run.
+[Try the tile-counting exercise](https://coursekit.onrender.com/#course/academy/python). Change the code, choose an integer input, then use **Run** to see printed values and the return value. **Run tests** compares results with all the visible cases. Only **Check answer** records an attempt during graded practice. The editor supports automatic indentation on Enter, an Indent button and Ctrl/Command + Enter to run.
 
 ## Create an exercise
 

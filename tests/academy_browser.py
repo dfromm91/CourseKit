@@ -41,13 +41,29 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
         if i == 19:
             page.set_viewport_size({"width": 360, "height": 800})
         expect(page.locator("h1")).to_have_text(lesson['title'])
+        if lesson.get('widget'):
+            lab=page.locator('.widget-stage')
+            if lesson['widget']['type']=='math.plane':
+                lab.locator('input').first.press('ArrowRight')
+                expect(lab.locator('output')).to_contain_text('Image (5, 3.5)')
+            else:
+                lab.get_by_text("Next step",exact=False).click()
+                expect(lab.locator('.row-stage')).to_contain_text('Step 2')
         for j, task in enumerate(lesson["tasks"]):
             controls = page.locator('#controls')
             check = page.get_by_role('button', name='Check answer')
             key = task.get('answer')
             kind = task['type']
             fits()
-            if kind == "choice":
+            if kind == "scale.place":
+                controls.locator("input.answer").fill(str(task["target"]))
+            elif kind == "code.python":
+                controls.locator("[data-test]").click()
+                expect(controls.locator(".code-console")).to_contain_text("1 / 5 passed")
+                controls.locator("textarea").fill(key)
+                controls.locator("[data-test]").click()
+                expect(controls.locator(".code-console")).to_contain_text("5 / 5 passed")
+            elif kind == "choice":
                 controls.locator('input').nth(key).check()
             elif kind in ("multi", "sets.intersection"):
                 labels = task.get("options") or sorted(set(task["left"]+task["right"]))

@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "version": 3,
+  "version": 4,
   "id": "academy",
   "title": "CourseKit Academy",
   "category": "Authoring",
-  "description": "Trace a lesson from JSON to the player. Repair interface bugs and build a course you can share.",
+  "description": "Build your first lesson, test a Python exercise and share a playable course. Then see how the editor, plugins and player work together.",
   "level": "Beginner",
-  "minutes": 135,
+  "minutes": 195,
   "author": "CourseKit",
   "rights": "Original CourseKit content • 0BSD",
   "cover": "castle",
@@ -15,126 +15,231 @@
     {
       "id": "kit",
       "title": "CourseKit · docs/authoring.md",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/docs/authoring.md"
     },
     {
       "id": "model",
       "title": "CourseKit · src/model.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/src/model.js"
     },
     {
       "id": "cli",
       "title": "CourseKit · tools/ck.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/ck.js"
     },
     {
       "id": "act",
       "title": "CourseKit · src/activities.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/src/activities.js"
     },
     {
       "id": "app",
       "title": "CourseKit · web/app.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/web/app.js"
     },
     {
       "id": "view",
       "title": "CourseKit · web/views.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/web/views.js"
     },
     {
       "id": "plug",
       "title": "CourseKit · src/plugins.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/src/plugins.js"
     },
     {
       "id": "loader",
       "title": "CourseKit · tools/plugins.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/plugins.js"
     },
     {
       "id": "sdk",
       "title": "CourseKit · docs/plugins.md",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/docs/plugins.md"
     },
     {
       "id": "frac",
       "title": "CourseKit · plugins/math.fraction.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/math.fraction.js"
     },
     {
       "id": "sets",
       "title": "CourseKit · plugins/sets.intersection.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/sets.intersection.js"
     },
     {
       "id": "source",
       "title": "CourseKit · tools/source.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/source.js"
     },
     {
       "id": "author",
       "title": "CourseKit · tools/author.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/author.js"
     },
     {
       "id": "release",
       "title": "CourseKit · tools/release.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/tools/release.js"
     },
     {
       "id": "lab",
       "title": "CourseKit · plugins/author.course.js",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/author.course.js"
     },
     {
       "id": "guide",
       "title": "CourseKit · examples/packing.txt",
-      "edition": "Alpha 3",
+      "edition": "Alpha 13",
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/examples/packing.txt"
+    },
+    {
+      "id": "studio",
+      "title": "CourseKit · docs/studio.md",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/docs/studio.md",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "builder",
+      "title": "CourseKit · web/builder.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/web/builder.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "catalog",
+      "title": "CourseKit · src/catalog.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/src/catalog.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "edit",
+      "title": "CourseKit · src/customize.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/src/customize.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "ai",
+      "title": "CourseKit · web/studio.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/web/studio.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "study",
+      "title": "CourseKit · src/study.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/src/study.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "notes",
+      "title": "CourseKit · web/study.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/web/study.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "python",
+      "title": "CourseKit · plugins/code.python.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/code.python.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "line",
+      "title": "CourseKit · plugins/scale.place.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/scale.place.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "plane",
+      "title": "CourseKit · plugins/math.plane.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/math.plane.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "rows",
+      "title": "CourseKit · plugins/math.rows.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/math.rows.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "widget",
+      "title": "CourseKit · docs/widgets.md",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/docs/widgets.md",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "library",
+      "title": "CourseKit · web/library.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/web/library.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "compare",
+      "title": "CourseKit · web/editor.js",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/web/editor.js",
+      "edition": "Alpha 13"
+    },
+    {
+      "id": "dev",
+      "title": "CourseKit · CONTRIBUTING.md",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/CONTRIBUTING.md",
+      "edition": "Alpha 13"
     }
   ],
   "units": [
     {
-      "id": "make",
-      "title": "01 · Follow one question",
+      "id": "studio-workshop",
+      "title": "01 · Build your first course",
       "lessons": [
         {
           "id": "goal",
-          "title": "What should a learner be able to do?",
+          "title": "Start with a mistake worth making",
           "goal": "Turn a learning goal into a checkable action.",
-          "body": "By the end you will ship a small course from inside this one. Our running example is a packing guide. Each tray holds six tiles. A learner who can calculate a two-tray order has shown more than someone who can repeat the word “tray.” Decide what counts as success before choosing the control.",
+          "body": "A new packer puts six tiles in an order for two full trays. The guide says each tray holds six. What would you ask to find out whether the packer can handle the next order?\n\nAsking “How many tiles fit in a tray?” rewards the exact answer that caused the mistake. Asking for the total in three trays forces the packer to use the rule. A useful practice question makes the difference visible.",
           "ref": "kit",
           "locator": "Plan the outcome",
           "tasks": [
@@ -169,8 +274,593 @@
               "name": "Player",
               "detail": "Present a question, collect a response and send it to a grader. Record the result separately from the lesson."
             }
+          ],
+          "sections": [
+            {
+              "title": "Choose your route",
+              "text": "For a first course, follow the opening workshop. You can build and share a lesson with the visual editor alone. Try the optional AI workflow if you already have a chat assistant. The labs let you experience the questions as a learner.\n\nCurious about the code? After this lesson you can jump to “Names that survive an edit” on the learning path. The later units follow one answer through the compiler, grader and review queue. The last project produces a course you can download."
+            }
           ]
         },
+        {
+          "id": "visual",
+          "title": "Build a lesson from a blank page",
+          "goal": "Create a question and verify both outcomes in preview.",
+          "body": "Open Create in a second tab so these instructions stay handy. Give the course a title such as “Packing tiles”. Choose Write first lesson. Call the lesson “Full trays” and write two sentences in Reading. Explain that each tray holds six tiles, then show one tray and three trays as examples.\n\nLeave the two-tray order for practice. In Multiple choice, ask “How many tiles fill two trays?” Offer 6, 12 and 18. Mark 12 and explain the tempting mistake. Someone who chose 6 counted only the first tray.",
+          "ref": "studio",
+          "locator": "Create a course from scratch",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "You want to see the exact feedback for 6 without starting a learner record. What should you do?",
+              "options": [
+                "Set 6 as the key and save",
+                "Select Try exercise and submit 6",
+                "Use Download JSON and read the title"
+              ],
+              "answer": 1,
+              "why": "Preview uses the same grader. The saved learner record stays untouched.",
+              "id": "try",
+              "cite": {
+                "ref": "studio",
+                "locator": "Create a course from scratch"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "Which explanation helps a learner who chose 6 solve a different order?",
+              "options": [
+                "There are 12 tiles.",
+                "12 was the second option.",
+                "Count six for each tray. Two trays need 6 + 6. For three, add one more 6."
+              ],
+              "answer": 2,
+              "why": "A useful explanation identifies the missed step and gives a way to use it again.",
+              "id": "apply",
+              "cite": {
+                "ref": "studio",
+                "locator": "Create a course from scratch"
+              }
+            }
+          ],
+          "sections": [
+            {
+              "title": "Test the mistake first",
+              "text": "Choose Try exercise. Submit 6 and read the explanation. Retry with 12. If both pass, inspect the answer settings. If only 6 passes, your question may be perfectly readable with the wrong answer marked. Check Preview lesson to see whether the reading gives away the solution."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Write a different question that catches someone adding 6 and the tray count instead of multiplying.",
+              "solution": "Ask for four trays. Include 10 among the options, along with 24 and 6. Explain that the four tells you how many groups of six to count."
+            }
+          ]
+        },
+        {
+          "id": "ai-draft",
+          "title": "Bring a source to your AI chat",
+          "goal": "Limit the request to the source, goal and practice you need.",
+          "body": "Suppose the packing guide is 80 pages long and only one page explains trays. Start with that page. In Create → AI & import, describe the learner and a decision they should be able to make. For a simple number question, Basic questions only keeps the request short. For a programming lab, use the custom tool list to include the Python exercise.\n\nSelect the source checkbox and choose Generate my request. Copy it to your own AI chat. Attach the relevant PDF there if you have permission to share it. CourseKit prepares the request. Your chat assistant produces the course file. Bring the JSON back to CourseKit and choose Check my course.",
+          "ref": "ai",
+          "locator": "studioPage · request-step, studio-source and studio-generate",
+          "tasks": [
+            {
+              "type": "order",
+              "q": "Arrange a source-based draft from first step to last.",
+              "answer": [
+                "Choose the outcome and passage",
+                "Generate the CourseKit request",
+                "Give your AI the request and the permitted passage",
+                "Check the returned file in CourseKit",
+                "Verify the key against the passage"
+              ],
+              "why": "The player can check structure. You supply the independent check on the claim.",
+              "id": "try",
+              "cite": {
+                "ref": "ai",
+                "locator": "studioPage · request-step, studio-source and studio-generate"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "The file passes validation, but its answer says 10 tiles fill two trays. What should you do?",
+              "options": [
+                "Review the key against the original guide and correct that lesson",
+                "Ask for a different cover",
+                "Approve it because the JSON passed"
+              ],
+              "answer": 0,
+              "why": "Ten is a valid number. The packing guide tells us it is the wrong number.",
+              "id": "apply",
+              "cite": {
+                "ref": "ai",
+                "locator": "studioPage · request-step, studio-source and studio-generate"
+              }
+            }
+          ],
+          "example": "Teach a new packer to calculate full orders.\nUse only the supplied packing rule.\nInclude one wrong answer that counts a single tray.\nCite the passage for the answer.",
+          "sections": [
+            {
+              "title": "Work with a long manual",
+              "text": "For plain text or Markdown, use Split a long text or Markdown source. Choose a character limit and keep headings together where possible. Inspect the numbered parts before copying them. Carry a definition forward if the next part relies on it. A character limit is only an estimate of what fits in a model’s context."
+            },
+            {
+              "title": "Try the workflow without a model",
+              "text": "Use the sample response in AI & import. Open Form View, change the lesson title, then inspect Raw JSON. Both views describe the same course. Review warnings before adding it to your library. Keep an exported copy before trying a major rewrite."
+            }
+          ]
+        },
+        {
+          "id": "place",
+          "title": "Choose an exercise by what it reveals",
+          "goal": "Use the exercise library and check the boundaries of a number line.",
+          "body": "A multiple-choice question asks someone to recognize a total. A number line asks them to place that total relative to other orders. A program asks for a rule that works across many orders. The packing guide is the same in each case. The evidence you collect changes.\n\nThe Exercise type menu keeps seven common formats close at hand. Open Math & measurement to find Number line, or choose Browse types and search by keyword. Changing the type replaces the current exercise. Add from library keeps it and adds another. Specialist exercises start with real examples. Change the example question, constraints, key and explanation together.",
+          "ref": "builder",
+          "locator": "activityPicker, typePicker and taskCard",
+          "tasks": [
+            {
+              "type": "scale.place",
+              "q": "Place the number of tiles in three full trays on the line. Each tray holds six.",
+              "min": 0,
+              "max": 30,
+              "step": 1,
+              "tick": 6,
+              "target": 18,
+              "unit": "tiles",
+              "why": "Three equal groups of six give 18. Starting at zero, count three large spaces.",
+              "cite": {
+                "ref": "line",
+                "locator": "grid, fits and render"
+              },
+              "id": "try"
+            },
+            {
+              "type": "choice",
+              "q": "An author changes the step to 6 but keeps the target at 17 with zero tolerance. What breaks?",
+              "options": [
+                "The unit label disappears",
+                "The target falls between reachable positions",
+                "Every mark is now correct"
+              ],
+              "answer": 1,
+              "why": "A scale starting at zero in steps of six reaches 12 and 18. It cannot reach 17. The validator rejects the exercise.",
+              "id": "apply",
+              "cite": {
+                "ref": "builder",
+                "locator": "activityPicker, typePicker and taskCard"
+              }
+            }
+          ],
+          "sections": [
+            {
+              "title": "Preview the edges",
+              "text": "On the scale below, large ticks are six tiles apart. The smaller step controls how finely you can move. Try the arrow keys or type a value. If you want learners to recognize multiples, a step of one lets them make a meaningful error between the large marks."
+            }
+          ]
+        },
+        {
+          "id": "matrix-lab",
+          "title": "Pair a visual lab with a graded question",
+          "goal": "Separate exploration from an independent check.",
+          "body": "A lab is a place to experiment. The player does not give credit for moving a slider. Follow the lab with a question that asks learners to predict a new result. That way they have to explain or use what they saw.\n\nImagine two tray sizes. A full large tray has six tiles and a small one has three. Let x and y count large and small trays. Count tiles in bundles of three to keep the graph small. The first output counts bundles, 2x + y. The second counts trays, x + y. Read the two numbers next to Image. Stay with nonnegative whole numbers for this packing model.",
+          "ref": "widget",
+          "locator": "math.plane in map mode",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "An order has two large trays and three small ones. How many tiles does it hold?",
+              "answer": 21,
+              "why": "The image gives 7 bundles. Each holds three tiles, so 7 × 3 = 21.",
+              "id": "try",
+              "cite": {
+                "ref": "widget",
+                "locator": "Plane lab and graded follow-up"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "What earns credit in a lesson with a plane widget and a number question?",
+              "options": [
+                "Dragging both sliders",
+                "Opening the worked example",
+                "Passing the number question"
+              ],
+              "answer": 2,
+              "why": "The widget helps you investigate. The graded response is the evidence that goes into progress.",
+              "id": "apply",
+              "cite": {
+                "ref": "widget",
+                "locator": "Plane lab and graded follow-up"
+              }
+            }
+          ],
+          "example": "Input (1, 2) → Image (4, 3)\n2 × 1 + 2 = 4 bundles in 3 trays\n4 bundles × 3 = 12 tiles",
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              2,
+              1
+            ],
+            "v": [
+              1,
+              1
+            ],
+            "start": [
+              1,
+              2
+            ],
+            "prompt": "Raise x from 1 to 2. Before you drag, predict the change in each output. Then raise y by one and compare."
+          },
+          "sections": [
+            {
+              "title": "Build the same experience",
+              "text": "In the visual editor choose Interactive lab, select the plane activity and use Transform a vector. Put 2 and 1 in the first row, then 1 and 1 in the second. Set the initial inputs to 1 and 2. Ask for a prediction before inviting a drag. Add a Number exercise with a different order."
+            }
+          ]
+        },
+        {
+          "id": "row-lab",
+          "title": "Teach the step that is easy to miss",
+          "goal": "Design a pause in a worked solution so learners can predict a step.",
+          "body": "Reverse the problem. A colleague counted five trays and 21 tiles. How many trays of each size were there? One clue gives x + y = 5. The other gives 6x + 3y = 21. The last column in the lab holds the totals.\n\nIf all five trays were small, they would hold 15 tiles. We need six more. Each replacement of a small tray with a large one adds three. Two replacements give the missing six. That argument is a useful way to check the algebra.",
+          "ref": "rows",
+          "locator": "compute and mount",
+          "tasks": [
+            {
+              "type": "number",
+              "q": "A second order has six trays and 27 tiles. How many trays are large?",
+              "answer": 3,
+              "why": "Six small trays hold 18. The extra 9 requires three replacements of 3 tiles each.",
+              "id": "try",
+              "cite": {
+                "ref": "rows",
+                "locator": "compute and mount"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "You want learners to predict an elimination step. Which instruction best supports that goal?",
+              "options": [
+                "Write the new second row before choosing Next step, then compare",
+                "Press Next step until the last screen",
+                "Copy the final numbers into a note"
+              ],
+              "answer": 0,
+              "why": "An explicit prediction makes the difference between an expected step and the displayed one visible.",
+              "id": "apply",
+              "cite": {
+                "ref": "rows",
+                "locator": "compute and mount"
+              }
+            }
+          ],
+          "widget": {
+            "type": "math.rows",
+            "version": 1,
+            "rows": [
+              [
+                1,
+                1,
+                5
+              ],
+              [
+                6,
+                3,
+                21
+              ]
+            ],
+            "prompt": "Before the first step, subtract six copies of the top row from the bottom row on paper. Check your result, then use Back to explain the change."
+          },
+          "sections": [
+            {
+              "title": "Give the pause a purpose",
+              "text": "In an interactive lab, a Next step button alone cannot tell you what the learner understood. Ask for the predicted row, then let them reveal it. For a graded check, change the totals so copying the final column will fail."
+            }
+          ]
+        },
+        {
+          "id": "python",
+          "title": "Catch a bug with a second test",
+          "goal": "Repair a counting function and explain what each test rules out.",
+          "body": "A learner writes a function to count tiles. For two trays it returns 12. Is that enough evidence? A program that always returns 12 would pass the same test. Try inputs that separate a rule from a lucky guess.\n\nThe starter is written in a small offline subset of Python. The line beginning with def names the function. The name n stands for the input. The indented return line supplies the answer. An asterisk means multiply. Keep the function name and change only its calculation.",
+          "ref": "python",
+          "locator": "parse, run, evaluate, grade and render",
+          "tasks": [
+            {
+              "type": "code.python",
+              "q": "Each tray holds six tiles. Fix tiles(n) so it returns the total for any tested number of full trays.",
+              "starter": "def tiles(n):\n    return n + 10",
+              "answer": "def tiles(n):\n    return n * 6",
+              "cases": [
+                [
+                  2,
+                  12
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  3,
+                  18
+                ],
+                [
+                  10,
+                  60
+                ]
+              ],
+              "why": "Adding ten happens to work for two trays. Multiplying by six counts all the trays, including the empty order.",
+              "id": "try",
+              "cite": {
+                "ref": "python",
+                "locator": "parse, run, evaluate, grade and render"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "Another solution always returns 12. Which test exposes it?",
+              "options": [
+                "Two trays should give 12",
+                "Four trays should give 24",
+                "Run the same two-tray example twice"
+              ],
+              "answer": 1,
+              "why": "Varying the input distinguishes a general calculation from a constant result.",
+              "id": "apply",
+              "cite": {
+                "ref": "python",
+                "locator": "parse, run, evaluate, grade and render"
+              }
+            }
+          ],
+          "sections": [
+            {
+              "title": "Run, test, then submit",
+              "text": "Choose Run with 2. Change the input to 0 and run again. An empty order should contain no tiles. Choose Run tests to see five comparisons, then repair the function. These practice runs leave your score alone. Check answer records a graded attempt. Reset restores the starter."
+            },
+            {
+              "title": "Build a coding exercise",
+              "text": "In Create, choose Programming → Python sandbox · integers. Enter starter code, a reference solution and at least two different inputs with expected outputs. The reference must pass every case and the starter must leave at least one failing case. The player supports integer arithmetic, branches and bounded loops. There are no package imports, lists or file operations. Cases are visible to learners, so ask them to explain their rule."
+            }
+          ]
+        },
+        {
+          "id": "path",
+          "title": "Design a path with an optional detour",
+          "goal": "Use prerequisites to control access without forcing an unnecessary sequence.",
+          "body": "A new hire needs to count trays before quoting an order. A developer might also want to automate that calculation. Requiring the Python lab before the quote would block a perfectly capable packer.\n\nUse Duplicate lesson to create a fresh exercise set. Rename the copy and change its examples. It has an independent identity, so completing the original will not complete the copy. Reordering changes the reading sequence. To require earlier work, use Prerequisites. In a new draft, turn off Unlock lessons in order before setting individual requirements.",
+          "ref": "studio",
+          "locator": "Revise a course · prerequisites and undo",
+          "tasks": [
+            {
+              "type": "multi",
+              "q": "Counting unlocks Quoting and Automation. A learner has finished only Counting. Which new lessons are available?",
+              "options": [
+                "Quoting",
+                "Automation",
+                "An audit requiring both Quoting and Automation"
+              ],
+              "answer": [
+                0,
+                1
+              ],
+              "why": "Both branches have their one prerequisite. The audit needs both branches completed.",
+              "id": "try",
+              "cite": {
+                "ref": "studio",
+                "locator": "Revise a course · prerequisites and undo"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "You accidentally removed a useful question a moment ago. Which move is most likely to recover its exact wording?",
+              "options": [
+                "Reload the editor",
+                "Create another lesson",
+                "Undo before leaving the editor"
+              ],
+              "answer": 2,
+              "why": "The draft can survive a reload, but the undo history only lasts for this editor session.",
+              "id": "apply",
+              "cite": {
+                "ref": "studio",
+                "locator": "Revise a course · prerequisites and undo"
+              }
+            }
+          ],
+          "sections": [
+            {
+              "title": "Check a route deliberately",
+              "text": "Use Library settings → Unlock all courses for debugging to inspect a later activity. Turn it off to test the actual learner path. Debug mode skips the locks and awards no credit, so success there cannot establish that the normal path opens correctly."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Sketch a three-lesson course with two independent starting points. When should the third lesson open?",
+              "solution": "In a course on tickets, let learners start with pricing or capacity. Require both for the final task of planning a sold-out event. Neither starting lesson should require the other."
+            }
+          ]
+        },
+        {
+          "id": "customize",
+          "title": "Revise a single lesson without losing the original",
+          "goal": "Choose between a personal copy, a small addition and a separate edition.",
+          "body": "A learner understands the algebra but needs another worked example. On the course page, choose Customize course and name the copy. It keeps the original credits and starts its own progress. Pick the lesson and choose Slower pace and worked examples. Generate a lesson request, or choose Start a manual draft to edit the proposed changes yourself.\n\nUse Preview changes. Check the title and each number against your goal. For a slower explanation, look for a new intermediate step. For More exercises, make sure the extra questions use new inputs and different IDs. Check whether an earlier exercise would still mean the same thing to someone who already solved it.",
+          "ref": "edit",
+          "locator": "forkCourse, lessonRequest and reviseLesson",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "The request was for one more practice question. Which change fits?",
+              "options": [
+                "Replace the original key and reuse its ID",
+                "Append a fresh exercise and keep the old one intact",
+                "Overwrite the complete course"
+              ],
+              "answer": 1,
+              "why": "Appending an exercise leaves earlier attempts attached to their original questions. The new exercise starts unfinished.",
+              "id": "try",
+              "cite": {
+                "ref": "edit",
+                "locator": "forkCourse, lessonRequest and reviseLesson"
+              }
+            },
+            {
+              "type": "choice",
+              "q": "A reply targets version 2, but you edited the same lesson yesterday and now have version 3. What should happen?",
+              "options": [
+                "Generate a fresh request against version 3",
+                "Apply the reply because the title matches",
+                "Change the version number in the reply and hope the edits agree"
+              ],
+              "answer": 0,
+              "why": "The course ID, lesson ID and base version guard the edit. A fresh request includes your latest work.",
+              "id": "apply",
+              "cite": {
+                "ref": "edit",
+                "locator": "forkCourse, lessonRequest and reviseLesson"
+              }
+            }
+          ],
+          "sections": [
+            {
+              "title": "When the key itself is wrong",
+              "text": "The focused revision workflow adds tasks and revises readings. It cannot replace an existing task. For a changed answer key, open the personal course and choose Edit course. Review the changes and save a separate edition so the old score cannot certify the new answer."
+            }
+          ]
+        },
+        {
+          "id": "daily",
+          "title": "Find out what comes back tomorrow",
+          "goal": "Predict the next review and choose where to keep your work.",
+          "body": "On Monday you solve a total immediately. On the next question you count a tray twice, then correct the mistake. Both can earn credit. Only the second attempt history tells you where practice is most useful.\n\nWhen both questions are due, Daily review puts the question missed on the first try first. The link opens that exact exercise. Among due items with the same first-attempt result, the earlier deadline comes first. The record keeps the first result even after a successful retry. Answering a solved exercise again does not award another ten points.",
+          "ref": "study",
+          "locator": "reviewQueue, studyBackup and restoreStudy",
+          "tasks": [
+            {
+              "type": "choice",
+              "q": "Both questions are due. A was due yesterday and passed on the first try. B was due this morning and missed on the first try. Which opens first?",
+              "options": [
+                "A because it is older",
+                "B because it was missed on the first try",
+                "Whichever lesson has the shortest title"
+              ],
+              "answer": 1,
+              "why": "Missed first attempts have priority among due exercises. The queue then uses the deadline.",
+              "id": "try",
+              "cite": {
+                "ref": "study",
+                "locator": "reviewQueue, studyBackup and restoreStudy"
+              }
+            },
+            {
+              "type": "match",
+              "q": "Choose a place for each kind of work.",
+              "left": [
+                "Temporary arithmetic",
+                "A reminder for the next device",
+                "A lesson for a friend"
+              ],
+              "answer": [
+                "Scratchpad",
+                "Lesson notes and progress backup",
+                "Course download"
+              ],
+              "why": "The shared course leaves out scratch work and private lesson notes.",
+              "id": "apply",
+              "cite": {
+                "ref": "study",
+                "locator": "reviewQueue, studyBackup and restoreStudy"
+              }
+            }
+          ],
+          "sections": [
+            {
+              "title": "Try both writing spaces below",
+              "text": "Open Scratchpad and work out a total. Open Lesson notes and record the mistake you want to avoid. Try **double counted** and select Preview notes. Scratch work belongs to this tab and lesson. The note stays on this device and travels in a progress backup. Neither belongs in a shared course."
+            }
+          ]
+        },
+        {
+          "id": "handoff",
+          "title": "Workshop project · Share a working lesson",
+          "goal": "Deliver a lesson that someone else can open, attempt and retry.",
+          "body": "Build a lesson about something you know well. Use the visual editor or start with an AI draft. Give a short explanation, work one example and ask for a new result. Choose an exercise that reveals a plausible mistake. Include a reason that helps the learner correct it.\n\nBefore you share, make two predictions. Which response should pass? Which believable response should fail? Test both in Preview. Use Review & save to check the course and save it to your library. From the course page choose Download course. In a fresh browser, open a compatible player and select Import a course. Try both inputs again.",
+          "ref": "studio",
+          "locator": "Create a course from scratch and Privacy and limits",
+          "tasks": [
+            {
+              "type": "order",
+              "q": "Put the final checks in order for a new course.",
+              "answer": [
+                "Decide what should pass and fail",
+                "Test both responses in preview",
+                "Save the course to your library",
+                "Download the course from its page",
+                "Reopen the downloaded file in another player"
+              ],
+              "why": "The fresh copy tests what someone else will receive. You can still revise the original.",
+              "id": "try",
+              "cite": {
+                "ref": "studio",
+                "locator": "Create a course from scratch and Privacy and limits"
+              }
+            },
+            {
+              "type": "multi",
+              "q": "Someone wants your lesson on a laptop with no internet and no CourseKit installation. Which two files should you send?",
+              "options": [
+                "Your private progress backup",
+                "The standalone CourseKit HTML player",
+                "The custom course package",
+                "Your source chat history"
+              ],
+              "answer": [
+                1,
+                2
+              ],
+              "why": "The HTML provides the player. The package carries the custom course. The recipient can start with an empty progress record.",
+              "id": "apply",
+              "cite": {
+                "ref": "studio",
+                "locator": "Create a course from scratch and Privacy and limits"
+              }
+            }
+          ],
+          "kind": "project",
+          "needs": [
+            "visual",
+            "place"
+          ],
+          "assesses": [
+            "visual",
+            "place"
+          ],
+          "writing": [
+            {
+              "prompt": "What would convince you that the lesson worked? Write a fresh task for a learner to try tomorrow.",
+              "solution": "For the tray lesson, ask whether 31 tiles are enough to fill five trays, and how many remain. A correct response accounts for 30 packed tiles and one spare. This tests transfer beyond repeating the original answer."
+            }
+          ],
+          "sections": [
+            {
+              "title": "What the checks can tell you",
+              "text": "The questions below check your publishing decisions. Only reopening your file verifies your actual export. Let a reader try it without your help and note the first place they pause. For the developer route, continue to the next unit and trace the same packing question through the player."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "make",
+      "title": "02 · Follow one question",
+      "lessons": [
         {
           "id": "identity",
           "title": "Names that survive an edit",
@@ -213,6 +903,12 @@
           "example": "Course ID   packing\nLesson ID   trays\nTask ID     pair\n\nstore.packing[\"trays/pair\"]",
           "needs": [
             "goal"
+          ],
+          "sections": [
+            {
+              "title": "Watch the handoff",
+              "text": "Find the same question in the visual editor and in a downloaded course. The words can change when you edit a title. What keeps an earlier answer attached to the right question is the combination of course, lesson and exercise IDs. A copy gets a fresh course ID. Editing the old answer key calls for a separate edition."
+            }
           ]
         },
         {
@@ -256,7 +952,7 @@
           "id": "boundary",
           "title": "Three files, three consumers",
           "goal": "Identify which data belongs on each side of a build.",
-          "body": "The author edits nested JSON. The compiler places all lessons in one list and records a unit ID on each. A .coursekit file carries that compiled data. The larger HTML player includes the code, controls, artwork and catalog. A learner’s backup is a fourth object that belongs to the person using the player.",
+          "body": "The visual editor builds a draft with lessons inside units. Download JSON gives you an editable source file. The compiler flattens the lessons, records each unit ID and pins the capabilities used. Download course gives you the resulting .coursekit package. The HTML player supplies the controls, artwork and installed validators.\n\nYour progress backup belongs to you. A current backup wraps progress and notes together. readStudyBackup checks that wrapper and sends the progress records to checkSave. Earlier backups contain only those records.",
           "ref": "cli",
           "locator": "buildCourse and build",
           "tasks": [
@@ -273,13 +969,13 @@
               "left": [
                 "Author JSON",
                 "Compiled .coursekit",
-                "Progress JSON",
+                "Progress records inside the backup",
                 "Standalone HTML"
               ],
               "id": "lab-1",
               "cite": {
-                "ref": "cli",
-                "locator": "buildCourse and build"
+                "ref": "study",
+                "locator": "readStudyBackup and studyBackup"
               }
             },
             {
@@ -325,13 +1021,13 @@
     },
     {
       "id": "build",
-      "title": "02 · Compile a reusable lesson",
+      "title": "03 · Compile a reusable lesson",
       "lessons": [
         {
           "id": "reuse",
           "title": "Share a lesson by revision",
           "goal": "Resolve a module reference without copying the lesson.",
-          "body": "Discrete Mathematics uses multiplication to count routes. Plant Powered uses it to scale food labels. Both import the equal-groups lesson. The CLI indexes module files in a map keyed by the lesson ID and its integer revision. The compiler verifies that the key matches the module. It embeds the resolved lesson so the learner needs no module folder.",
+          "body": "Discrete Mathematics uses multiplication to count routes. The optional Plant Powered example in the repository uses it to scale food labels. Both import the equal-groups lesson. The CLI indexes module files in a map keyed by the lesson ID and its integer revision. The compiler verifies that the key matches the module. It embeds the resolved lesson so the learner needs no module folder.",
           "ref": "model",
           "locator": "compile · module lookup and CK10",
           "tasks": [
@@ -526,7 +1222,7 @@
     },
     {
       "id": "sources",
-      "title": "03 · Source material and AI authoring",
+      "title": "04 · Source material and AI authoring",
       "lessons": [
         {
           "id": "retrieve",
@@ -769,7 +1465,7 @@
     },
     {
       "id": "plugins",
-      "title": "04 · Build and test an extension",
+      "title": "05 · Build and test an extension",
       "lessons": [
         {
           "id": "registry",
@@ -837,6 +1533,12 @@
           ],
           "needs": [
             "usage"
+          ],
+          "sections": [
+            {
+              "title": "Make a new activity discoverable",
+              "text": "Before adding a plugin, search the installed catalog by the response you need. A trusted activity can publish tags, field guidance and an example through its descriptor. The visual editor uses the example as a starter, while AI & import can include that same contract in a request. An uncategorized plugin with a starter remains available under Other."
+            }
           ]
         },
         {
@@ -948,6 +1650,12 @@
           ],
           "needs": [
             "fields"
+          ],
+          "sections": [
+            {
+              "title": "Compare a coding task with a widget",
+              "text": "The Python exercise returns the text in its editor to a grader. Run tests produces a visible report before submission. A plane widget mounts into the reading and has no response to grade. Its host calls the previous cleanup function when moving to another view. Use a widget for exploration and a graded plugin for evidence of a skill."
+            }
           ]
         },
         {
@@ -1181,13 +1889,19 @@
             "generate"
           ],
           "boss": true,
-          "kind": "assessment"
+          "kind": "assessment",
+          "sections": [
+            {
+              "title": "Prepare a contribution",
+              "text": "Start on a branch in a trusted checkout. Keep lesson content in courses or modules. For a new grading rule, include a versioned factory, its manifest entry and tests for an alternative answer, a likely mistake and a bad author configuration. Run npm run plugins, npm test and npm run build. Check a phone-width preview and an offline import. In your pull request, explain the learner problem and include reproduction steps."
+            }
+          ]
         }
       ]
     },
     {
       "id": "runtime",
-      "title": "05 · Trace the player and its state",
+      "title": "06 · Trace the player and its state",
       "lessons": [
         {
           "id": "routing",
@@ -1294,7 +2008,7 @@
           "id": "review",
           "title": "When is a review due?",
           "goal": "Predict how timing and correctness interact.",
-          "body": "Review stages use intervals of 1, 3, 7, 14 and 30 days. A first success starts at stage zero. A success at or after the due time advances one stage, up to four. An early correct replay keeps the original deadline. An incorrect attempt schedules a one-day retry and resets the stage. The practice list sorts lessons by their earliest recorded due time.",
+          "body": "Review stages use intervals of 1, 3, 7, 14 and 30 days. A first success starts at stage zero. A success at or after the due time advances one stage, up to four. An early correct replay keeps the original deadline. An incorrect attempt schedules a one-day retry and resets the stage.\n\nPractice now lists individual exercises. The review queue checks that the lesson is still available, ignores obsolete task IDs and prioritizes first-attempt misses among the exercises due.",
           "ref": "model",
           "locator": "record · stage and due",
           "tasks": [
@@ -1324,15 +2038,21 @@
           "example": "Day 0  correct → due day 1\nDay 1  correct when due → due day 4\nDay 2  early correct → still due day 4",
           "needs": [
             "record"
+          ],
+          "sections": [
+            {
+              "title": "Trace one link",
+              "text": "A queue entry keeps a course, lesson and task. A link such as #review/academy/identity/apply asks for that exercise. The router resolves the request against the current queue. The lesson screen shows the selected task, even when it comes second in the lesson."
+            }
           ]
         },
         {
           "id": "migration",
           "title": "Move a course to another device",
           "goal": "Separate portable curriculum, browser preferences and progress.",
-          "body": "The library bundles pilot courses, while an imported package joins the current session. Progress lives under stable course and task IDs in local storage. Moving the HTML file or changing browser can change the storage location. Export a backup before moving. Restoring replaces current progress after confirmation. The backup does not include imported course content.",
-          "ref": "app",
-          "locator": "upload, download, persist and render",
+          "body": "The default player includes Academy, Discrete Mathematics and Linear Algebra. Personal courses are stored in this browser when storage is available. A different browser or a separately downloaded player may use a different storage area.\n\nUse Download course for each personal package. Save progress file in Library settings creates a separate version 2 backup containing attempts and private lesson notes. Restore progress replaces those records after confirmation. A legacy progress-only file preserves existing notes. Neither backup stores custom courses, scratch work or local Python drafts.",
+          "ref": "study",
+          "locator": "studyBackup, readStudyBackup and restoreStudy",
           "tasks": [
             {
               "type": "multi",
@@ -1372,7 +2092,7 @@
               }
             }
           ],
-          "example": "Download course → curriculum and capability lock\nSave progress file → attempt records\nTheme choice → browser preference",
+          "example": "Download course → curriculum and capability lock\nSave progress file → attempt records and notes\nScratchpad → temporary work for this lesson and tab",
           "needs": [
             "review"
           ]
@@ -1381,7 +2101,7 @@
     },
     {
       "id": "ship",
-      "title": "06 · Debug and publish a tiny course",
+      "title": "07 · Debug and publish a tiny course",
       "lessons": [
         {
           "id": "diagnose",
@@ -1566,14 +2286,22 @@
             "final"
           ],
           "boss": true,
-          "kind": "project"
+          "kind": "project",
+          "sections": [
+            {
+              "title": "Choose the right export",
+              "text": "This workshop checks a compact JSON exercise and produces a real .coursekit file. It complements the earlier visual project. For a course with several lessons, go back to Create. Downloading a package never publishes it to the public site."
+            }
+          ]
         }
       ]
     }
   ],
   "requires": {
     "data.contract": 1,
-    "author.course": 1
+    "author.course": 1,
+    "code.python": 1,
+    "scale.place": 1
   },
   "templates": {
     "repair": {

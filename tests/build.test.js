@@ -18,12 +18,12 @@ function project(t){
 test('repeat builds match and validation failures leave the previous catalog intact',t=>{
  const {run,get,put}=project(t)
  run('build')
- const outputs=['index.html','academy.coursekit','armquest.coursekit','plant.coursekit','discrete.coursekit'].map(f=>'dist/'+f)
+ const outputs=['index.html','academy.coursekit','linear-algebra.coursekit','discrete.coursekit'].map(f=>'dist/'+f)
  const first=outputs.map(get)
  first.slice(1).forEach(readPackage)
  run('build')
  assert.deepEqual(outputs.map(get),first)
- put('courses/plant.json','{}')
+ put('courses/discrete.json','{}')
  assert.throws(()=>run('build'),/CK03/)
  assert.deepEqual(outputs.map(get),first)
 })
@@ -194,15 +194,16 @@ test('all Academy activities, no-credit preview, course export and reimport',asy
  const script=get('dist/index.html').split('<script type="module">')[1].split('</script>')[0]
  const saved=new Map(),location={hash:''},elements=new Map()
  let render,blob,downloaded,fields,selected,buttons
+ const scale=[{setAttribute(){}},{value:""}]
  const el=k=>{
   if(!elements.has(k))elements.set(k,{
    classList:{add(){},toggle(){}},focus(){},firstChild:{focus(){}},style:{},
-   querySelector:el,insertAdjacentHTML(){},replaceChildren(){},prepend(child){this.save=child},
+   querySelector:el,insertAdjacentHTML(){},replaceChildren(){},click(){this.onclick?.()},append(){},prepend(child){this.save=child},
    querySelectorAll(sel){
     if(sel===':checked')return selected
     if(sel==='select')return fields
     if(sel==='button')return buttons
-    if(sel==='input')return [{value:'3'},{value:'4'}]
+    if(sel==='input')return scale
     return []
    }
   })
@@ -227,7 +228,8 @@ test('all Academy activities, no-credit preview, course export and reimport',asy
     else if(a.type==='multi')selected=a.answer.map(value=>({value}))
     else if(a.type==='sets.intersection')selected=[{value:'1'},{value:'2'}]
     else if(['order','match'].includes(a.type))fields=a.answer.map(value=>({value}))
-    else if(['data.contract','author.course'].includes(a.type)){
+    else if(a.type==='scale.place')scale[1].value=String(a.target)
+    else if(['data.contract','author.course','code.python'].includes(a.type)){
       assert.equal(el('textarea').value,a.starter)
       submit()
       assert.match(el('.feedback').textContent,/Try again/)

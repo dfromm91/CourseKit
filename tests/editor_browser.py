@@ -35,6 +35,6 @@ with sync_playwright() as p:
  assert 'Answer key' in el('studio-results').inner_text()
  assert 'Save separate copy' in el('studio-results').inner_text()
  el('studio-add').click()
- for route in ['library','course/linear-algebra','guide/toolbox/matrix-lab','guide/toolbox/row-lab','guide/discrete/graph','preview/toolbox/matrix-lab','preview/toolbox/place','create']:
+ for route in ['library','course/linear-algebra','guide/academy/matrix-lab','guide/academy/row-lab','guide/discrete/graph','preview/academy/matrix-lab','preview/academy/place','create']:
   go(route)
  assert not errors,errors

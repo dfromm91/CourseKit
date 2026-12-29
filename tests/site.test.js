@@ -32,6 +32,8 @@ test('public site excludes previous private outputs and resolves every published
   for(const name of ['plugins','web','src','tools','modules','examples','courses','package.json'])cpSync(name,join(cwd,name),{recursive:true})
   const run=(...args)=>execFileSync(process.execPath,args,{cwd,stdio:'pipe'})
   const dist=join(cwd,'dist')
+  run('tools/ck.js','build','courses/toolbox.json')
+  assert.ok(existsSync(join(dist,'toolbox.coursekit')))
   run('tools/ck.js','build','examples/minimal.json')
   const local=readFileSync(join(dist,'stacks.coursekit'))
   run('tools/site.js')
@@ -47,7 +49,10 @@ test('public site excludes previous private outputs and resolves every published
   const index=read('/catalog/index.json')
   for(const s of index.capabilities)assert.equal(read('/catalog/'+s.spec).capability.id,s.id)
   for(const key of ['widgets','courses','themes','modules'])assert.equal(read('/catalog/'+index[key]).release,index.release)
-  for(const c of read('/catalog/courses.json').courses){
+  const published=read('/catalog/courses.json').courses
+  assert.deepEqual(published.map(c=>c.id),['academy','discrete','linear-algebra'])
+  assert.deepEqual(readdirSync(dist).filter(f=>f.endsWith('.coursekit')).sort(),published.map(c=>c.id+'.coursekit'))
+  for(const c of published){
     const path=new URL(c.package,'https://example.org/catalog/courses.json').pathname
     assert.equal(read(path).id,c.id)
   }
