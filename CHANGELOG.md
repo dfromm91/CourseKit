@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.5
+
+- Public-oriented course catalog and Course Studio with a copyable, provider-neutral AI course request, PDF/source handoff instructions, file and paste import, browser compiler validation, scoped repair and one-unit expansion.
+- Keep personal course packages in browser storage; download courses and progress as backups. No hosted inference, account, database or executable plugin upload.
+- Add npm run build:site for a static CDN deployment with offline player and downloadable authoring kit. Add tests for browser authoring contracts and course expansion.
+
 ## 0.1.0-alpha.4
 
 - Expand Discrete Mathematics to 10 units, 62 lessons, 225 graded activities and 55 ungraded written prompts with model solutions. Include cumulative checkpoints and a 13-question final with seven written proofs or applications.

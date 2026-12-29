@@ -1,0 +1,121 @@
+import {esc} from './views.js'
+import {builderGuide,makeCourseRequest,makeUnitRequest,studioCompile,studioAppend,studioRepair,studioApplyRepair} from '../src/studio.js'
+
+let studioInput='',studioMode='new',studioTarget=''
+function saveTextFile(name,text){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function studioCopy(textarea,indicator){
+ try{await navigator.clipboard.writeText(textarea.value);indicator.textContent='Copied! Open your AI chat and paste the request.'}
+ catch{textarea.hidden=false;textarea.focus();textarea.select();indicator.textContent='Text selected. Press Ctrl+C or Command+C to copy.'}
+}
+function studioPage(){
+ const locals=catalog.filter(c=>!builtInIds.has(c.id))
+ const extending=studioMode==='extend'&&locals.length>0
+ main.innerHTML=`<section class="studio-wrap">
+ <a class="subnav" href="#library">← Back to courses</a>
+ <div class="studio-header"><div><h1>Create a course</h1><p>Use the AI you already have. CourseKit turns its response into an interactive course you can study here.</p></div><div class="privacy-tag"><span aria-hidden="true">◎</span> Your documents stay with you</div></div>
+ <div class="studio-steps"><a href="#request-step"><b>1</b> Create a request</a><a href="#import-step"><b>2</b> Bring back the response</a><span><b>3</b> Start learning</span></div>
+ <div class="studio-layout">
+ <section class="panel studio-panel" id="request-step"><h2>1. Tell us what you want to learn</h2>
+ <p>Choose a topic and get a ready-to-use request. No programming needed.</p>
+ ${locals.length?`<div class="mode-switch" role="group" aria-label="Course creation mode"><button id="new-mode" aria-pressed="${!extending}">New course</button><button id="extend-mode" aria-pressed="${extending}">Add a unit to my course</button></div>`:''}
+ <label class="field" ${extending?'':'hidden'}>My course<select id="studio-target">${locals.map(c=>`<option value="${esc(c.id)}"${c.id===studioTarget?' selected':''}>${esc(c.title)}</option>`).join('')}</select></label>
+ <label class="field">What would you like to learn?<input id="studio-topic" placeholder="${extending?'e.g. Advanced chord progressions':'e.g. Guitar theory, statistics, Spanish…'}" maxlength="200"></label>
+ <div class="field-grid" ${extending?'hidden':''}><label class="field">Your level<select id="studio-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label class="field">Course depth<select id="studio-depth"><option>Quick introduction (3–5 lessons)</option><option selected>Practical foundations (about 8–12 lessons)</option><option>In-depth study (start with one substantial unit)</option></select></label></div>
+ <label class="field" ${extending?'hidden':''}>What do you want to achieve? <span class="optional">Optional</span><textarea id="studio-goal" rows="2" placeholder="e.g. Be able to read and interpret research papers" maxlength="1000"></textarea></label>
+ <label class="check-line" ${extending?'hidden':''}><input id="studio-source" type="checkbox"> I have a PDF, textbook or notes to use with my AI</label>
+ <button class="primary large" id="studio-generate">Generate my request <span aria-hidden="true">→</span></button>
+ <p class="quiet" role="status" id="studio-request-note"></p>
+ <div id="studio-request-box" hidden>
+ <hr><h3>Your AI request is ready</h3><p>Copy it into a new AI conversation. Attach your source material there if you have any. Ask the AI for its course file or copy the JSON it returns.</p>
+ <textarea id="studio-request" rows="6" readonly aria-label="Course creation request"></textarea><div class="actions"><button class="primary" id="studio-copy">Copy request</button><button id="studio-download">Download request</button></div>
+ <p id="studio-copy-note" class="quiet" role="status"></p>
+ </div>
+ </section>
+ <section class="panel studio-panel" id="import-step"><h2>2. Add your AI's course</h2><p>When your AI is finished, drop in its response. We'll check the format and turn it into lessons.</p>
+ <div class="dropzone" id="studio-drop"><div class="drop-icon" aria-hidden="true">↑</div><strong>Choose a course file</strong><p>JSON or .coursekit · up to 1 MB</p><button type="button" id="studio-choose">Browse files</button><input type="file" accept=".json,.coursekit,.txt" id="studio-file" hidden></div>
+ <span class="paste-separator">or paste the AI's response</span>
+ <textarea id="studio-raw" rows="5" spellcheck="false" placeholder="Paste your course here…" aria-label="AI course response">${esc(studioInput)}</textarea>
+ <button class="primary large" id="studio-check">Check my course</button>
+ <p id="studio-status" role="status" aria-live="polite" class="quiet"></p><div id="studio-results"></div>
+ <div id="studio-repair" hidden><hr><h3>Fix a lesson with your AI</h3><p>Copy this focused repair request into the same AI conversation. Paste the corrected lesson back here. The rest of your course stays intact.</p><textarea id="studio-repair-prompt" rows="4" readonly aria-label="Repair request"></textarea><button id="studio-repair-copy">Copy repair request</button><label class="field">Corrected lesson<textarea id="studio-repaired" rows="3" aria-label="Corrected lesson response"></textarea></label><button id="studio-apply">Apply correction</button></div>
+ <p class="studio-privacy">Checked on your device. CourseKit does not send your files or pasted text to an AI service.</p>
+ </section>
+ </div>
+ <section class="studio-help"><h2>A little help getting started</h2><div class="help-grid"><div><h3>Can I use my own PDF?</h3><p>Yes. Attach it to the AI chat along with your request. Only share files you have permission to use. CourseKit imports the generated course, not the PDF itself.</p></div><div><h3>Do I need to pay?</h3><p>No CourseKit account or API key is needed. Your AI service's normal subscription and usage limits still apply.</p></div><div><h3>Can I learn offline?</h3><p>Yes. Download a course and the standalone player from the library. Progress is saved in this browser; back it up before clearing site data.</p></div></div>
+ <button id="studio-kit">↓ Download reusable AI instructions</button></section></section>`
+ const get=id=>$('#'+id),raw=get('studio-raw'),note=get('studio-status'),results=get('studio-results')
+ let candidate=null,repair=null
+ // Links within this hash-routed app scroll without changing the application route.
+ main.querySelectorAll('.studio-steps a').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'instant'})})
+ if(locals.length){
+  get('new-mode').onclick=()=>{studioMode='new';studioInput=raw.value;studioPage()}
+  get('extend-mode').onclick=()=>{studioMode='extend';studioInput=raw.value;studioPage()}
+ }
+ const existing=()=>catalog.find(c=>c.id===get('studio-target').value&&!builtInIds.has(c.id))
+ const invalidate=()=>{candidate=null;repair=null;results.innerHTML='';get('studio-repair').hidden=true;note.textContent=''}
+ raw.oninput=()=>{studioInput=raw.value;invalidate()}
+ get('studio-target').onchange=()=>{studioTarget=get('studio-target').value;invalidate()}
+ get('studio-generate').onclick=()=>{
+  const topic=get('studio-topic').value.trim()
+  if(!topic){get('studio-request-note').textContent='Enter a topic first.';get('studio-topic').focus();return}
+  const request=extending?makeUnitRequest(existing(),topic):makeCourseRequest({
+   topic,level:get('studio-level').value,depth:get('studio-depth').value,goal:get('studio-goal').value,
+   source:get('studio-source').checked?'I will attach a PDF, notes or textbook in the AI conversation. Use it carefully and cite locations.':'No attached source required.'
+  })
+  get('studio-request').value=request;get('studio-request-box').hidden=false;get('studio-request-note').textContent=''
+ }
+ get('studio-copy').onclick=()=>studioCopy(get('studio-request'),get('studio-copy-note'))
+ get('studio-download').onclick=()=>saveTextFile('CourseKit-request.txt',get('studio-request').value)
+ get('studio-kit').onclick=()=>saveTextFile('CourseKit-authoring-kit.txt',builderGuide)
+ get('studio-choose').onclick=()=>get('studio-file').click()
+ async function loadFile(file){
+  if(!file)return
+  invalidate()
+  if(file.size>1_000_000){note.textContent='This file is too large. Ask your AI to build one unit at a time.';return}
+  try{raw.value=await file.text();studioInput=raw.value;check()}
+  catch{note.textContent='Could not read this file. Try downloading it again or pasting the response.'}
+ }
+ get('studio-file').onchange=()=>loadFile(get('studio-file').files[0])
+ get('studio-drop').ondragover=e=>{e.preventDefault();get('studio-drop').classList.add('dragging')}
+ get('studio-drop').ondragleave=()=>get('studio-drop').classList.remove('dragging')
+ get('studio-drop').ondrop=e=>{e.preventDefault();get('studio-drop').classList.remove('dragging');loadFile(e.dataTransfer.files[0])}
+ function show(c){
+  candidate=c
+  if(!extending&&catalog.some(x=>x.id===c.id))throw Error('A course with this name ID already exists. Ask your AI to give the new course a different ID, or choose Add a unit to my course.')
+  const count=c.lessons.reduce((n,l)=>n+l.tasks.length,0)
+  note.textContent='✓ Ready to learn! Course format and activities passed validation.'
+  results.innerHTML=`<div class="course-ready"><small>${esc(c.level)} · ${esc(c.category)}</small><h3>${esc(c.title)}</h3><p>${c.lessons.length} lessons · ${count} practice activities</p><p class="quiet">Format checked. Review factual accuracy and sources before relying on the material.</p><button id="studio-add" class="primary large">${extending?'Save new unit':'Add to my courses'} →</button><button id="studio-export">Download course file</button></div>`
+  get('studio-add').onclick=()=>{
+   try{addLocalCourse(candidate,extending);studioInput='';studioMode='new';location.hash=path(candidate)}
+   catch(e){note.textContent=e.message}
+  }
+  get('studio-export').onclick=()=>download(c.id+'.coursekit',c)
+ }
+ function check(){
+  invalidate();studioInput=raw.value
+  try{show(extending?studioAppend(existing(),raw.value,browserModules):studioCompile(raw.value,browserModules))}
+  catch(e){
+   candidate=null;note.textContent='Not ready yet. '+e.message
+   repair=extending?null:studioRepair(raw.value,e.message)
+   if(repair){
+    get('studio-repair').hidden=false
+    get('studio-repair-prompt').value='Fix only this CourseKit lesson. Keep its ID and valid content; return only the corrected lesson JSON. Error: '+repair.error+'\nLesson: '+JSON.stringify(repair.lesson)
+   }else{
+    results.innerHTML='<button id="studio-error-copy">Copy feedback for my AI</button><textarea id="studio-error-text" readonly hidden aria-label="Repair feedback"></textarea><p class="quiet">Ask your AI to correct the response, then paste the revised file above.</p>'
+    get('studio-error-copy').onclick=()=>{get('studio-error-text').value='CourseKit could not import your response. Please repair the existing course or unit in this conversation, keep all IDs stable, and return only complete JSON. Error: '+e.message;studioCopy(get('studio-error-text'),note)}
+   }
+  }
+ }
+ get('studio-check').onclick=check
+ get('studio-repair-copy').onclick=()=>studioCopy(get('studio-repair-prompt'),note)
+ get('studio-apply').onclick=()=>{
+  try{
+   const fixed=studioApplyRepair(raw.value,repair,get('studio-repaired').value,browserModules)
+   raw.value=fixed.raw;studioInput=fixed.raw;check()
+  }catch(e){note.textContent='Correction still needs work. '+e.message}
+ }
+}

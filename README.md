@@ -2,7 +2,7 @@
 
 **Turn a topic or source document into a course people can practice, share and improve.** CourseKit gives authors a common player, a compact JSON format and a growing set of reusable lessons and exercise types. A learner can download the result and study offline.
 
-[Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
+[Create a course in the browser](#create-a-course-with-your-ai) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
 ## Why this project exists
 
@@ -75,7 +75,7 @@ The longer-term test is whether learners can solve an unfamiliar problem a week 
 
 We want authors to be able to publish a course to a shared catalog, maintain their own collection, or hand someone a single file. A community catalog could make high-quality material easier to find, especially for subjects too specialized to sustain a commercial platform.
 
-The current catalog is a static collection of four pilots. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
+The current public catalog is a static collection of four pilots. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
 
 ## How we will measure success
 
@@ -106,7 +106,7 @@ Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/m
 
 **Explore the interfaces.** Choose **Read any lesson** and jump to the workshop, **Studio · Ship your own mini-course**. Choose **Try without credit** to experiment before completing the prerequisites. Repair the key, run both test cases, download the resulting package and import it back into your library. The [Academy field guide](docs/academy.md) links each unit to its implementation.
 
-The gear switches themes and saves or restores progress. Local file storage varies between browsers. Save a backup before moving the file. Imported courses stay in the current session. Keep the .coursekit file for next time.
+The gear switches themes and saves or restores progress. Local file storage varies between browsers. Save a backup before moving the file. Imported courses are saved in this browser when storage is available. Download each .coursekit file as a backup before clearing site data or moving devices.
 
 ## Build from source
 
@@ -119,6 +119,16 @@ npm run preview
 ```
 
 Open [the local preview](http://127.0.0.1:4173). Restart preview after each build. You can also open `dist/index.html` directly. To host independently, copy that file to a static directory. It embeds course data, styles, original pixel art and the runtime. Only deploy material you have permission to share.
+
+## Create a course with your AI
+
+No coding, API key or CourseKit account required. Open the player, choose **Create**, enter a topic and goal, and copy the generated request into your AI chat. If you have a PDF or notes, attach them in that AI conversation (not on CourseKit). Paste its returned JSON or select its course file in Studio. The same compiler used by the CLI checks the file locally. Inspect the result, then add it to your courses or download it. The browser saves imported courses and progress locally when storage is available.
+
+If a lesson fails validation, Studio generates a focused repair request and can apply the corrected lesson without rewriting the whole course. To add a unit to a personal course, choose **Create → Add a unit to my course**. The AI receives the existing outline and competency IDs, then returns only the added unit. CourseKit merges and validates it locally while retaining old lesson/task IDs.
+
+The copyable authoring kit is provider-neutral. A user needs access to an AI that can return text; their provider's own file and usage limits still apply. CourseKit does not call AI services, upload documents, or automatically verify factual accuracy. Community submission and moderation remain future work.
+
+To host this public site, run npm run build:site and serve dist/ as static files. This adds the downloadable offline player, authoring instructions, and version metadata. No server process or database is needed. See [public-site guide](docs/studio.md).
 
 ## Make your own
 

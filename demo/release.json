@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-alpha.4",
+  "release": "0.1.0-alpha.5",
   "plugins": {
     "author.course": {
       "version": 1,
@@ -95,5 +95,5 @@
       "sha256": "cd61ce11dddc8417486cc0cc2287ccfcd2870c234e34af8f9c3ec5d53e06df7a"
     }
   },
-  "player": "e08fed53dddde73e8e3bab447393988d8d73d7b462ecb74c119a64c36babf679"
+  "player": "53683d7292c17836d8e59fa0c131ff25674aa36ea353b35ac53aff440c7e65ca"
 }

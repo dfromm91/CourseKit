@@ -6,10 +6,16 @@ const $=sel=>document.querySelector(sel),main=$('main')
 const button=(href,label)=>`<a class="btn primary" href="#${href}">${esc(label)} <span class="arrow">→</span></a>`
 const art=name=>`<canvas aria-hidden="true" data-art="${esc(name)}"></canvas>`
 let store={},theme='auto',category='All courses',query=''
-function warn(){ $('#storage').textContent='Storage unavailable. Save a progress file before closing.' }
+const builtInIds=new Set(catalog.map(c=>c.id))
+let localCourses=[]
+function warn(){ $('#storage').textContent='Storage unavailable. Save your course and progress before closing.' }
 try {
  store=checkSave(JSON.parse(localStorage.getItem('ck.progress.1')||'{}'))
  theme=localStorage.getItem('ck.theme')||theme
+ const saved=JSON.parse(localStorage.getItem('ck.courses.1')||'[]')
+ if(Array.isArray(saved))for(const raw of saved.slice(0,25)){
+  try{const c=readPackage(JSON.stringify(raw));if(!catalog.some(x=>x.id===c.id)){catalog.push(c);localCourses.push(c)}}catch{}
+ }
 }catch{warn()}
 function persist(){
  try{localStorage.setItem('ck.progress.1',JSON.stringify(store));localStorage.setItem('ck.theme',theme)}catch{warn()}
@@ -26,6 +32,19 @@ function download(filename,obj) {
  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
+function addLocalCourse(c,replace=false){
+ const i=catalog.findIndex(x=>x.id===c.id)
+ if(i!==-1){guard(replace&&!builtInIds.has(c.id)&&c.version>catalog[i].version,'A course with this ID is already in your library. Choose a unique ID.');catalog[i]=c;localCourses=localCourses.map(x=>x.id===c.id?c:x)}
+ else{guard(localCourses.length<25,'Your local library has 25 imported courses. Remove one before adding another.');catalog.push(c);localCourses.push(c)}
+ try{localStorage.setItem('ck.courses.1',JSON.stringify(localCourses))}catch{warn();alert('Course added for this session. Browser storage is full or unavailable; download the course before closing.')}
+ category='All courses';query=''
+}
+function removeLocalCourse(c){
+ if(!confirm('Remove this course from your library? Saved progress is kept. Download the course first if you want a copy.'))return
+ localCourses=localCourses.filter(x=>x.id!==c.id);catalog.splice(catalog.indexOf(c),1)
+ try{localStorage.setItem('ck.courses.1',JSON.stringify(localCourses))}catch{warn()}
+ location.hash='library'
+}
 function upload(progress){
  const file=$('#upload')
  file.value=''
@@ -41,11 +60,10 @@ function upload(progress){
     if(!confirm('Replace current progress with this backup?'))return
     store=recovered;persist();$('dialog').close();render()
    }else{
-    const c=readPackage(raw)
-    if(catalog.some(x=>x.id===c.id))throw Error('This course ID is already in your library.')
-    catalog.push(c);category='All courses';query='';location.hash=path(c)
+    const c=studioCompile(raw,browserModules)
+    addLocalCourse(c);location.hash=path(c)
    }
-  }catch(e){alert('Import failed. '+e.message)}
+ }catch(e){alert('Import failed. '+e.message+' To repair an AI response, use Create a course.')}
  }
  file.click()
 }
@@ -59,16 +77,20 @@ function card(c,detail=false){
  const st=status(c,data(c))
  return `<article>${art(c.cover)}<div class="pad"><div class="eyebrow">${esc(c.category)}</div>
  <h2>${esc(c.title)}</h2><p>${esc(c.description)}</p>
- <small>${c.lessons.length} lessons  ·  ~${c.minutes} min</small>
+ <small>${c.lessons.length} lessons · ${c.minutes>=60?'~'+Math.round(c.minutes/60)+' hr':'~'+c.minutes+' min'}</small>
  ${st.done.size?`<progress aria-label="Lessons complete" max="${c.lessons.length}" value="${st.done.size}"></progress><small>${st.done.size} completed</small>`:''}
  ${detail?button(path(c,st.next||c.lessons[0]),st.next?st.done.size?'Continue':'Start course':'Replay course'):
- button(path(c),st.done.size?'View progress':'View course')}</div></article>`
+ button(path(c),st.done.size?'Continue learning':'Explore course')}</div></article>`
 }
 function library(){
  const categories=['All courses',...new Set(catalog.map(c=>c.category))]
- main.innerHTML=`<section class="hero">${art('header')}<div><h1>Course library</h1><p>${catalog.length} courses &nbsp;·&nbsp; ${catalog.reduce((n,c)=>n+c.lessons.length,0)} lessons</p></div></section>
+ const active=catalog.find(c=>status(c,data(c)).done.size&&status(c,data(c)).next)
+ main.innerHTML=`<section class="welcome-hero"><div class="hero-copy"><h1>Learn anything.<br><em>Make it yours.</em></h1><p>Build new skills with interactive courses, at your own pace. Explore the library or turn your favorite AI into a personal course creator.</p><div class="hero-actions">${active?`<a class="btn primary large" href="#course/${active.id}">Continue learning →</a>`:'<button class="primary large" id="browse-courses">Browse courses ↓</button>'}<a class="btn secondary large" href="#create">Create a course</a></div><p class="hero-note"><span>✓</span> Free to learn &nbsp; <span>✓</span> No account needed</p></div><div class="hero-visual">${art('header')}<div class="visual-card"><span class="visual-icon" aria-hidden="true">✦</span><div><strong>${catalog.length} courses to explore</strong><small>${catalog.reduce((n,c)=>n+c.lessons.length,0)} interactive lessons</small></div></div></div></section>
+ <section class="catalog-section"><div class="row catalog-title"><div><h2>Explore courses</h2><p>Choose something you're curious about.</p></div><button id="open">↑ Import a course</button></div>
  <div class="filters">${categories.map(s=>`<button class="${category===s?'active':''}" aria-pressed="${category===s}">${esc(s)}</button>`).join('')}<input type="search" placeholder="Search courses…" aria-label="Search courses" value="${esc(query)}"></div>
- <div class="grid"></div><div class="row foot"><small>CourseKit · Local preview</small><button id="open">＋ Import course</button></div>`
+ <div class="grid"></div></section>
+ <section class="create-banner"><div><h2>Can't find the course you want?</h2><p>Bring a topic, PDF or notes to the AI you already use. We'll help you create an interactive course from its response.</p></div><a class="btn primary large" href="#create">Make my own course →</a></section>
+ <footer class="site-footer"><div><strong>CourseKit</strong><small>Open learning for curious people.</small></div><div class="footer-links"><a href="#create">How to create a course</a><a href="https://github.com/dfromm91/CourseKit" target="_blank" rel="noreferrer">Project on GitHub ↗</a><button id="offline-copy">↓ Offline player</button></div></footer>`
  function filter(){
   $('.grid').innerHTML=catalog.filter(c=>(category==='All courses'||c.category===category)&&
     [c.title,c.category,c.description].join(' ').toLowerCase().includes(query.toLowerCase())).map(c=>card(c)).join('')||'<p>No matches. Try a different search or category.</p>'
@@ -77,13 +99,15 @@ function library(){
  main.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{category=b.textContent;library()})
  $('.filters input').oninput=e=>{query=e.target.value;filter()}
  $('#open').onclick=()=>upload(false)
+ if(!active)$('#browse-courses').onclick=()=>$('.catalog-section').scrollIntoView({block:'start'})
+ $('#offline-copy').onclick=()=>{const a=document.createElement('a');a.href='./CourseKit.html';a.download='CourseKit.html';if(location.protocol==='file:'){alert('You are already using an offline player. Keep this HTML file and download any imported courses.');return}a.click()}
  filter()
 }
 function landing(c){
  const st=status(c,data(c))
  main.innerHTML=`<div class="cols"><div>${card(c,true)}
- <p><small>${esc(c.level)} · No prior study required<br>${esc(c.author)} · v${c.version}<br>${esc(c.rights)}</small></p>
- <div class="workbar"><a class="btn" href="#guide/${c.id}/${c.lessons[0].id}">Read any lesson</a><button id="save">↓ Download course</button></div></div><section>
+ <p><small>${esc(c.level)}<br>${esc(c.author)} · v${c.version}<br>${esc(c.rights)}</small></p>
+ <div class="workbar"><a class="btn" href="#guide/${c.id}/${c.lessons[0].id}">Read any lesson</a><button id="save">↓ Download course</button>${builtInIds.has(c.id)?'':'<button id="remove-course">Remove from library</button>'}</div></div><section>
  <a href="#library">← Library</a><h1 class="unit">Learning path</h1>
  ${c.units.map(u=>`<h3 class="unit">${esc(u.title)}</h3>${c.lessons.filter(l=>l.unit===u.id).map(l=>{
  const open=st.available(l)
@@ -91,6 +115,7 @@ function landing(c){
  return open?`<a class="stop" href="#${path(c,l)}">${label}</a>`:`<button class="stop" disabled>${label}</button>`
  }).join('')}`).join('')}</section></div>`
  $('#save').onclick=()=>download(c.id+'.coursekit',c)
+ if(!builtInIds.has(c.id))$('#remove-course').onclick=()=>removeLocalCourse(c)
  draw()
 }
 function reference(c,citation,label){
@@ -207,6 +232,7 @@ function render(){
  else if(l&&page==='preview')lesson(c,l,0,true)
  else if(l&&status(c,data(c)).available(l))lesson(c,l)
  else if(c)landing(c)
+ else if(page==='create')studioPage()
  else if(['progress','practice'].includes(page))overview(page==='practice')
  else library()
  main.focus();window.scrollTo(0,0)

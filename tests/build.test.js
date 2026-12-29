@@ -275,3 +275,49 @@ test('all Academy activities, no-credit preview, course export and reimport',asy
  selected=[{value:'1'}];submit()
  assert.match(el('.feedback').textContent,/Course complete/)
 })
+
+test('public Studio creates a prompt, imports and persists a course, then adds one unit',t=>{
+ const {run,get}=project(t)
+ run('build')
+ const script=get('dist/index.html').split('<script type="module">')[1].split('</script>')[0]
+ const saved=new Map(),elements=new Map(),location={hash:'#create'}
+ let rerender
+ const el=k=>{
+  if(!elements.has(k))elements.set(k,{value:'',classList:{add(){},remove(){}},focus(){},firstChild:{focus(){}},
+   querySelectorAll:()=>[],insertAdjacentHTML(){},replaceChildren(){}})
+  return elements.get(k)
+ }
+ const ctx={location,document:{body:{dataset:{}},querySelector:el,querySelectorAll:()=>[]},
+   window:{addEventListener:(event,cb)=>{rerender=cb},scrollTo(){}},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},
+   alert:msg=>assert.fail(msg)}
+ runInNewContext(script,ctx,{timeout:2000})
+ assert.match(el('main').innerHTML,/Create a course/)
+ el('#studio-topic').value='Music theory'
+ el('#studio-level').value='Beginner'
+ el('#studio-depth').value='Practical foundations'
+ el('#studio-generate').onclick()
+ assert.match(el('#studio-request').value,/Topic: Music theory/)
+ const f=JSON.parse(get('examples/minimal.json'));f.id='music-test';f.title='Music test'
+ el('#studio-raw').value=JSON.stringify(f)
+ el('#studio-check').onclick()
+ assert.match(el('#studio-results').innerHTML,/Add to my courses/)
+ el('#studio-add').onclick()
+ assert.equal(location.hash,'course/music-test')
+ assert.equal(JSON.parse(saved.get('ck.courses.1'))[0].id,'music-test')
+ location.hash='#create';rerender()
+ el('#extend-mode').onclick();el('#studio-target').value='music-test'
+ el('#studio-topic').value='Next steps'
+ el('#studio-generate').onclick()
+ assert.match(el('#studio-request').value,/Extend my existing CourseKit course/)
+ const lesson=JSON.parse(JSON.stringify(f.units[0].lessons[0]));lesson.id='next';lesson.needs=['count']
+ el('#studio-raw').value=JSON.stringify({unit:{id:'two',title:'Next unit',lessons:[lesson]}})
+ el('#studio-check').onclick()
+ assert.match(el('#studio-results').innerHTML,/Save new unit/)
+ el('#studio-add').onclick()
+ assert.equal(JSON.parse(saved.get('ck.courses.1'))[0].lessons.length,2)
+ // New runtime with the same localStorage should immediately restore that course.
+ location.hash='#course/music-test'
+ runInNewContext(script,{...ctx},{timeout:2000})
+ assert.match(el('main').innerHTML,/Music test/)
+ assert.match(el('main').innerHTML,/Next unit/)
+})

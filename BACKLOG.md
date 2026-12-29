@@ -110,7 +110,7 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] J07 Document GitHub release and submission steps. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
 - [ ] J08 Validate community submissions in CI.
 - [x] J09 Pin releases to locked dependencies. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
-- [ ] J10 Document and test independent static hosting.
+- [ ] J10 Document and test independent static hosting. · build:site produces static assets and offline copy; docs/studio.md. Public Render verification still pending.
 
 ## K • Efficiency research — establish fixtures early, measure after I
 - [x] K01 Specify matched conditions, quality gates and metrics. · benchmarks/README.md
@@ -135,6 +135,17 @@ The latest implementation brief supersedes the earlier 136-item vision. Checked 
 - [x] L08 Document setup, authoring, extension, contribution and distribution. · README and docs/authoring.md
 - [x] L09 Version, changelog and reproduce release artifacts. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
 - [x] L10 Provide feedback channels and beta issue templates. · CONTRIBUTING.md, .github/ISSUE_TEMPLATE and tools/release.js
+
+## Public beta • Course Studio
+
+- [x] P01 Provider-neutral AI authoring kit and guided request · src/studio.js, web/studio.js
+- [x] P02 Compile pasted AI output or selected files in browser · tests/studio.test.js
+- [x] P03 Targeted lesson repair without replacing unrelated content · tests/studio.test.js
+- [x] P04 Expand an imported course with a single unit and stable progress · tests/studio.test.js
+- [x] P05 Store imported courses locally; download whenever needed · web/app.js
+- [ ] P06 Verify live static deployment and real-browser user journey
+- [ ] P07 Independent nontechnical-user usability study
+- [ ] P08 Moderated public course submissions and discovery beyond curated catalog
 
 ## Deferred • outside the MVP
 
