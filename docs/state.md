@@ -8,6 +8,18 @@ Verification used Node 24 with 56 passing tests, plugin conformance, clean build
 
 [Backlog](../BACKLOG.md) · [Plugin roadmap](plugin-roadmap.md) · [Prior simulated author audit](usability-audit-alpha6.md)
 
+## Live Alpha 7 checks
+
+Render deployed [90254cc](https://github.com/dfromm91/CourseKit/commit/90254cc4c5a67e17aaca2200c2256562ca750df6). The public home page, offline player, Toolbox package, catalog index, widget specifications, matrix specification, AI guide and full authoring kit matched the local build byte for byte. The version endpoint reported 0.1.0-alpha.7.
+
+A desktop Chrome walkthrough verified the following on the public site.
+
+- In [the vector lab](https://coursekit.onrender.com/#guide/toolbox/matrix-lab) one arrow-key step changed the input from (1, 2) to (1, 1.5) and the image from (5, 2) to (4, 1.5). The matrix exercise accepted the column (0, −1). The activity picker opened the transpose question without completing the previous sequence.
+- The ticket lab reduced the second augmented row to (0, −3, −15). On the number line, typing 1.40 and pressing Right produced 1.41 and passed the square-root check. XP stayed at zero throughout debug mode. Exiting removed the debug banner.
+- In [Studio](https://coursekit.onrender.com/#create), searching for “projection widget” narrowed 32 tools to math.plane. With the topic “Linear algebra” and default learner settings, the custom request with this single example used 7,399 characters. Including every example used 20,845 characters. These are prompt character counts only.
+
+This walkthrough covered the hosted desktop build. Offline browser behavior, mobile touch input, assistive technology and independent author review still need separate checks under PL19 and W06.
+
 ## Alpha 6 history
 
 90 of 110 original MVP checklist items checked. See [BACKLOG.md](../BACKLOG.md) for evidence and remaining work. These counts include authoring instructions and individual engineering tasks. They do not measure release readiness.
