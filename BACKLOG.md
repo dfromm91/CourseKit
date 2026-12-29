@@ -160,4 +160,4 @@ S1 competency types • S2 shared knowledge registry • S3 evidence graph • S
 - [x] T05 Add constraint-based graph routes and decision exercises accepting more than one valid construction. · graph.route and plan.constraints; independent oracle checks
 - [x] T06 Ship a playable toolbox course demonstrating the new tools and test malformed inputs, bounds and alternative answers. · courses/toolbox.json; tests/toolbox.test.js; three reusable modules
 - [x] T07 Conduct naive and skilled author trials; reproduce issues, fix priority failures and record remaining limitations. · docs/usability-audit-alpha6.md; independent agent retest; human study still open
-- [ ] T08 Verify offline/release consistency, documentation, public catalog and deployment. · Local checks below; live deployment to verify.
+- [x] T08 Verify offline/release consistency, documentation, public catalog and deployment. · 45 tests passed; catalog:check and release:check passed; Render release 8421349 live, version.json and catalog/index.json verified.
