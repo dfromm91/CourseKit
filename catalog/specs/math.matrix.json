@@ -1,0 +1,89 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.7",
+  "capability": {
+    "id": "math.matrix",
+    "version": 1,
+    "summary": "Calculate the entries of a transpose, matrix product or determinant.",
+    "fields": [
+      "op",
+      "left",
+      "right"
+    ],
+    "tags": [
+      "math",
+      "engineering"
+    ],
+    "usage": "op is product, transpose or determinant. left is a rectangular array of 1–4 rows and 1–4 columns of integers from −1000 to 1000. Only product takes right, with one row per left column. Use a single column for a vector. Determinant requires square input. Exact integer result computed automatically, including a 1×1 grid for a determinant. Omit answer.",
+    "example": {
+      "id": "practice",
+      "type": "math.matrix",
+      "q": "Apply the linear map to the column vector.",
+      "op": "product",
+      "left": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "right": [
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Take each row’s dot product with the column."
+    },
+    "conformance": {
+      "accept": [
+        [
+          [
+            8
+          ],
+          [
+            -2
+          ]
+        ],
+        [
+          [
+            "+08"
+          ],
+          [
+            "−2"
+          ]
+        ]
+      ],
+      "reject": [
+        [
+          [
+            8
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            8,
+            -2
+          ]
+        ],
+        null
+      ],
+      "invalid": {
+        "right": [
+          [
+            3
+          ]
+        ]
+      }
+    }
+  }
+}

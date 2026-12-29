@@ -1,3 +1,4 @@
+import {widgets,validateWidget} from './widgets.js'
 import {guard, registry, whole, isText} from './activities.js'
 export const validKey=s=>typeof s==='string' && s!=='constructor' && /^[a-z][a-z0-9-]{0,47}$/.test(s)
 const distinct=xs=>new Set(xs).size===xs.length
@@ -16,6 +17,7 @@ function publicData(c,lock){
   const units=c.units.map(u=>pickFields(u,['id','title']))
   const lessons=c.lessons.map(l=>{
     const lesson=pickFields(l,['id','unit','title','body','goal','example','needs','teaches','boss','graph','v','kind','assesses','ref','locator'])
+    if(l.widget)lesson.widget=pickFields(l.widget,['type','version','prompt',...widgets.get(l.widget.type).fields])
     if(l.sections)lesson.sections=l.sections.map(s=>pickFields(s,['title','text','example']))
     if(l.writing)lesson.writing=l.writing.map(s=>pickFields(s,['prompt','solution']))
     if(l.flow)lesson.flow=l.flow.map(step=>pickFields(step,['name','detail','sample']))
@@ -68,6 +70,7 @@ export function validateCourse(c) {
       if(l.flow!==undefined)guard(Array.isArray(l.flow)&&whole(l.flow.length,2,8)&&
         l.flow.every(s=>s&&isText(s.name)&&s.name.length<=60&&isText(s.detail)&&
         (s.sample===undefined||isText(s.sample))),'invalid flow')
+      if(l.widget!==undefined)used.add('widget:'+validateWidget(l.widget).id)
       if(l.graph!==undefined){
         guard(sequence(l.graph)&&l.graph.every(e=>typeof e==='string'&&/^[A-Z]{2}$/.test(e)&&e[0]!==e[1])&&
           distinct(l.graph.map(e=>[...e].sort().join('')))&&new Set(l.graph.join('')).size<=12,'invalid simple graph')
@@ -100,7 +103,7 @@ export function validateCourse(c) {
     if(!changed)break
   }
   guard(reached.size===skills.size,'CK08 prerequisite cycle')
-  const lock=Object.fromEntries([...used].sort().map(k=>[k,registry.get(k).version]))
+  const lock=Object.fromEntries([...used].sort().map(k=>[k,k.startsWith('widget:')?widgets.get(k.slice(7)).version:registry.get(k).version]))
   if(c.lock!==undefined)guard(c.lock&&Object.keys(c.lock).length===used.size &&
     [...used].every(k=>c.lock[k]===lock[k]),'CK09 incompatible capability lock')
   return publicData(c,lock)
@@ -120,7 +123,7 @@ export function compile(input,modules=new Map()) {
     guard(validKey(name)&&object(t)&&!('use' in t)&&!('id' in t),'CK11 invalid template '+name)
   }
   for(const [name,v] of Object.entries(requires)){
-    guard(registry.has(name)&&registry.get(name).version===v,'CK12 incompatible capability '+name)
+    guard((name.startsWith('widget:')?widgets.get(name.slice(7)):registry.get(name))?.version===v,'CK12 incompatible capability '+name)
   }
   function expand(raw){
     guard(object(raw),'invalid task: expected an object')

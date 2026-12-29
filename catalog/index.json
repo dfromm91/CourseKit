@@ -1,7 +1,7 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.6",
+  "release": "0.1.0-alpha.7",
   "description": "Installed capabilities; retrieve only the specifications needed.",
   "capabilities": [
     {
@@ -158,6 +158,16 @@
       "spec": "specs/math.fraction.json"
     },
     {
+      "id": "math.matrix",
+      "version": 1,
+      "summary": "Calculate the entries of a transpose, matrix product or determinant.",
+      "tags": [
+        "math",
+        "engineering"
+      ],
+      "spec": "specs/math.matrix.json"
+    },
+    {
       "id": "math.operation",
       "version": 1,
       "summary": "Seeded integer arithmetic with configurable operands and exact division.",
@@ -280,6 +290,19 @@
       "spec": "specs/process.trace.json"
     },
     {
+      "id": "scale.place",
+      "version": 1,
+      "summary": "Mark a point or an interval member on a number line.",
+      "tags": [
+        "math",
+        "science",
+        "history",
+        "timeline",
+        "chronology"
+      ],
+      "spec": "specs/scale.place.json"
+    },
+    {
       "id": "sequence.dependencies",
       "version": 1,
       "summary": "Order steps respecting a partial order; accept any topological ordering.",
@@ -313,6 +336,7 @@
       "spec": "specs/text.json"
     }
   ],
+  "widgets": "widgets.json",
   "modules": "modules.json",
   "courses": "courses.json",
   "themes": "themes.json"

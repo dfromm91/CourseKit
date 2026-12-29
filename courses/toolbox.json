@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "version": 1,
+  "version": 2,
   "id": "toolbox",
   "title": "CourseKit Toolbox",
   "category": "Learning",
   "description": "Explore interactive exercise types that verify structure, generate practice and accept alternate correct solutions.",
   "level": "Beginner",
-  "minutes": 45,
+  "minutes": 60,
   "author": "CourseKit",
   "rights": "0BSD",
   "theme": "academia",
@@ -416,6 +416,176 @@
               "directed": true,
               "maxCost": 8,
               "answer": "Start,Y,Finish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual",
+      "title": "Visual mathematics",
+      "lessons": [
+        {
+          "id": "place",
+          "title": "Find a position on a scale",
+          "goal": "Estimate a root and place a year on a timeline.",
+          "body": "Read the two ends first. Each large gap on a number line is a tick interval. The slider can move in smaller steps. Try the arrow keys, or type a value directly. A date question here uses whole numbered years on a linear scale.",
+          "example": "1.4 squared is 1.96. The square root of two must lie just above 1.4.",
+          "tasks": [
+            {
+              "id": "root",
+              "type": "scale.place",
+              "q": "Place √2 within 0.01 of its three-decimal approximation.",
+              "min": 0,
+              "max": 2,
+              "tick": 0.25,
+              "step": 0.01,
+              "target": 1.414,
+              "tolerance": 0.01,
+              "why": "Both 1.41 and 1.42 are within 0.01 of 1.414."
+            },
+            {
+              "id": "timeline",
+              "type": "scale.place",
+              "q": "In a fictional town, the first newspaper appeared in 1848. Place the year of its 25th anniversary.",
+              "min": 1800,
+              "max": 1900,
+              "tick": 10,
+              "step": 1,
+              "unit": "year",
+              "target": 1873,
+              "why": "Add 25 to 1848. The anniversary falls three years beyond 1870."
+            }
+          ]
+        },
+        {
+          "id": "matrix-lab",
+          "title": "Move a point with a matrix",
+          "goal": "Follow a point through a shear and compute a new image.",
+          "body": "Imagine sliding the top of a stack of cards sideways. Each card moves a distance proportional to its height. A horizontal shear adds a multiple of y to x and leaves y alone. In the diagram the first row [1, 2] produces x + 2y. The second row [0, 1] returns y.",
+          "example": "At (1, 2) the new horizontal coordinate is 1 + 2 × 2 = 5. The result is (5, 2).",
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              1,
+              2
+            ],
+            "v": [
+              0,
+              1
+            ],
+            "start": [
+              1,
+              2
+            ],
+            "prompt": "Keep x fixed. Predict what happens when y changes sign. Which points stay put?"
+          },
+          "tasks": [
+            {
+              "id": "shear",
+              "type": "math.matrix",
+              "q": "Apply the shear to a new column vector.",
+              "op": "product",
+              "left": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "right": [
+                [
+                  2
+                ],
+                [
+                  -1
+                ]
+              ],
+              "why": "The first row gives 2 − 2 = 0. The second gives −1."
+            },
+            {
+              "id": "orders",
+              "type": "math.matrix",
+              "q": "Each row gives the quantities of two products sold at one store. Transpose the table so each row describes one product.",
+              "op": "transpose",
+              "left": [
+                [
+                  2,
+                  7
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  6,
+                  4
+                ]
+              ],
+              "why": "Each old column becomes a new row. Keep store order unchanged."
+            }
+          ]
+        },
+        {
+          "id": "row-lab",
+          "title": "Reconstruct a ticket price",
+          "goal": "Read a solution from a reduced system.",
+          "body": "One adult ticket and two child tickets cost 17. Two adult tickets and one child ticket cost 19. Each row records the number of adult tickets, child tickets and the total cost. Subtracting twice the first purchase from the second cancels the adult price.",
+          "example": "The remaining equation is −3 times the child price equals −15. A child ticket costs 5.",
+          "widget": {
+            "type": "math.rows",
+            "version": 1,
+            "rows": [
+              [
+                1,
+                2,
+                17
+              ],
+              [
+                2,
+                1,
+                19
+              ]
+            ],
+            "prompt": "Before you advance, predict the new total in the second row. Then check the two prices against both purchases."
+          },
+          "tasks": [
+            {
+              "id": "adult",
+              "type": "number",
+              "q": "What is the price of one adult ticket?",
+              "answer": 7,
+              "why": "Remove the cost of two child tickets from 17."
+            },
+            {
+              "id": "prices",
+              "type": "math.matrix",
+              "q": "Apply the ticket prices to two new baskets. Give both totals.",
+              "op": "product",
+              "left": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "right": [
+                [
+                  7
+                ],
+                [
+                  5
+                ]
+              ],
+              "why": "Multiply each ticket count by its price and add across the row."
             }
           ]
         }

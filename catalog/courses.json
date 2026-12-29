@@ -1,7 +1,7 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.6",
+  "release": "0.1.0-alpha.7",
   "courses": [
     {
       "id": "academy",
@@ -195,26 +195,31 @@
     },
     {
       "id": "toolbox",
-      "version": 1,
+      "version": 2,
       "title": "CourseKit Toolbox",
       "category": "Learning",
       "level": "Beginner",
       "description": "Explore interactive exercise types that verify structure, generate practice and accept alternate correct solutions.",
-      "minutes": 45,
-      "lessonCount": 10,
+      "minutes": 60,
+      "lessonCount": 13,
       "capabilities": {
         "choice": 1,
         "classify.groups": 1,
         "data.aggregate": 1,
         "data.table": 1,
         "graph.route": 1,
+        "math.matrix": 1,
         "math.operation": 1,
         "math.polynomial": 1,
         "math.quantity": 1,
         "math.range": 1,
+        "number": 1,
         "plan.constraints": 1,
         "process.trace": 1,
-        "sequence.dependencies": 1
+        "scale.place": 1,
+        "sequence.dependencies": 1,
+        "widget:math.plane": 1,
+        "widget:math.rows": 1
       },
       "competencies": [
         "units",
@@ -226,7 +231,10 @@
         "dependencies",
         "trace",
         "plan-resources",
-        "routes"
+        "routes",
+        "place",
+        "matrix-lab",
+        "row-lab"
       ],
       "package": "toolbox.coursekit"
     }

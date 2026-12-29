@@ -1,0 +1,63 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.7",
+  "widgets": [
+    {
+      "id": "math.plane",
+      "version": 1,
+      "summary": "Explore a combination, a 2D map or a perpendicular projection.",
+      "usage": "Use mode combine (u,v are vectors), map (u,v are matrix rows) or project (only u, a nonzero direction). Supply start as two initial slider values. Pairs use integers or halves in [−5,5], matrix rows also allow thousandths. Include a prediction prompt.",
+      "fields": [
+        "mode",
+        "u",
+        "v",
+        "start"
+      ],
+      "example": {
+        "type": "math.plane",
+        "version": 1,
+        "mode": "map",
+        "u": [
+          2,
+          1
+        ],
+        "v": [
+          0,
+          1
+        ],
+        "start": [
+          1,
+          1
+        ],
+        "prompt": "Predict the image of (0, 1). Move the sliders and check."
+      }
+    },
+    {
+      "id": "math.rows",
+      "version": 1,
+      "summary": "Step through exact row reduction of an augmented linear system.",
+      "usage": "rows is an augmented matrix with 1–3 rows and 2–4 columns of integers within ±30. Last column holds the constants. Include a prediction prompt.",
+      "fields": [
+        "rows"
+      ],
+      "example": {
+        "type": "math.rows",
+        "version": 1,
+        "rows": [
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            3,
+            4,
+            11
+          ]
+        ],
+        "prompt": "Predict the second row after eliminating its first entry."
+      }
+    }
+  ]
+}

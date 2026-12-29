@@ -28,8 +28,8 @@ test('recommendations are scoped and direct keywords win',()=>{
 })
 test('toolbox covers each new capability and every witness passes',()=>{
  const c=compile(get('courses/toolbox.json'),mods)
- assert.equal(c.lessons.length,10)
- const types=['math.quantity','math.range','math.polynomial','math.operation','classify.groups','data.table','process.trace','graph.route','plan.constraints','data.aggregate','sequence.dependencies']
+ assert.equal(c.lessons.length,13)
+ const types=['math.matrix','scale.place','math.quantity','math.range','math.polynomial','math.operation','classify.groups','data.table','process.trace','graph.route','plan.constraints','data.aggregate','sequence.dependencies']
  assert.ok(types.every(id=>Object.hasOwn(c.lock,id)))
  for(const l of c.lessons)for(const a of l.tasks){
   const item=instance(a,212)
@@ -65,4 +65,29 @@ test('arithmetic seeds always produce exact bounded quotients',()=>{
   seen.add(item.q)
  }
  assert.ok(seen.size>100)
+})
+import {findTools,toolCatalog,selectedWidgets} from '../src/catalog.js'
+import {fullAuthoringKit,repairTools,makeUnitRequest} from '../src/studio.js'
+test('search includes widgets and discovery stays separate from full configuration examples',()=>{
+ const ids=q=>findTools(q).map(s=>s.id)
+ assert.ok(ids('MATRIX').includes('math.matrix'))
+ assert.ok(ids('projection widget').includes('math.plane'))
+ assert.ok(ids('timeline').includes('scale.place'))
+ assert.deepEqual(ids('notarealtool'),[])
+ const topic='Linear algebra',request=mode=>makeCourseRequest({topic,capabilities:{mode,selected:['math.rows']}})
+ const smart=request('smart'),basic=request('basic'),custom=request('custom'),full=fullAuthoringKit()
+ for(const s of toolCatalog().filter(t=>t.kind!=='basic')){
+  assert.ok(smart.includes(s.id+'@'+s.version))
+  assert.ok(full.includes(JSON.stringify(s.example)))
+ }
+ assert.ok(basic.length<smart.length&&smart.length<request('full').length)
+ assert.doesNotMatch(basic,/math\.plane@/)
+ assert.match(custom,/math\.rows@1/)
+ assert.doesNotMatch(custom,/math\.matrix@1/)
+ assert.equal(selectedWidgets({mode:'custom',selected:['math.rows']}).length,1)
+ const repair=repairTools({lesson:{tasks:[{use:'m'}]},templates:{m:{type:'math.matrix'}},defaults:{}})
+ assert.match(repair,/math\.matrix@1/)
+ assert.doesNotMatch(repair,/graph\.route/)
+ const c=compile(get('examples/minimal.json'))
+ assert.match(makeUnitRequest(c,topic,{mode:'custom',selected:['math.plane']}),/math\.plane@1/)
 })

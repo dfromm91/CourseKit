@@ -5,7 +5,8 @@ import {readFileSync as read, writeFileSync as write, readdirSync, mkdirSync, re
 import {createServer} from 'node:http'
 import {compile,readPackage} from '../src/model.js'
 import {registry,manifests} from '../src/activities.js'
-import {capabilitySpecs} from '../src/catalog.js'
+import {widgetSpecs} from '../src/widgets.js'
+import {capabilitySpecs,findTools} from '../src/catalog.js'
 
 const load=file=>read(file,'utf8')
 const json=file=>JSON.parse(load(file))
@@ -40,7 +41,7 @@ try {
   else if(cmd==='usage')console.log(JSON.stringify(usage(json(file))))
   else if(cmd==='find')console.log(JSON.stringify(search(indexSource(file),process.argv.slice(4).join(' '))))
   else if(cmd==='verify')console.log(verifyRefs(indexSource(file),buildCourse(process.argv[4]),process.argv[5]),'verified references')
-  else if(cmd==='capabilities')console.log(JSON.stringify({types:[...registry.keys()],manifests:manifests(),specifications:capabilitySpecs(),modules:[...mods.keys()]}))
+  else if(cmd==='capabilities')console.log(JSON.stringify(file?findTools(process.argv.slice(3).join(' ')):{widgets:widgetSpecs(),types:[...registry.keys()],manifests:manifests(),specifications:capabilitySpecs(),modules:[...mods.keys()]}))
   else if(cmd==='new')write(file,load('examples/minimal.json'),{flag:'wx'})
   else if(cmd==='preview') {
     const html=load('dist/index.html')
@@ -58,12 +59,12 @@ try {
     }
     if(cmd==='build') {
       // Trusted project modules only. Keep imports single-line and named exports.
-      const js=['src/activities.js','src/model.js','src/catalog.js','src/studio.js','web/art.js','web/views.js','src/plugins.js']
+      const js=['src/activities.js','src/widgets.js','src/model.js','src/catalog.js','src/studio.js','web/art.js','web/views.js','src/plugins.js']
         .map(f=>load(f).replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n')
       const player=js+'\n'+bundledPlugins+'\n'+load('web/studio.js').replace(/^import .*$/gm,'').replace(/^export /gm,'')+'\n'+load('web/app.js').replace(/^import .*$/gm,'')
       const payload=JSON.stringify(JSON.stringify(courses)).replaceAll('<','\\u003c')
       const modulePayload=JSON.stringify(JSON.stringify([...mods])).replaceAll('<','\\u003c')
-      const html=load('web/shell.html').replace('/*STYLES*/',()=>load('web/style.css'))
+      const html=load('web/shell.html').replace('/*STYLES*/',()=>load('web/reader.css')+load('web/style.css'))
         .replace('/*APP*/',()=>'const catalog=JSON.parse('+payload+');\nconst browserModules=new Map(JSON.parse('+modulePayload+'));\n'+player)
       mkdirSync('dist',{recursive:true})
       for(const [f,data] of [...courses.map(c=>[c.id+'.coursekit',JSON.stringify(c)]),['index.html',html]]) {

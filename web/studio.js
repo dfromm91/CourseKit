@@ -1,7 +1,7 @@
 import {esc} from './views.js'
-import {builderGuide,makeCourseRequest,makeUnitRequest,studioCompile,studioAppend,studioRepair,studioApplyRepair,studioWarnings} from '../src/studio.js'
+import {compatibleEdition,fullAuthoringKit,repairTools,makeCourseRequest,makeUnitRequest,studioCompile,studioAppend,studioRepair,studioApplyRepair,studioWarnings} from '../src/studio.js'
 
-import {capabilitySpecs,commonTypes,selectCapabilities,themes} from '../src/catalog.js'
+import {toolCatalog,findTools,selectedWidgets,selectCapabilities,themes} from '../src/catalog.js'
 
 let studioInput='',studioMode='new',studioTarget=''
 function saveTextFile(name,text){
@@ -14,6 +14,7 @@ async function studioCopy(textarea,indicator){
  catch{textarea.hidden=false;textarea.focus();textarea.select();indicator.textContent='Text selected. Press Ctrl+C or Command+C to copy.'}
 }
 function studioPage(){
+ const tools=toolCatalog()
  const locals=catalog.filter(c=>!builtInIds.has(c.id))
  const extending=studioMode==='extend'&&locals.length>0
  main.innerHTML=`<section class="studio-wrap">
@@ -30,9 +31,13 @@ function studioPage(){
  <label class="field" ${extending?'hidden':''}>What do you want to achieve? <span class="optional">Optional</span><textarea id="studio-goal" rows="2" placeholder="e.g. Be able to read and interpret research papers" maxlength="1000"></textarea></label>
  <label class="check-line" ${extending?'hidden':''}><input id="studio-source" type="checkbox"> I have a PDF, textbook or notes to use with my AI</label>
  <details class="studio-options"><summary>Customize practice tools and appearance</summary>
- <label class="field">Practice tools<select id="studio-tools"><option value="smart">Recommend tools for my topic</option><option value="basic">Basic questions only (shortest request)</option><option value="custom">Choose my own tools</option></select></label>
- <p class="quiet">All requests include basic quizzes. Recommended tools add focused instructions. Choose your own for specific exercises.</p>
- <div id="studio-custom" hidden class="capability-list">${capabilitySpecs().filter(s=>!commonTypes.includes(s.id)).map(s=>`<label class="check-line"><input type="checkbox" data-capability="${esc(s.id)}"><span><strong>${esc(s.summary)}</strong><small>${esc(s.id)} · v${s.version}</small></span></label>`).join('')}</div>
+ <label class="field">Practice tools<select id="studio-tools"><option value="smart">Recommend tools for my topic</option><option value="basic">Basic questions only (shortest request)</option><option value="custom">Choose my own tools</option><option value="full">All tool examples (longest request)</option></select></label>
+ <p class="quiet">Recommended gives your AI a short tool directory and examples for your topic. Choose your own to send only selected examples. All tools includes every example for AIs without browsing.</p>
+ <div id="studio-custom" hidden>
+ <label class="field">Find an activity or widget<input id="tool-search" type="search" placeholder="Try matrix, timeline or graph" maxlength="120"></label>
+ <p id="tool-count" class="quiet" role="status"></p>
+ <div class="capability-list">${tools.map(s=>`<label class="check-line" data-tool="${esc(s.id)}"><input type="checkbox" ${s.kind==='basic'?'disabled checked':`data-capability="${esc(s.id)}"`}><span><strong>${esc(s.summary)}</strong><small>${esc(s.id)} · v${s.version} · ${s.kind==='basic'?'Always included':s.kind==='widget'?'Ungraded widget':'Graded activity'}</small></span></label>`).join('')}</div>
+ </div>
  <label class="field" ${extending?'hidden':''}>Course appearance<select id="studio-theme"><option value="">Let my AI choose</option>${themes.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')}</select></label>
  <p class="quiet"><a href="https://coursekit.onrender.com/AI.md" target="_blank" rel="noopener">Full AI authoring guide</a> · <a href="https://coursekit.onrender.com/catalog/index.json" target="_blank" rel="noopener">Tool catalog</a></p>
  </details>
@@ -55,7 +60,7 @@ function studioPage(){
  </section>
  </div>
  <section class="studio-help"><h2>A little help getting started</h2><div class="help-grid"><div><h3>Can I use my own PDF?</h3><p>Yes. Attach it to the AI chat along with your request. Only share files you have permission to use. CourseKit imports the generated course, not the PDF itself.</p></div><div><h3>Do I need to pay?</h3><p>No CourseKit account or API key is needed. Your AI service's normal subscription and usage limits still apply.</p></div><div><h3>Can I learn offline?</h3><p>Yes. Download a course and the standalone player from the library. Progress is saved in this browser; back it up before clearing site data.</p></div></div>
- <button id="studio-kit">↓ Download reusable AI instructions</button></section></section>`
+ <button id="studio-kit">↓ Download reusable AI instructions with every tool example</button></section></section>`
  const get=id=>$('#'+id),raw=get('studio-raw'),note=get('studio-status'),results=get('studio-results')
  let candidate=null,repair=null
  // Links within this hash-routed app scroll without changing the application route.
@@ -72,8 +77,15 @@ function studioPage(){
  for(const id of ['studio-topic','studio-level','studio-depth','studio-goal','studio-source','studio-theme']){
   get(id).oninput=()=>{if(!get('studio-request-box').hidden)staleRequest()}
  }
- get('studio-tools').onchange=()=>{get('studio-custom').hidden=get('studio-tools').value!=='custom';if(!get('studio-request-box').hidden)staleRequest()}
- get('studio-custom').onchange=()=>{if(!get('studio-request-box').hidden)staleRequest()}
+ const filterTools=()=>{
+  const shown=new Set(findTools(get('tool-search').value,tools).map(s=>s.id))
+  for(const label of main.querySelectorAll('[data-tool]'))label.hidden=!shown.has(label.getAttribute('data-tool'))
+  const count=main.querySelectorAll('[data-capability]:checked').length
+  get('tool-count').textContent=(shown.size?shown.size+' of '+tools.length+' tools':'No matches. Try another word.')+' · '+count+' optional selected'
+ }
+ get('tool-search').oninput=filterTools
+ get('studio-tools').onchange=()=>{filterTools();get('studio-custom').hidden=get('studio-tools').value!=='custom';if(!get('studio-request-box').hidden)staleRequest()}
+ get('studio-custom').onchange=()=>{filterTools();if(!get('studio-request-box').hidden)staleRequest()}
  const capabilities=()=>({mode:get('studio-tools').value||'smart',selected:[...main.querySelectorAll('[data-capability]:checked')].map(n=>n.getAttribute('data-capability'))})
  if(!extending)get('studio-sample').onclick=()=>{
   raw.value=JSON.stringify({format:1,version:1,id:'try-coursekit',title:'Try CourseKit',category:'Learning',description:'One sample lesson to try the player.',level:'Beginner',minutes:2,author:'CourseKit',rights:'0BSD',units:[{id:'start',title:'A small example',lessons:[{id:'estimate',title:'Read a map scale',goal:'Convert a map distance into a real distance.',body:'A scale of 1 cm to 1 km means that each centimetre on the map represents one kilometre in the real world.',example:'3 cm represents 3 km.',tasks:[{id:'distance',type:'number',q:'At this scale, what is the distance in km for 5 cm?',answer:5,why:'Multiply the map distance by one kilometre per centimetre.'}]}]}]},null,2)
@@ -86,13 +98,14 @@ function studioPage(){
    topic,capabilities:capabilities(),theme:get('studio-theme').value,level:get('studio-level').value,depth:get('studio-depth').value,goal:get('studio-goal').value,
    source:get('studio-source').checked?'I will attach a PDF, notes or textbook in the AI conversation. Use it carefully and cite locations.':'No attached source required.'
   })
-  const recommended=selectCapabilities({...capabilities(),topic,prior:extending?Object.keys(existing().lock):[]})
-  get('studio-selected').textContent=recommended.length?'Included optional tools: '+recommended.map(s=>s.id).join(', ')+'.':'Included: standard quizzes. No advanced tool specifications.'
+  const options={...capabilities(),topic,prior:extending?Object.keys(existing().lock):[]}
+  const recommended=[...selectCapabilities(options),...selectedWidgets(options)]
+  get('studio-selected').textContent=request.length.toLocaleString()+' characters · '+(recommended.length?'Examples included for '+recommended.map(s=>s.id).join(', ')+'.':'Standard quizzes included.')
   get('studio-request').value=request;get('studio-request-box').hidden=false;get('studio-request-note').textContent=''
  }
  get('studio-copy').onclick=()=>studioCopy(get('studio-request'),get('studio-copy-note'))
  get('studio-download').onclick=()=>saveTextFile('CourseKit-request.txt',get('studio-request').value)
- get('studio-kit').onclick=()=>saveTextFile('CourseKit-authoring-kit.txt',builderGuide)
+ get('studio-kit').onclick=()=>saveTextFile('CourseKit-authoring-kit.txt',fullAuthoringKit())
  get('studio-choose').onclick=()=>get('studio-file').click()
  async function loadFile(file){
   if(!file)return
@@ -107,13 +120,14 @@ function studioPage(){
  get('studio-drop').ondrop=e=>{e.preventDefault();get('studio-drop').classList.remove('dragging');loadFile(e.dataTransfer.files[0])}
  function show(c){
   candidate=c
-  if(!extending&&catalog.some(x=>x.id===c.id))throw Error('A course with this name ID already exists. Ask your AI to give the new course a different ID, or choose Add a unit to my course.')
+  const edition=!extending&&compatibleEdition(localCourses.find(x=>x.id===c.id),c)
+  if(!edition&&!extending&&catalog.some(x=>x.id===c.id))throw Error('A course with this name ID already exists. Ask your AI to give the new course a different ID, or choose Add a unit to my course.')
   const count=c.lessons.reduce((n,l)=>n+l.tasks.length,0)
   note.textContent='✓ Ready to learn! Course format and activities passed validation.'
   const warnings=studioWarnings(raw.value,c)
-  results.innerHTML=`<div class="course-ready"><small>${esc(c.level)} · ${esc(c.category)}</small><h3>${esc(c.title)}</h3><p>${c.lessons.length} lessons · ${count} practice activities</p><p class="quiet">Format checked. Review factual accuracy and sources before relying on the material.</p>${warnings.length?`<details open class="studio-warnings"><summary>Review ${warnings.length} configuration note${warnings.length===1?'':'s'}</summary><ul>${warnings.map(w=>'<li>'+esc(w)+'</li>').join('')}</ul></details>`:''}<button id="studio-add" class="primary large">${extending?'Save new unit':'Add to my courses'} →</button><button id="studio-export">Download course file</button></div>`
+  results.innerHTML=`<div class="course-ready"><small>${esc(c.level)} · ${esc(c.category)}</small><h3>${esc(c.title)}</h3><p>${c.lessons.length} lessons · ${count} practice activities</p><p class="quiet">Format checked. Review factual accuracy and sources before relying on the material.</p>${warnings.length?`<details open class="studio-warnings"><summary>Review ${warnings.length} configuration note${warnings.length===1?'':'s'}</summary><ul>${warnings.map(w=>'<li>'+esc(w)+'</li>').join('')}</ul></details>`:''}<button id="studio-add" class="primary large">${extending?'Save new unit':edition?'Update my course':'Add to my courses'} →</button><button id="studio-export">Download course file</button></div>`
   get('studio-add').onclick=()=>{
-   try{addLocalCourse(candidate,extending);studioInput='';studioMode='new';location.hash=path(candidate)}
+   try{addLocalCourse(candidate,extending||edition&&confirmEdition(candidate));studioInput='';studioMode='new';location.hash=path(candidate)}
    catch(e){note.textContent=e.message}
   }
   get('studio-export').onclick=()=>download(c.id+'.coursekit',c)
@@ -126,7 +140,7 @@ function studioPage(){
    repair=extending?null:studioRepair(raw.value,e.message)
    if(repair){
     get('studio-repair').hidden=false
-    get('studio-repair-prompt').value='Fix only this CourseKit lesson. Keep its ID and valid content; return only the corrected lesson JSON. Error: '+repair.error+'\nLesson: '+JSON.stringify(repair.lesson)+'\nInherited defaults: '+JSON.stringify(repair.defaults)+'\nReferenced templates: '+JSON.stringify(repair.templates)+'\nIf an inherited value is wrong, override it on the repaired task; do not change shared templates.'
+    get('studio-repair-prompt').value='Fix only this CourseKit lesson. Keep its ID and valid content; return only the corrected lesson JSON. Error: '+repair.error+'\nLesson: '+JSON.stringify(repair.lesson)+'\nInherited defaults: '+JSON.stringify(repair.defaults)+'\nReferenced templates: '+JSON.stringify(repair.templates)+'\nIf an inherited value is wrong, override it on the repaired task; do not change shared templates.\n'+repairTools(repair)
    }else{
     results.innerHTML='<button id="studio-error-copy">Copy feedback for my AI</button><textarea id="studio-error-text" readonly hidden aria-label="Repair feedback"></textarea><p class="quiet">Ask your AI to correct the response, then paste the revised file above.</p>'
     get('studio-error-copy').onclick=()=>{get('studio-error-text').value='CourseKit could not import your response. Please repair the existing course or unit in this conversation, keep all IDs stable, and return only complete JSON. Error: '+e.message;studioCopy(get('studio-error-text'),note)}

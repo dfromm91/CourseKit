@@ -4,6 +4,54 @@
 
 [Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#create) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
+## What you can try in Alpha 7
+
+The [public player](https://coursekit.onrender.com) includes five courses with 115 lessons, 30 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
+
+| Try it | What to look for |
+| --- | --- |
+| [Transform a point](https://coursekit.onrender.com/#guide/toolbox/matrix-lab) | Move the input vector. Watch the unit square and circle change, then compute the image in a matrix grid. |
+| [Solve a system](https://coursekit.onrender.com/#guide/toolbox/row-lab) | Step through exact row operations, go back a step and check two ticket prices. |
+| [Place a value](https://coursekit.onrender.com/#guide/toolbox/place) | Estimate a square root or place an anniversary on a timeline with the slider or numeric input. |
+| [Build a course](https://coursekit.onrender.com/#create) | Search for a tool, copy a tailored request, then drop in the JSON your AI returns. You can also write the file by hand. |
+
+**Review an entire course.** Open the gear for **Library settings → Unlock all courses for debugging**. Choose any lesson in any course, including personal imports. Use **Jump to activity** to inspect a later exercise directly. A banner stays visible. Answers give feedback without changing XP, review history or completions. **Exit debug mode** restores prerequisites. This setting lasts for the tab session when session storage is available.
+
+**Update a personal course.** Import its newer JSON or `.coursekit` package. CourseKit offers a confirmation if the ID matches, the version increases and all existing graded tasks are preserved under the same IDs. Download a backup first if you need the previous readings. Newly added tasks still need completion. The built-in library cannot be overwritten this way.
+
+## Give an AI the right context
+
+In [Create](https://coursekit.onrender.com/#create), expand **Customize practice tools and appearance**. The player can generate four kinds of requests. Each explains the format, how lessons fit together, and who handles grading and progress.
+
+| Practice tools | What goes into the request |
+| --- | --- |
+| Recommended | A compact directory of installed tools plus full examples for up to five relevant activities and matching widgets |
+| Basic | The seven standard question types and core format, with optional tools excluded |
+| Choose my own tools | Search by name, subject or purpose such as `matrix`, `timeline` or `projection widget`. Only selected extras get examples. |
+| All tool examples | Every installed activity and widget contract for a model without browsing. This is the longest request. |
+
+Studio shows the request length in characters. This helps compare prompt sizes. Actual model token usage and learning gains still need measurement. The [complete authoring kit](https://coursekit.onrender.com/CourseKit-authoring-kit.txt) is also available as plain text. An agent with repository access can start at [AI.md](AI.md), search with `node tools/ck.js capabilities "matrix"` and read just the relevant [specifications](catalog/specs/) and [widget examples](catalog/widgets.json).
+
+### Author a math lesson
+
+Use `"category":"Mathematics"` for a bundled serif reading font and bracketed numeric matrices in prose such as `[[1,2],[3,-1]]`. Text stays plain. The player supports small rectangular arrays and Unicode notation, without a general TeX engine. A graded task can ask for a product without storing another answer key.
+
+```json
+{
+  "id": "apply-map",
+  "type": "math.matrix",
+  "q": "Apply the shear to the column vector.",
+  "op": "product",
+  "left": [[1, 2], [0, 1]],
+  "right": [[2], [-1]],
+  "why": "The first row gives 2 − 2 = 0. The second gives −1."
+}
+```
+
+Use [math.matrix](catalog/specs/math.matrix.json) for exact integer products, transposes and small determinants. Use [scale.place](catalog/specs/scale.place.json) for a bounded numeric target or interval. Add [math.plane or math.rows](docs/widgets.md) as a lesson widget when learners should experiment before answering.
+
+**Need a custom simulator?** First search the installed tools. For a new interaction, [write a trusted widget](docs/widgets.md#register-a-custom-interaction), register its version and rebuild. Other authors can then configure it in JSON. For custom scoring, [write an activity plugin](docs/plugins.md). Imported course files can only select installed implementations.
+
 ## Why this project exists
 
 Some subjects have excellent reference material and almost nowhere to practice. Imagine learning from a manual for an obscure processor. You can read what an instruction does, but you still need a place to write a few lines, see where your reasoning broke down and try another problem. Building that environment from scratch can cost more time than writing the lessons.
@@ -51,11 +99,11 @@ A register exercise should accept different programs that compute the same resul
 
 **Try the plugins.** Download the [Plugin Lab package](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/plugin-lab.coursekit) and choose **Import course** in the downloaded player. Enter an equivalent fraction or check an incomplete set to see how the validators respond.
 
-**Write your own.** The [plugin tutorial](docs/plugins.md) installs a third validator with one JavaScript file and a manifest entry. The same code runs in the CLI and offline player. Study [math.fraction](plugins/math.fraction.js) for a grading rule that reuses the text input or [sets.intersection](plugins/sets.intersection.js) for a plugin that supplies its own control and partial-credit feedback.
+**Write your own.** The [plugin tutorial](docs/plugins.md) installs a new validator with one JavaScript file and a manifest entry. The same code runs in the CLI and offline player. Study [math.fraction](plugins/math.fraction.js) for a grading rule that reuses the text input or [sets.intersection](plugins/sets.intersection.js) for a plugin that supplies its own control and partial-credit feedback.
 
 The expanded Discrete Mathematics course adds [logic.table](plugins/logic.table.js), [math.congruence](plugins/math.congruence.js) and [graph.select](plugins/graph.select.js). Their reusable models generate truth tables from Boolean expressions, accept any valid integer witness and grade graph selections against structural constraints.
 
-**Alpha 6 toolbox.** [Try the ten-lesson Toolbox course](https://coursekit.onrender.com/#course/toolbox). Eleven additional validators and generators cover unit conversions, integer polynomial equivalence, numeric bounds, seeded arithmetic, classification, tabular completion, derived statistics, integer state traces, dependency ordering, weighted routes, and multi-resource constraints. They make 28 registered capabilities (18 standalone plugins). Three new reusable modules demonstrate tabular interpretation, prerequisite planning and resource selection. The [AI entrypoint](AI.md) and [versioned capability catalog](catalog/index.json) are generated from the same installed registry, with exact per-type examples. Studio includes basic, topic-recommended or explicitly chosen tools; fetching the catalog is optional.
+**Explore the toolbox.** [Thirteen short lessons](https://coursekit.onrender.com/#course/toolbox) cover quantities, polynomials, classification, tables, constraints, routes, matrices and scales. Ten built-in activities and twenty independently registered activity plugins share the [generated catalog](catalog/index.json). Two ungraded widgets use a [separate manifest](plugins/widgets.json).
 
 Developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
 
@@ -77,7 +125,7 @@ The longer-term test is whether learners can solve an unfamiliar problem a week 
 
 We want authors to be able to publish a course to a shared catalog, maintain their own collection, or hand someone a single file. A community catalog could make high-quality material easier to find, especially for subjects too specialized to sustain a commercial platform.
 
-The current public catalog includes four subject pilots plus the ten-lesson CourseKit Toolbox. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
+The current public catalog includes four subject pilots plus the 13-lesson CourseKit Toolbox. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
 
 ## How we will measure success
 
@@ -97,14 +145,15 @@ The [backlog](BACKLOG.md) tracks individual acceptance checks and the [project s
 
 ## Play
 
-Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) and open the saved file in a modern browser. The four pilots run offline with no account, subscription or API key. External reading links need a connection. Start with **Discrete Mathematics → View course → Start course** for a proof-oriented course, or **CourseKit Academy** to learn the framework.
+Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) and open the saved file in a modern browser. All five courses run offline with no account, subscription or API key. External reading links need a connection. Start with **Discrete Mathematics → View course → Start course** for a proof-oriented course, or **CourseKit Academy** to learn the framework.
 
-| Pilot | Lessons | Try this |
+| Course | Lessons | Try this |
 | --- | ---: | --- |
 | [CourseKit Academy](docs/academy.md) | 26 | Trace the compiler, player and plugins, then ship your own mini-course |
 | ArmQuest | 6 | Write a short program for a four-register teaching model |
 | [Discrete Mathematics](docs/discrete.md) | 62 | Work through proofs, number theory, counting, probability, recurrence analysis and graph construction |
 | Plant Powered | 8 | Assemble a grocery basket within a budget using mock prices |
+| [CourseKit Toolbox](courses/toolbox.json) | 13 | Experiment with interactive exercises and visual labs |
 
 **Explore the interfaces.** Choose **Read any lesson** and jump to the workshop, **Studio · Ship your own mini-course**. Choose **Try without credit** to experiment before completing the prerequisites. Repair the key, run both test cases, download the resulting package and import it back into your library. The [Academy field guide](docs/academy.md) links each unit to its implementation.
 
@@ -141,7 +190,7 @@ node tools/ck.js check demo.json
 node tools/ck.js build demo.json
 ```
 
-Edit demo.json between creation and validation. The last command builds just that course. Import `dist/stacks.coursekit` into the four-course player or put the author JSON in `courses/` and run `npm run build` for a combined library. Use `node tools/ck.js inspect demo.json` to inspect expanded data.
+Edit demo.json between creation and validation. The last command builds just that course. Import `dist/stacks.coursekit` into the library player or put the author JSON in `courses/` and run `npm run build` for a combined library. Use `node tools/ck.js inspect demo.json` to inspect expanded data.
 
 For AI-assisted authoring give an agent the [builder instructions](skills/course-builder/SKILL.md). Try “Build one unit about ratios using the equal-groups lesson. Add one new assessment. Validate it and report any missing evidence.” The player itself never needs a model.
 
@@ -151,4 +200,4 @@ Read the [author and extension guide](docs/authoring.md) for the format, PDF wor
 
 See [contribution and release steps](CONTRIBUTING.md), [the changelog](CHANGELOG.md) and [feedback templates](https://github.com/dfromm91/CourseKit/issues/new/choose). Run `npm run release:check` to confirm your checkout reproduces the demo and its dependency manifest.
 
-The checklist identifies work and evidence. To report a problem, open an issue with your browser or Node version, a minimal reproducible input, expected result and actual result. Remove private sources, usage logs and learner records. Discuss proposed changes before submitting. Read the [ArmQuest audit and architecture decisions](docs/architecture.md). Follow [AGENTS.md](AGENTS.md) for verification. Original project code and educational content are licensed under [0BSD](LICENSE). Referenced third-party material retains its original rights.
+The checklist identifies work and evidence. To report a problem, open an issue with your browser or Node version, a minimal reproducible input, expected result and actual result. Remove private sources, usage logs and learner records. Discuss proposed changes before submitting. Read the [ArmQuest audit and architecture decisions](docs/architecture.md). Follow [AGENTS.md](AGENTS.md) for verification. Original project code and educational content are licensed under [0BSD](LICENSE). The offline reader includes a [DejaVu Serif subset and its font license](web/reader.css). Referenced third-party material retains its original rights.

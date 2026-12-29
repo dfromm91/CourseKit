@@ -1,0 +1,59 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.7",
+  "capability": {
+    "id": "scale.place",
+    "version": 1,
+    "summary": "Mark a point or an interval member on a number line.",
+    "fields": [
+      "min",
+      "max",
+      "tick",
+      "step",
+      "unit",
+      "target",
+      "tolerance",
+      "interval",
+      "openLeft",
+      "openRight"
+    ],
+    "tags": [
+      "math",
+      "science",
+      "history",
+      "timeline",
+      "chronology"
+    ],
+    "usage": "min < max, tick divides span into 1–20 segments. Optional step (default 0.001) divides tick. Numbers within ±1000000, at most 3 decimal places. Optional unit up to 24 characters. Give target with optional nonnegative absolute tolerance OR interval:[low,high] with optional openLeft/openRight booleans, closed by default. Endpoints in range, at least one reachable step. No answer key.",
+    "example": {
+      "id": "practice",
+      "type": "scale.place",
+      "q": "Estimate √2 to within 0.01 of 1.414 on the scale.",
+      "min": 0,
+      "max": 2,
+      "tick": 0.25,
+      "step": 0.01,
+      "target": 1.414,
+      "tolerance": 0.01,
+      "why": "1.41² is just below 2 and 1.42² just above."
+    },
+    "conformance": {
+      "accept": [
+        "1.41",
+        1.42
+      ],
+      "reject": [
+        "",
+        1.4,
+        1.414,
+        -1
+      ],
+      "invalid": {
+        "step": 0.1,
+        "tick": 0.2,
+        "tolerance": 0
+      }
+    }
+  }
+}

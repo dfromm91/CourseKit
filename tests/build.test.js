@@ -321,3 +321,59 @@ test('public Studio creates a prompt, imports and persists a course, then adds o
  assert.match(el('main').innerHTML,/Music test/)
  assert.match(el('main').innerHTML,/Next unit/)
 })
+test('debugging unlocks all courses and task navigation without touching progress',t=>{
+ const {run,get}=project(t)
+ run('build')
+ const script=get('dist/index.html').split('<script type="module">')[1].split('</script>')[0]
+ const location={hash:'#course/academy'},elements=new Map(),session=new Map(),saved=new Map()
+ const el=k=>{
+  if(!elements.has(k))elements.set(k,{classList:{add(){},toggle(){}},focus(){},close(){},
+    firstChild:{focus(){}},querySelector:el,querySelectorAll:s=>s==='button'?[{},{}]:[],insertAdjacentHTML(){},replaceChildren(){}})
+  return elements.get(k)
+ }
+ let render
+ const storage=m=>({getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)})
+ const boot=()=>runInNewContext(script,{location,document:{body:{dataset:{}},querySelector:el,querySelectorAll:()=>[]},
+  window:{addEventListener:(e,f)=>{render=f},scrollTo(){}},localStorage:storage(saved),sessionStorage:storage(session),structuredClone},{timeout:3000})
+ boot()
+ assert.match(el('main').innerHTML,/Locked/)
+ el('#debug-all').onchange({target:{checked:true}})
+ assert.doesNotMatch(el('main').innerHTML,/Locked/)
+ assert.equal(el('#debug-bar').hidden,false)
+ location.hash='#course/academy/publish';boot()
+ assert.match(el('main').innerHTML,/debug-task/)
+ el('#debug-task').onchange({target:{value:'1'}})
+ assert.match(el('main').innerHTML,/Activity 2 of/)
+ location.hash='#course/discrete';render()
+ assert.doesNotMatch(el('main').innerHTML,/Locked/)
+ location.hash='#course/academy/publish';render()
+ el('#exercise').onsubmit({preventDefault(){}})
+ assert.equal(saved.size,0)
+ el('#debug-exit').onclick()
+ assert.match(el('main').innerHTML,/Locked/)
+ assert.equal(el('#debug-bar').hidden,true)
+})
+test('a third-party lesson widget installs through a pin and ships only configuration',t=>{
+ const {run,get,put}=project(t)
+ const c=JSON.parse(get('examples/minimal.json'))
+ const widget={type:'draw.count',version:1,prompt:'Count the marks.',count:3}
+ c.units[0].lessons[0].widget=widget
+ put('count.json',JSON.stringify(c))
+ assert.throws(()=>run('build','count.json'),/unknown widget/)
+ put('plugins/draw.count.js',`export default function marks({guard,whole}){
+ return {id:'draw.count',version:1,fields:['count'],summary:'Show marks',usage:'Use count 1–8',
+ validate(c){guard(whole(c.count,1,8),'bad count')},
+ mount(c,box){box.textContent='•'.repeat(c.count)},
+ example:{config:{count:3,prompt:'Count the marks.'},invalid:{count:99}}}
+}`)
+ const pins=JSON.parse(get('plugins/widgets.json'))
+ put('plugins/widgets.json',JSON.stringify({...pins,'draw.count':1}))
+ run('plugins','draw.count')
+ run('build','count.json')
+ const source=get('dist/stacks.coursekit')
+ const pkg=JSON.parse(source)
+ assert.deepEqual(pkg.lessons[0].widget,widget)
+ assert.equal(pkg.lock['widget:draw.count'],1)
+ assert.doesNotMatch(source,/function marks/)
+ assert.match(get('dist/index.html'),/function marks/)
+})

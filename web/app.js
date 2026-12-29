@@ -1,5 +1,7 @@
+import {compatibleEdition} from '../src/studio.js'
+import {widgetHost} from '../src/widgets.js'
 import {paint} from './art.js'
-import {esc,views,graphLab,arrayLab,traceView,flowView} from './views.js'
+import {esc,mathText,views,graphLab,arrayLab,traceView,flowView} from './views.js'
 import {registry,instance,assess,machine} from '../src/activities.js'
 import {checkSave,record,status,readPackage} from '../src/model.js'
 const $=sel=>document.querySelector(sel),main=$('main')
@@ -8,6 +10,16 @@ const art=name=>`<canvas aria-hidden="true" data-art="${esc(name)}"></canvas>`
 let store={},theme='auto',category='All courses',query=''
 const builtInIds=new Set(catalog.map(c=>c.id))
 let localCourses=[]
+let debugging=false
+try{debugging=sessionStorage.getItem('ck.debug.1')==='on'}catch{}
+function setDebug(on){
+ debugging=on
+ try{sessionStorage.setItem('ck.debug.1',on?'on':'off')}catch{}
+ $('dialog').close()
+ render()
+}
+$('#debug-all').onchange=e=>setDebug(e.target.checked)
+$('#debug-exit').onclick=()=>setDebug(false)
 function warn(){ $('#storage').textContent='Storage unavailable. Save your course and progress before closing.' }
 try {
  store=checkSave(JSON.parse(localStorage.getItem('ck.progress.1')||'{}'))
@@ -25,12 +37,18 @@ function points(){
  const count=Object.values(store).flatMap(s=>Object.values(s)).filter(a=>a.passed).length
  $('#points').innerHTML='<span class="bolt">⚡</span> '+count*10+' XP'
 }
-const data=c=>store[c.id]??={}
+const data=c=>debugging?(store[c.id]??{}):(store[c.id]??={})
 const path=(c,l)=>'course/'+c.id+(l?'/'+l.id:'')
 function download(filename,obj) {
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}))
  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function confirmEdition(c){
+ const old=localCourses.find(x=>x.id===c.id)
+ if(!compatibleEdition(old,c))return false
+ guard(confirm('Replace “'+old.title+'” v'+old.version+' with “'+c.title+'” v'+c.version+'? Existing activities and progress are kept. Readings may change and new activities may need completion. Cancel to download a backup first.'),'Update canceled.')
+ return true
 }
 function addLocalCourse(c,replace=false){
  const i=catalog.findIndex(x=>x.id===c.id)
@@ -61,7 +79,7 @@ function upload(progress){
     store=recovered;persist();$('dialog').close();render()
    }else{
     const c=studioCompile(raw,browserModules)
-    addLocalCourse(c);location.hash=path(c)
+    addLocalCourse(c,confirmEdition(c));location.hash=path(c)
    }
  }catch(e){alert('Import failed. '+e.message+' To repair an AI response, use Create a course.')}
  }
@@ -110,7 +128,7 @@ function landing(c){
  <div class="workbar"><a class="btn" href="#guide/${c.id}/${c.lessons[0].id}">Read any lesson</a><button id="save">↓ Download course</button>${builtInIds.has(c.id)?'':'<button id="remove-course">Remove from library</button>'}</div></div><section>
  <a href="#library">← Library</a><h1 class="unit">Learning path</h1>
  ${c.units.map(u=>`<h3 class="unit">${esc(u.title)}</h3>${c.lessons.filter(l=>l.unit===u.id).map(l=>{
- const open=st.available(l)
+ const open=debugging||st.available(l)
  const label=`<span class="node">${st.done.has(l.id)?'✓':l.boss?'★':c.lessons.indexOf(l)+1}</span><span>${esc(l.title)}<small>${esc(l.goal)}</small></span>${open?'→':'Locked'}`
  return open?`<a class="stop" href="#${path(c,l)}">${label}</a>`:`<button class="stop" disabled>${label}</button>`
  }).join('')}`).join('')}</section></div>`
@@ -124,18 +142,24 @@ function reference(c,citation,label){
  const name=src.url?`<a target="_blank" rel="noreferrer" href="${esc(src.url)}">${esc(src.title)} ↗</a>`:esc(src.title)
  return `<details class="evidence"><summary>${esc(label)}</summary><p>${name}<br>${esc(citation.locator)} · ${esc(src.edition)}<br>${esc(src.rights)}</p></details>`
 }
-function paragraphs(text){return text.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replaceAll('\n','<span class="linebreak"></span>')+'</p>').join('')}
+const exploration=widgetHost()
+function mountExploration(l){
+ if(l.widget)exploration.show(l.widget,$('.widget-stage'))
+}
+const isMathCourse=c=>/^math(?:s|ematics)?\b/i.test(c.category)
+function paragraphs(text,fmt=esc){return text.split(/\n\s*\n/).map(p=>'<p>'+fmt(p).replaceAll('\n','<span class="linebreak"></span>')+'</p>').join('')}
 function lessonMaterial(c,l){
- const claims=(l.claims||[]).map(cl=>'<aside>'+esc(cl.text)+reference(c,cl,'Claim source')+'</aside>').join('')
- const sections=(l.sections||[]).map(s=>'<section class="reading-section"><h2>'+esc(s.title)+'</h2>'+paragraphs(s.text)+(s.example?'<pre>'+esc(s.example)+'</pre>':'')+'</section>').join('')
- const writing=(l.writing||[]).map(w=>'<section class="written"><h3>Written practice</h3>'+paragraphs(w.prompt)+'<p class="muted">Work this out independently before revealing the model solution. This exercise is ungraded.</p><details><summary>Compare with the model solution</summary>'+paragraphs(w.solution)+'</details></section>').join('')
- return `<div class="lesson-reading">${paragraphs(l.body)}${sections}${l.example?'<pre>'+esc(l.example)+'</pre>':''}
- ${flowView(l.flow)}${claims}${writing}${reference(c,l,'Source & reference')}</div>`
+ const fmt=isMathCourse(c)?mathText:esc, prose=t=>paragraphs(t,fmt)
+ const claims=(l.claims||[]).map(cl=>'<aside>'+fmt(cl.text)+reference(c,cl,'Claim source')+'</aside>').join('')
+ const sections=(l.sections||[]).map(s=>'<section class="reading-section"><h2>'+esc(s.title)+'</h2>'+prose(s.text)+(s.example?'<pre>'+fmt(s.example)+'</pre>':'')+'</section>').join('')
+ const writing=(l.writing||[]).map(w=>'<section class="written"><h3>Written practice</h3>'+prose(w.prompt)+'<p class="muted">Work this out independently before revealing the model solution. This exercise is ungraded.</p><details><summary>Compare with the model solution</summary>'+prose(w.solution)+'</details></section>').join('')
+ return `<div class="lesson-reading">${prose(l.body)}${sections}${l.example?'<pre>'+fmt(l.example)+'</pre>':''}
+ ${flowView(l.flow)}${l.widget?'<section class="widget"><div class="eyebrow">Explore · ungraded</div><p>'+fmt(l.widget.prompt)+'</p><div class="widget-stage"></div></section>':''}${claims}${writing}${reference(c,l,'Source & reference')}</div>`
 }
 function reading(c,l){return '<h1>'+esc(l.title)+'</h1>'+lessonMaterial(c,l)}
 function guide(c,l){
  const index=c.lessons.indexOf(l),link=i=>'#guide/'+c.id+'/'+c.lessons[i].id
- const available=status(c,data(c)).available(l)
+ const available=debugging||status(c,data(c)).available(l)
  main.innerHTML=`<section class="content"><div class="row"><a href="#${path(c)}">← ${esc(c.title)}</a><small>Reading mode · ${index+1} of ${c.lessons.length}</small></div>
  <select id="jump" aria-label="Jump to a lesson">${c.units.map(u=>`<optgroup label="${esc(u.title)}">${c.lessons.filter(x=>x.unit===u.id).map(x=>`<option value="${x.id}" ${x===l?'selected':''}>${esc(x.title)}</option>`).join('')}</optgroup>`).join('')}</select>
  <section class="panel"><div class="eyebrow">${esc(c.units.find(u=>u.id===l.unit).title)}</div>${reading(c,l)}
@@ -144,28 +168,32 @@ function guide(c,l){
  ${available?`<a href="#${path(c,l)}">Practice this lesson</a>`:`<a href="#preview/${c.id}/${l.id}">Try without credit</a>`}
  ${index+1<c.lessons.length?`<a class="btn primary" href="${link(index+1)}">Next topic →</a>`:''}</div></section></section>`
  $('#jump').onchange=e=>{location.hash='guide/'+c.id+'/'+e.target.value}
+ mountExploration(l)
  if(l.graph)graphLab($('.lab'),l.graph)
 }
 
 function lesson(c,l,index,preview=false){
+ exploration.clear()
  if(index===undefined)index=Math.max(0,l.tasks.findIndex(t=>!data(c)[l.id+'/'+t.id]?.passed))
  const t=l.tasks[index],key=l.id+'/'+t.id,state=preview?{}:data(c),a=instance(t,state[key]?.tries||0)
  const explored=l.graph||a.type==='math.scale'
  const tested=(l.assesses||[]).map(k=>c.lessons.find(other=>other.teaches.includes(k)).title)
 
- main.innerHTML=`<section class="content"><div class="row"><a href="#${preview?'guide/'+c.id+'/'+l.id:path(c)}">← ${preview?'Reading mode':esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
+ main.innerHTML=`<section class="content"><div class="row"><a href="#${preview&&!debugging?'guide/'+c.id+'/'+l.id:path(c)}">← ${preview&&!debugging?'Reading mode':esc(c.title)}</a><small>Activity ${index+1} of ${l.tasks.length}</small></div>
  <div class="panel"><div class="eyebrow">${l.kind==='project'?'★ Project':l.kind==='assessment'?'★ Assessment':l.boss?'★ Boss challenge':'Lesson '+(1+c.lessons.indexOf(l))}</div>
- ${preview?'<p><strong>Preview · No XP or progress is saved.</strong></p>':''}
+ ${debugging?`<label class="debug-picker">Jump to activity <select id="debug-task">${l.tasks.map((item,i)=>`<option value="${i}" ${i===index?'selected':''}>${i+1} · ${esc(item.type)} · ${esc(item.q.slice(0,60))}</option>`).join('')}</select></label>`:preview?'<p><strong>Preview · No XP or progress is saved.</strong></p>':''}
  <h1>${esc(l.title)}</h1>
  ${index===0||!l.sections?lessonMaterial(c,l):'<details class="reading-revisit"><summary>Read lesson and worked examples</summary>'+lessonMaterial(c,l)+'</details>'}
  ${explored?'<section class="lab"></section>':''}
  ${tested.length?'<p><small>Brings together · '+esc(tested.join(' · '))+'</small></p>':''}
 
- <hr><h3>${esc(a.q)}</h3><form id="exercise"><div id="controls"></div>
+ <hr><h3>${(isMathCourse(c)?mathText:esc)(a.q)}</h3><form id="exercise"><div id="controls"></div>
  <div role="status" class="feedback"></div><div class="actions"><button class="primary">Check answer</button></div></form></div></section>`
+ mountExploration(l)
  if(l.graph)graphLab($('.lab'),l.graph)
  else if(a.type==='math.scale')arrayLab($('.lab'))
- const read=views.get(registry.get(a.type).view)(a,$('#controls'))
+ if(debugging)$('#debug-task').onchange=e=>{lesson(c,l,Number(e.target.value),true);$('#debug-task').focus()}
+ const read=views.get(registry.get(a.type).view)(a,$('#controls'),isMathCourse(c)?mathText:esc)
  const note=$('.feedback')
  $('#exercise').onsubmit=e=>{
   e.preventDefault()
@@ -194,6 +222,7 @@ function lesson(c,l,index,preview=false){
    const next=index+1<l.tasks.length
    if(!preview&&!next&&!st.next)note.textContent+='\n★ Course complete! You earned the '+c.title+' badge.'
    $('.actions').innerHTML=next?'<button type="button" class="primary">Continue →</button>':
+     debugging?button(path(c),'Learning path')+'<a href="#guide/'+c.id+'/'+l.id+'">Read lesson</a>':
      preview?button('guide/'+c.id+'/'+l.id,'Return to reading')+'<a href="#library">Library</a>':
      button(path(c,st.next),st.next?'Next lesson':'See progress')+'<a href="#library">Library</a>'
    $('#exercise').onsubmit=e=>e.preventDefault()
@@ -222,14 +251,18 @@ function overview(practice){
  if(practice)$('#list').innerHTML=reviews.sort((a,b)=>a.due-b.due).map(({c,l,due})=>`<a class="stop" href="#${path(c,l)}"><span>${esc(l.title)}<small>${esc(c.title)} · ${due<=Date.now()?'Due now':'Review '+new Date(due).toLocaleDateString()}</small></span>→</a>`).join('')||'Start a lesson to build your review queue. '+button('library','Find a course')
 }
 function render(){
+ exploration.clear()
  const [page,id,lid]=location.hash.slice(1).split('/')
  const c=!page&&catalog.length===1?catalog[0]:['course','guide','preview'].includes(page)&&catalog.find(x=>x.id===id)
  const l=c&&c.lessons.find(x=>x.id===lid)
+ document.body.dataset.subject=c&&isMathCourse(c)?'math':''
  document.body.dataset.theme=theme==='auto'?(c?.theme||'adventure'):theme
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(c?'library':page||'library')))
  points()
+ $('#debug-bar').hidden=!debugging
+ $('#debug-all').checked=debugging
  if(l&&page==='guide')guide(c,l)
- else if(l&&page==='preview')lesson(c,l,0,true)
+ else if(l&&(page==='preview'||debugging))lesson(c,l,0,true)
  else if(l&&status(c,data(c)).available(l))lesson(c,l)
  else if(c)landing(c)
  else if(page==='create')studioPage()

@@ -74,7 +74,7 @@ AUTHORING FORMAT
 Example:
 {"format":1,"version":1,"id":"my-course","title":"My Course","category":"Science","description":"Learn a useful skill.","level":"Beginner","minutes":15,"author":"Learner","rights":"Original educational material","theme":"adventure","sources":[],"units":[{"id":"intro","title":"Introduction","lessons":[{"id":"first","title":"First lesson","goal":"Explain a concept.","body":"Teach the idea with a clear explanation.","example":"A worked example.","tasks":[{"id":"check","type":"choice","q":"Which number is even?","options":["3","4","5"],"answer":1,"why":"4 is divisible by 2."}]}]}]}
 
-- Root format=1, version positive integer; id, title, category, description, level, minutes (1–5000), author, rights required. Theme optional adventure/academia/terminal. Cover optional geometry/castle/chip/bowl. Units and lessons required, each 1–200. Course IDs unique (avoid academy, armquest, discrete, plant). IDs lowercase letters/digits/hyphens, start with letter, max 48 characters; no constructor. Lesson and unit IDs unique within course, task IDs unique within a lesson.
+- Root format=1, version positive integer; id, title, category, description, level, minutes (1–5000), author, rights required. Theme optional adventure/academia/terminal. Cover optional geometry/castle/chip/bowl. Units and lessons required, each 1–200. Course IDs unique (avoid academy, armquest, discrete, plant, toolbox). IDs lowercase letters/digits/hyphens, start with letter, max 48 characters; no constructor. Lesson and unit IDs unique within course, task IDs unique within a lesson.
 - Lesson fields: id/title/goal/body/tasks; optional example, sections:[{"title":"...","text":"...","example":"..."}] (1–12), writing:[{"prompt":"...","solution":"..."}] (1–8), flow:[{"name":"...","detail":"...","sample":"..."}] (2–8). Plain text, fields max 5000 characters. Longer readings welcome. Writing prompts are self-checked.
 - Optional needs:["earlier-lesson-id"] and teaches:["new-competency-id"]; by default teaches lesson ID, needs=[]. Prerequisites must exist, must not form cycles. For assessments kind:"assessment", assesses:["earlier-id"] and include those IDs in needs. For projects kind:"project". Do not put correct answers in question text.
 - Each task requires id,type,q,why. why explains correct reasoning. Types below. Always verify answer independently; never invent unsupported claims.
@@ -85,6 +85,9 @@ TEXT type:"text",answer:["accepted text","alias"] (case-insensitive, normalized 
 CLOZE same as text but q includes ___.
 ORDER type:"order",answer:["first","second","third"] (2–12 unique strings).
 MATCH type:"match",left:["term A","term B"],answer:["definition A","definition B"] (aligned unique lists).
+- Architecture: author JSON → validation and module expansion → portable package with automatic version locks → offline player. The player owns rendering, deterministic grading and progress. Keep reusable material in data. Repeated task fields may use root defaults or templates (templates keyed by ID, no id/use inside). Task use selects a template. Task fields override template fields, which override defaults. Omit package locks.
+- For category Mathematics, write small matrices in prose like [[1,2],[3,-1]] for typesetting. A lesson graph may list distinct undirected edges like ["AB","BC"] with at most 12 uppercase single-letter vertices and no self-loops.
+A lesson may include one optional ungraded widget from ${PUBLIC_DOCS}/catalog/widgets.json. Only use an exact installed example or documented configuration. Never send widget code or links as configuration.
 More installed tools are documented at the links below. Use optional tools ONLY if their exact fields are known and supported by the player's release. Otherwise use the seven standard types above. Never invent a capability ID or lock.
 - Capability discovery: ${PUBLIC_DOCS}/AI.md (AI entrypoint), ${PUBLIC_DOCS}/catalog/index.json (compact capability index), ${PUBLIC_DOCS}/catalog/specs/TYPE.json (one exact versioned specification, replace TYPE with its ID). Repository mirror: ${REPO_DOCS}/AI.md. If links cannot be fetched, this request is sufficient: use the standard types and embedded optional examples, no browsing required.
 - Module reuse: a lesson entry can be "groups@1" for the existing lesson on equal groups, teaching competency groups. Include source {"id":"groups","title":"Equal groups","edition":"Version 1","rights":"0BSD"} when using it. Also available: read-data@1 (tabular data and statistics), dependencies@1 (partial ordering), plan-resources@1 (feasible resource selection); no source record required for those three. See /catalog/modules.json for exact module objectives and prerequisites. Refer to the module competency in subsequent needs if appropriate; never duplicate a lesson ID. Prefer reuse only when it meets the objective.
@@ -92,6 +95,13 @@ More installed tools are documented at the links below. Use optional tools ONLY 
 - Aim for appropriate depth: sequential objectives, substantial explanation where needed, original worked examples, multiple exercises, corrective feedback, checkpoints and cumulative application. Use self-check writing for open proofs; do not fake automatic grading. Avoid stereotypes and unsafe advice. A course file is formative practice, not a certification.
 - Start with a small usable unit if the requested course is huge. Keep IDs stable. The user can add units later. Return only the requested JSON object. No fences around prose, no truncation, no comments, no trailing commas.
 `
+export function fullAuthoringKit(){return builderGuide+'\n'+capabilityInstructions({mode:'full'})}
+export function repairTools(repair){
+ const lesson=repair.lesson
+ const selected=(Array.isArray(lesson.tasks)?lesson.tasks:[]).map(t=>t?.type??repair.templates[t?.use]?.type??repair.defaults?.type)
+ if(lesson.widget)selected.push(lesson.widget.type)
+ return capabilityInstructions({mode:'custom',selected})
+}
 export function makeCourseRequest({topic,level,depth,goal,source,capabilities,theme}){
  const clean=s=>String(s??'').trim().slice(0,2000)
  return `Build a CourseKit course.
@@ -130,4 +140,16 @@ export function studioWarnings(raw,course){
   }
  }
  return warnings
+}
+
+// Offer updates only for a newer personal edition with every graded task intact.
+export function compatibleEdition(old,next){
+ if(!old||next.id!==old.id||next.version<=old.version)return false
+ const lessons=new Map(next.lessons.map(l=>[l.id,l]))
+ return old.lessons.every(l=>{
+   const current=lessons.get(l.id)
+   if(!current)return false
+   const tasks=new Map(current.tasks.map(t=>[t.id,JSON.stringify(t)]))
+   return l.tasks.every(t=>tasks.get(t.id)===JSON.stringify(t))
+ })
 }

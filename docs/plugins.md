@@ -6,7 +6,7 @@ Start with a grading rule. If the learner can answer with one number or a short 
 
 Open [the player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) locally, then use **Import course** to load the downloaded [Plugin Lab package](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/plugin-lab.coursekit). It exercises both examples without any prerequisites. Its [source](../examples/plugin-lab.json) contains only the two activities and metadata.
 
-## Install a third validator
+## Install another validator
 
 This walkthrough is exercised in [the build tests](../tests/build.test.js). Work in a trusted checkout with Node 22 or newer.
 
@@ -75,8 +75,12 @@ The compiler records the exact activity versions it used. An older player reject
 
 ## Discover and demonstrate capabilities
 
-Run npm run catalog:refresh to regenerate [AI.md](../AI.md) and [catalog/index.json](../catalog/index.json) plus individual specifications, module and course indexes. Use npm run catalog:check to detect drift. Studio recommends a small subset or lets authors choose exact tools. The same example is used for author discovery and plugin conformance. Try [Toolbox](https://coursekit.onrender.com/#course/toolbox) for eleven additional validators and generators. Use a narrowly scoped spec rather than asking an AI to read all plugin code.
+Run npm run catalog:refresh to regenerate [AI.md](../AI.md) and [catalog/index.json](../catalog/index.json) plus individual specifications, module and course indexes. Use npm run catalog:check to detect drift. Studio recommends a small subset or lets authors choose exact tools. The same example is used for author discovery and plugin conformance. Try [Toolbox](https://coursekit.onrender.com/#course/toolbox) for graded exercises and visual labs. Use a narrowly scoped spec rather than asking an AI to read all plugin code.
 
-## Roadmap (planned, not installed)
+## Interactive lesson widgets
+
+Use the [widget guide](widgets.md) for exploration without scoring. It includes a working custom extension, its configuration, lifecycle, version locks and verification steps. Graded renderers also receive `matrixView(rows, editable)` for displaying a small grid or rendering labeled input cells. See [math.matrix](../plugins/math.matrix.js) and [scale.place](../plugins/scale.place.js) for two examples of custom input and grading.
+
+## Roadmap and installation status
 
 See [the proposed plugin and media roadmap](plugin-roadmap.md) and [PL backlog stories](../BACKLOG.md#post-alpha-6--plugin-and-media-ecosystem) for prioritized work, architectural dependencies and acceptance criteria. Prefer composing installed tools before proposing a new ID. Planned identifiers are not valid course types until the enabled registry and generated catalog list them.

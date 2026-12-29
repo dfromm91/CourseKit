@@ -1,3 +1,4 @@
+import {widgetSpecs} from './widgets.js'
 // Author metadata lives beside the trusted plugin factory. Built-ins use this
 // small adapter. No downloaded catalog can register a capability.
 import {registry} from './activities.js'
@@ -57,6 +58,8 @@ const topics={
  education:/\b(coursekit|teaching|course author|education)\b/i
 }
 const cues={
+ 'scale.place':/\b(number line|estimat(?:e|es|ion)|chronology|timeline|temperature)\b/i,
+ 'math.matrix':/\b(linear algebra|matrices|matrix|vectors?|determinants?|eigen\w*|linear systems?|row reduction|rref)\b/i,
  'math.polynomial':/\b(polynomials?|algebra|expand|equations?)\b/i,
  'math.quantity':/\b(units?|measurements?|conversions?|cooking|nutrition|chemistry|physics|grocery)\b/i,
  'math.range':/\b(inequalit(?:y|ies)|bounds?|intervals?)\b/i,
@@ -79,14 +82,47 @@ const cues={
 export function selectCapabilities({mode='smart',selected=[],topic='',prior=[]}={}){
  const specs=capabilitySpecs().filter(s=>!commonTypes.includes(s.id))
  if(mode==='basic')return []
+ if(mode==='full')return specs
  if(mode==='custom')return specs.filter(s=>Array.isArray(selected)&&selected.includes(s.id))
  const tags=Object.keys(topics).filter(k=>topics[k].test(topic))
  const ranked=specs.map(s=>({s,score:s.tags.filter(t=>tags.includes(t)).length*3+(cues[s.id]?.test(topic)?20:0)-(['arm.words','author.course'].includes(s.id)&&!cues[s.id]?.test(topic)?30:0)+
    (prior.includes(s.id)?2:0)+(['classify.groups','sequence.dependencies'].includes(s.id)?1:0)}))
  return ranked.filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.s.id.localeCompare(b.s.id,'en')).slice(0,5).map(x=>x.s)
 }
-export function capabilityInstructions(options){
- const specs=selectCapabilities(options)
- return specs.length?'OPTIONAL INSTALLED TOOLS (only use when pedagogically useful; exact version and example)\n'+specs.map(s=>
-   s.id+'@'+s.version+' — '+s.summary+' '+s.usage+'\n'+JSON.stringify(s.example)).join('\n')+'\n':''
+export function toolCatalog(){
+ return [...capabilitySpecs().map(s=>({...s,kind:commonTypes.includes(s.id)?'basic':'activity'})),
+  ...widgetSpecs().map(s=>({...s,kind:'widget',tags:[]}))]
+}
+export function findTools(query='',all=toolCatalog()){
+ const terms=String(query).toLowerCase().split(/[\s,]+/).filter(Boolean)
+ return all.filter(s=>{
+  const haystack=[s.id,s.kind,s.summary,...s.tags,...s.fields,s.usage].join(' ').toLowerCase()
+  return terms.every(t=>haystack.includes(t))
+ })
+}
+export function selectedWidgets({mode='smart',selected=[],topic='',prior=[]}={}){
+ const all=widgetSpecs()
+ if(mode==='basic')return []
+ if(mode==='full')return all
+ if(mode==='custom')return all.filter(w=>selected.includes(w.id))
+ return all.filter(w=>prior.includes('widget:'+w.id)||
+  (w.id==='math.plane'&&/\b(linear algebra|vectors?|matri(?:x|ces)|eigen\w*|span|transformations?|projections?)\b/i.test(topic))||
+  (w.id==='math.rows'&&/\b(linear algebra|matri(?:x|ces)|rref|row reduction|linear systems?|elimination)\b/i.test(topic)))
+}
+export function capabilityInstructions(options={}){
+ const mode=options.mode||'smart'
+ if(mode==='basic')return 'Use only the seven standard tasks. Omit optional plugins, lesson widgets and module references.'
+ const specs=selectCapabilities(options),labs=selectedWidgets(options)
+ const lines=[]
+ const describe=s=>s.id+'@'+s.version+' — '+s.summary+' '+s.usage+'\n'+JSON.stringify(s.example)
+ if(mode==='smart'){
+   const named=new Set([...specs,...labs].map(s=>s.id))
+   const others=toolCatalog().filter(s=>s.kind!=='basic'&&!named.has(s.id))
+   lines.push('OTHER INSTALLED TOOLS · discovery only. Use a listed tool only after retrieving its matching specification. If offline, use the detailed examples below or standard questions.')
+   for(const s of others)lines.push((s.kind==='widget'?'widget ':'')+s.id+'@'+s.version+' '+s.summary)
+ }
+ if(mode==='custom')lines.push('Limit optional tools to the explicit selections below. Standard questions are always allowed.')
+ if(specs.length)lines.push('OPTIONAL GRADED TASKS · use task.type, include q and why. Use only when useful.',...specs.map(describe))
+ if(labs.length)lines.push('OPTIONAL UNGRADED WIDGETS · one lesson.widget object per lesson. Include type, version, prompt and fields exactly as specified. Keep a separate graded task. Ask for a prediction and explain how to interpret the result.',...labs.map(describe))
+ return lines.join('\n')+'\n'
 }

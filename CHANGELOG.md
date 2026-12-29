@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.7
+
+- Add `math.matrix` and `scale.place`, three Toolbox lessons, an offline serif font and accessible bracketed matrices.
+- Register ungraded widgets through a trusted manifest. Include vector combinations, projections, transformations and exact row reduction. Packages pin widget versions separately.
+- Unlock all courses for no-credit debugging, jump directly to activities and restore normal prerequisites on exit.
+- Search installed tools in Studio or the CLI. Offer compact recommendations, explicit selections, full offline examples and targeted repair context.
+- Support confirmed updates to newer personal editions that preserve existing graded tasks. Original course files and progress keys remain valid.
+
 ## 0.1.0-alpha.6
 
 - Eleven new reusable validators/generators, ten-lesson Toolbox course, three reusable modules and 28 capability specifications.

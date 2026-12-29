@@ -1,8 +1,25 @@
 import {totals} from '../src/activities.js'
 export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+// Plain text in, escaped markup out. Never interpret general HTML or TeX.
+export function matrixView(rows,editable=false){
+ const label=rows.length+' by '+rows[0].length+' matrix'
+ const content=rows.map((r,i)=>'<span class="matrix-row">'+r.map((n,j)=>editable?
+   '<input class="matrix-cell" aria-label="Row '+(i+1)+', column '+(j+1)+'" autocomplete="off" maxlength="18">':
+   '<span>'+esc(n).replace(/^-/,'−')+'</span>').join('')+'</span>').join('')
+ return '<span class="ck-matrix" role="'+(editable?'group':'math')+'" aria-label="'+
+   esc(label+(editable?'':'. '+rows.map(r=>r.join(', ')).join('. ')))+'">'+content+'</span>'
+}
+export function mathText(s){
+ // Match only small rectangular arrays. Other text, including code, is literal.
+ const matrix=/\[\s*\[[^\[\]\n]{1,72}\](?:\s*,\s*\[[^\[\]\n]{1,72}\]){0,5}\s*\]/g
+ return esc(s).replace(matrix,raw=>{
+   const rows=raw.slice(1,-1).trim().slice(1,-1).split(/\]\s*,\s*\[/).map(row=>row.split(',').map(v=>v.trim()))
+   return rows.every(row=>row.length===rows[0].length&&row.length<=6&&row.every(v=>/^[+−-]?(?:\d{1,9}(?:[./]\d{1,6})?|[a-zA-Zα-ω])$/.test(v)))?matrixView(rows):raw
+ })
+}
 const money=n=>'$'+(n/100).toFixed(2)
-function choices(a,box,multi){
- box.innerHTML=a.options.map((o,i)=>`<label class="choice"><input type="${multi?'checkbox':'radio'}" name="option" value="${i}">${esc(o)}</label>`).join('')
+function choices(a,box,multi,format=esc){
+ box.innerHTML=a.options.map((o,i)=>`<label class="choice"><input type="${multi?'checkbox':'radio'}" name="option" value="${i}"><span>${format(o)}</span></label>`).join('')
  return ()=>{
   const values=[...box.querySelectorAll(':checked')].map(n=>+n.value)
   if(!values.length)throw Error('Select an answer.')
@@ -10,7 +27,7 @@ function choices(a,box,multi){
  }
 }
 export const views=new Map([
- ['choice',choices],['multi',(a,b)=>choices(a,b,true)],
+ ['choice',(a,b,f)=>choices(a,b,false,f)],['multi',(a,b,f)=>choices(a,b,true,f)],
  ['input',(a,b)=>{
   b.innerHTML='<input class="answer" aria-label="Your answer" placeholder="Your answer" autocomplete="off">'
   return ()=>b.firstChild.value

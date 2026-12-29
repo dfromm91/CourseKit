@@ -1,15 +1,15 @@
-# Plugin and media roadmap · proposed after Alpha 6
+# Plugin and media roadmap
 
-**Status:** planning only; none of the PL stories below are implemented by this document. The [backlog](../BACKLOG.md#post-alpha-6--plugin-and-media-ecosystem) is the checklist and source of story status. Scope and identifiers are proposed, not authoring API guarantees. Authors must continue to consult the generated [capability catalog](../catalog/index.json) for installed tools.
+Alpha 7 ships PL08 and PL16. It also adds two ungraded [lesson widgets](widgets.md). The [backlog](../BACKLOG.md#post-alpha-6--plugin-and-media-ecosystem) tracks the remaining stories and the broader PL19 review gate. Check the generated [activity catalog](../catalog/index.json) and [widget catalog](../catalog/widgets.json) before authoring.
 
 ## 1. Inventory and reconciliation
 
-Reviewed the Alpha 6 catalog, enabled manifest, plugin contract, runtime, package/compiler and Studio at GitHub commit [bd6c2b1](https://github.com/dfromm91/CourseKit/commit/bd6c2b1eb8553438cf4571dc5daba2679d41db95). The 28 catalog entries agree with the 18 entries in [plugins/enabled.json](../plugins/enabled.json): the remaining ten are built-in activities. All currently advertise version 1. The palindrome example in examples/ is a contributor tutorial, not an enabled capability. The Toolbox is a course, not a plugin.
+The original [Alpha 6 inventory](https://github.com/dfromm91/CourseKit/commit/bd6c2b1eb8553438cf4571dc5daba2679d41db95) covered 28 activities. Alpha 7 has ten built-ins and twenty [activity plugins](../plugins/enabled.json). A separate [widget manifest](../plugins/widgets.json) registers math.plane and math.rows. Every current entry is version 1. The palindrome example remains an optional tutorial.
 
 | Existing capability group | Installed IDs | Reuse before adding |
 | --- | --- | --- |
 | Standard questions | choice, multi, text, cloze, number, order, match | Basic recognition, fixed order, short transcription (once media exists), matching |
-| Arithmetic and quantities | math.scale, math.operation, math.fraction, math.congruence, math.polynomial, math.quantity, math.range | Seeded arithmetic, exact fractions, modular witnesses, expanded integer polynomials, affine unit conversion, numeric bounds |
+| Arithmetic and quantities | math.scale, math.operation, math.fraction, math.congruence, math.polynomial, math.quantity, math.range, math.matrix, scale.place | Seeded arithmetic, exact fractions, modular witnesses, expanded integer polynomials, affine unit conversion, numeric bounds, exact matrix operations and number lines |
 | Structure and data | classify.groups, data.table, data.aggregate, data.contract, sets.intersection | Classification, missing cells, statistics, exact JSON repair, intersection |
 | Logic and graphs | logic.table, graph.select, graph.route, sequence.dependencies | Truth tables, graph construction and constrained routes, topological ordering |
 | State and planning | process.trace, plan.basket, plan.constraints, arm.words | Bounded integer traces, quantities and resource feasibility, closed register-machine interpreter |
@@ -18,14 +18,14 @@ Reviewed the Alpha 6 catalog, enabled manifest, plugin contract, runtime, packag
 | Proposed capability | Closest existing tool / actual gap |
 | --- | --- |
 | text.select (original suggestion named ext.select) | multi can select choices, but lacks ordered source passages, stable line/span IDs, contextual display and selection feedback. Adopt one proposed ID, not an alias. |
-| scale.place | number, math.range, math.quantity grade values; math.scale means multiplication, NOT a number line. Add a placement interaction with explicit units, range, step and tolerance. |
+| scale.place | number, math.range, math.quantity grade values; math.scale means multiplication, NOT a number line. Alpha 7 ships number-line placement with units, range, step and tolerance. |
 | sequence.build | order and sequence.dependencies require existing items/steps. Tile construction must select a subset, reject distractors, permit deliberate repeated labels and accept alternate sequences. |
 | scenario.path | graph.route and process.trace grade constrained paths/updates, not narrative branching with staged decisions and end states. flow is a reading walkthrough, not a state machine. |
 | audio.play/speech/synthesize/record | No shared media contract, asset manifest, audio playback or recording in Alpha 6. These are reusable presentation/input services rather than graders. |
 | audio.identify/transcribe/compare | choice/multi/text/cloze can often grade the answers; add media composition recipes first. Only create a new activity ID if there is a distinct grading/interaction contract. |
 | audio.pitch/rhythm | No performance signal capture/analysis. Requires recording/analysis infrastructure and careful limitations. |
 | image.hotspot, image.label | Existing pixel art, graph renderers and match are not an asset-backed region-selection/labeling tool. |
-| table.edit, math.matrix | data.table fills known blanks, data.aggregate computes statistics. General construction/editing and matrix semantics are missing. Reuse cell editing, parsing and feedback. |
+| table.edit, math.matrix | data.table fills known blanks, data.aggregate computes statistics. PL16 ships a matrix grid and exact operations. General table editing remains open. |
 | answer.expression | math.polynomial and math.fraction deliberately handle restricted equivalence. Do not build a universal symbolic equivalence checker; add only well-specified domains not already covered. |
 | error.detect, timeline.build, hints, project.checkpoint | Reuse text.select/data.contract, order/scale.place/sequence.dependencies, existing feedback and author.course respectively. Add new contracts only for the uncovered behavior. |
 | Remaining domain and pedagogy proposals | No installed capability for them; use existing types/self-check writing where they suffice. |
@@ -59,7 +59,7 @@ Suggested vertical slices:
 
 1. **Interaction toolbox:** PL07, PL08, PL09 and PL10; original fixtures across language, math, history and troubleshooting; ship through PL19.
 2. **Local media:** PL01–PL06; embed small authorized audio/images, support playback and basic local stimuli, then PL11–PL15. A valid text-only fallback and evidence from a real browser are release conditions. Speech voice availability is device-specific.
-3. **Math and structured data:** PL16–PL18, then PL23–PL25 and other domain tools. Prioritize math.matrix for linear algebra authors.
+3. **Math and structured data:** PL16–PL18, then PL23–PL25 and other domain tools. PL16 now supplies math.matrix for linear algebra authors.
 4. **Advanced input and pedagogy:** PL20–PL22, PL26–PL35, PL36–PL42 only once foundations and independent usability findings justify them.
 
 ## 3. Story-level acceptance and validation

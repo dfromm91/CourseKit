@@ -23,6 +23,10 @@ try{
   const plugins=Object.fromEntries(Object.keys(pins).sort().map(id=>[id,{
     version:pins[id],sha256:sha(readFileSync('plugins/'+id+'.js'))
   }]))
+  const widgetPins=json('plugins/widgets.json')
+  const widgets=Object.fromEntries(Object.keys(widgetPins).sort().map(id=>[id,{
+    version:widgetPins[id],sha256:sha(readFileSync('plugins/'+id+'.js'))
+  }]))
   const modules={}
   for(const f of readdirSync('modules').filter(f=>f.endsWith('.json')).sort()){
     const path='modules/'+f,m=json(path)
@@ -34,7 +38,7 @@ try{
     courses[c.id]={version:c.version,lock:c.lock,sha256:sha(data)}
   }
   assert.equal(sha(lab),courses['plugin-lab'].sha256,'Pilot name collision')
-  const lock={release:json('package.json').version,plugins,modules,courses,player:sha(player)}
+  const lock={release:json('package.json').version,plugins,widgets,modules,courses,player:sha(player)}
   const files={'CourseKit.html':player,'plugin-lab.coursekit':lab,'release.json':Buffer.from(JSON.stringify(lock,null,2)+'\n')}
   for(const [name,bytes] of Object.entries(files)){
     const path='demo/'+name

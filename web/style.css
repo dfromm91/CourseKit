@@ -187,3 +187,45 @@ nav{gap:28px}
 .practice-table input{width:100%;min-width:68px;padding:8px}
 .trace-step{min-width:0;border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:10px}
 .trace-step legend{padding:0 5px;font-weight:600}
+
+/* Keep the study text distinct from controls, code and navigation. */
+:root{--reader:CKReader,"Cambria Math","STIX Two Math","DejaVu Serif",Georgia,serif}
+[data-subject=math] .content{max-width:800px}
+[data-subject=math] .lesson-reading :is(p,pre),[data-subject=math] .panel>h3,[data-subject=math] :is(.choice,.feedback){
+ font:clamp(1.04rem,1rem + .24vw,1.18rem)/1.8 var(--reader);font-variant-numeric:lining-nums}
+[data-subject=math] .lesson-reading p{max-width:66ch}
+[data-subject=math] .lesson-reading pre{border-inline-start:4px solid var(--accent);padding:1em 1.15em}
+[data-subject=math] .panel>h3{font-size:1.26rem}
+[data-subject=math] .choice span{min-width:0}
+.ck-matrix{display:inline-grid;vertical-align:middle;position:relative;overflow:auto;max-width:100%;padding:.16em .52em;margin:.28em .22em;gap:.2em;color:var(--ink);font:1em/1.34 var(--reader);font-variant-numeric:tabular-nums;background:linear-gradient(currentColor,currentColor) left top/7px 1.5px,linear-gradient(currentColor,currentColor) left bottom/7px 1.5px,linear-gradient(currentColor,currentColor) right top/7px 1.5px,linear-gradient(currentColor,currentColor) right bottom/7px 1.5px;background-repeat:no-repeat;border-inline:1.5px solid}
+.matrix-row{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:.6em;white-space:nowrap;text-align:center;min-width:max-content}
+.matrix-cell{width:clamp(2.65rem,13vw,5rem);padding:8px 2px;text-align:center;border-radius:5px}
+.matrix-eqn{display:flex;flex-wrap:wrap;align-items:center;gap:.32em;font:1.16rem var(--reader);margin-block:1em}
+.ck-scale{padding:1rem;background:var(--tint);border-radius:var(--radius);font-variant-numeric:tabular-nums}
+.ck-scale input[type=range]{display:block;width:100%;height:44px;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
+.ck-scale .ticks{position:relative;margin:-8px 8px 0;height:10px;border-top:1px solid currentColor}
+.ck-scale i{position:absolute;height:8px;border-left:1px solid currentColor}
+.ck-scale label{display:block;margin-top:.6em}
+.widget{margin:1.7rem 0;padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);--vector-a:#2953a2;--vector-b:#a64b08;--vector-out:#00624e;--wash:#d989301e}
+[data-theme=terminal] .widget{--vector-a:#a8c9ff;--vector-b:#ffba70;--vector-out:#6cf4cc}
+.widget h3{margin:.35em 0}
+.plane{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:1.2em;align-items:center;margin:12px 0;font-variant-numeric:tabular-nums}
+.plane svg,.row-stage{width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius)}
+.plane svg text{fill:var(--tone);text-anchor:middle;font:12px system-ui}
+.plane label{display:grid;grid-template-columns:1em minmax(0,1fr) 2.5em;gap:8px;align-items:center}
+.plane input{width:100%;min-width:0;height:44px;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
+.plane-params{font:1.05em var(--reader)}
+.plane output{display:grid;gap:6px;margin:8px 0 14px}
+.plane output span{padding-left:10px;border-left:4px solid var(--vector-a)}
+.plane output span:nth-child(2){border-color:var(--vector-b)}
+.plane output span:last-of-type{border-color:var(--vector-out);font-weight:700}
+.row-stage{padding:1em;text-align:center;margin:1em 0}
+.row-stage .ck-matrix{font-size:1.2rem;margin:1.2rem 0}
+.row-stage .matrix-row>span:last-child{border-left:1px solid;padding-left:.6em}
+.matrix-row.changed{background:var(--tint);font-weight:700}
+@media(max-width:640px){.plane{grid-template-columns:minmax(0,1fr)}.plane svg{max-width:360px;justify-self:center}.widget .row{gap:6px}.widget button{padding:10px}}
+#debug-bar{background:var(--tint);color:var(--ink);border-bottom:1px solid var(--line);padding:10px 0}
+.debug-toggle{display:flex;align-items:center;gap:8px;font-weight:650;margin-top:1.4em}
+.debug-picker{display:block;margin:1em 0}
+.debug-picker select{display:block;width:100%;margin-top:.3em}
+.capability-list [hidden]{display:none}

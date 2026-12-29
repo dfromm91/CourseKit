@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-alpha.6",
+  "release": "0.1.0-alpha.7",
   "plugins": {
     "author.course": {
       "version": 1,
@@ -41,6 +41,10 @@
       "version": 1,
       "sha256": "eaae4822056a313b54ba4071daa0a99e96bd1f337c3f6b4f0db8ebe214701c87"
     },
+    "math.matrix": {
+      "version": 1,
+      "sha256": "29e7802a0f9a25cfdf533e60f92dab6531e179cbf7eba6c61d90ddb5866209b0"
+    },
     "math.operation": {
       "version": 1,
       "sha256": "2f2b7aee844cf98247b6d4bbbb184d0ea7ed48d98b5ef13e766d90c750b50b0e"
@@ -65,6 +69,10 @@
       "version": 1,
       "sha256": "53cfa28dbc36e9c743261a24884f133c405988c65020f0c68647bebfddd07280"
     },
+    "scale.place": {
+      "version": 1,
+      "sha256": "39408dcd6d0434ba938bc1b9f50086df8d5728026ea04b8f8da789af7d73933f"
+    },
     "sequence.dependencies": {
       "version": 1,
       "sha256": "a27b0257ba8c3f43a5eb896dad91707c9f950c7647970cb7b9b2060243fc9ceb"
@@ -72,6 +80,16 @@
     "sets.intersection": {
       "version": 1,
       "sha256": "76bfe85aaf4988a2c9e9c3001371335d8f0eefca39c19e392138f6bb3faea27f"
+    }
+  },
+  "widgets": {
+    "math.plane": {
+      "version": 1,
+      "sha256": "ad5538e654c5264732694f2a92e9028ea0d7e661776e32198eb7ff06a3c8cbf1"
+    },
+    "math.rows": {
+      "version": 1,
+      "sha256": "70df2a1a77e9b95cf715587d89160a9d64e1c8e2b6a1ee8a6f75f0cfbdae5966"
     }
   },
   "modules": {
@@ -142,23 +160,28 @@
       "sha256": "cd61ce11dddc8417486cc0cc2287ccfcd2870c234e34af8f9c3ec5d53e06df7a"
     },
     "toolbox": {
-      "version": 1,
+      "version": 2,
       "lock": {
         "choice": 1,
         "classify.groups": 1,
         "data.aggregate": 1,
         "data.table": 1,
         "graph.route": 1,
+        "math.matrix": 1,
         "math.operation": 1,
         "math.polynomial": 1,
         "math.quantity": 1,
         "math.range": 1,
+        "number": 1,
         "plan.constraints": 1,
         "process.trace": 1,
-        "sequence.dependencies": 1
+        "scale.place": 1,
+        "sequence.dependencies": 1,
+        "widget:math.plane": 1,
+        "widget:math.rows": 1
       },
-      "sha256": "53fd227409996bd84e4006e2b0275bf4e75a9566e0117e6b5d4578be8a77d3cf"
+      "sha256": "ebc18ce1c572bcef0574b449d3e6f79383e678b8c2682f1f4bcbd3065c6e7a07"
     }
   },
-  "player": "7af0cf9a9982024e3cadac94366bcf5ef8d322573e6695c7c7af2b8ce2e67a5d"
+  "player": "9f320b33f566eb3fae360de644c6db6994c243c20af78800915fee6a0b3f7e82"
 }

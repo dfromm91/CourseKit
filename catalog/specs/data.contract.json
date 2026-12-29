@@ -1,7 +1,7 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.6",
+  "release": "0.1.0-alpha.7",
   "capability": {
     "id": "data.contract",
     "version": 1,
