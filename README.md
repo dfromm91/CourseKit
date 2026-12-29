@@ -4,18 +4,25 @@
 
 [Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#create) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
-## What you can try in Alpha 7
+## What you can try in Alpha 8
 
-The [public player](https://coursekit.onrender.com) includes five courses with 115 lessons, 30 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
+The [public player](https://coursekit.onrender.com) includes six courses with 152 lessons, 30 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
 
 | Try it | What to look for |
 | --- | --- |
+| [Study Linear Algebra](https://coursekit.onrender.com/#course/linear-algebra) | Work through 37 lessons, 153 graded exercises and 35 interactive labs. |
 | [Transform a point](https://coursekit.onrender.com/#guide/toolbox/matrix-lab) | Move the input vector. Watch the unit square and circle change, then compute the image in a matrix grid. |
 | [Solve a system](https://coursekit.onrender.com/#guide/toolbox/row-lab) | Step through exact row operations, go back a step and check two ticket prices. |
 | [Place a value](https://coursekit.onrender.com/#guide/toolbox/place) | Estimate a square root or place an anniversary on a timeline with the slider or numeric input. |
 | [Build a course](https://coursekit.onrender.com/#create) | Search for a tool, copy a tailored request, then drop in the JSON your AI returns. You can also write the file by hand. |
 
-**Review an entire course.** Open the gear for **Library settings → Unlock all courses for debugging**. Choose any lesson in any course, including personal imports. Use **Jump to activity** to inspect a later exercise directly. A banner stays visible. Answers give feedback without changing XP, review history or completions. **Exit debug mode** restores prerequisites. This setting lasts for the tab session when session storage is available.
+## Make a course your own
+
+[Customize Linear Algebra](https://coursekit.onrender.com/#copy/linear-algebra) or choose **Customize course** on any course page. Name your copy and select a lesson. Ask for extra exercises, a different pace or a lab. Copy the request to your preferred AI and paste its JSON response back, or start a manual draft. Choose **Preview changes** and review the lesson before saving.
+
+Each copy starts with separate progress and keeps the source credits and original exercises. Edits apply to one lesson at a time. CourseKit checks the course, lesson and revision before accepting an edit. Check the answers yourself, too. Your copy lives in this browser. Download its course package and back up progress separately before switching devices.
+
+**Review an entire course.** Open **Library settings → Unlock all courses for debugging**. Choose any lesson in any course, including personal imports. Use **Jump to activity** to inspect a later exercise directly. A banner stays visible. Answers give feedback without changing XP, review history or completions. **Exit debug mode** restores prerequisites. This setting lasts for the tab session when session storage is available.
 
 **Update a personal course.** Import its newer JSON or `.coursekit` package. CourseKit offers a confirmation if the ID matches, the version increases and all existing graded tasks are preserved under the same IDs. Download a backup first if you need the previous readings. Newly added tasks still need completion. The built-in library cannot be overwritten this way.
 
@@ -125,7 +132,7 @@ The longer-term test is whether learners can solve an unfamiliar problem a week 
 
 We want authors to be able to publish a course to a shared catalog, maintain their own collection, or hand someone a single file. A community catalog could make high-quality material easier to find, especially for subjects too specialized to sustain a commercial platform.
 
-The current public catalog includes four subject pilots plus the 13-lesson CourseKit Toolbox. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
+The current public catalog includes five subject pilots plus the 13-lesson CourseKit Toolbox. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
 
 ## How we will measure success
 
@@ -145,7 +152,7 @@ The [backlog](BACKLOG.md) tracks individual acceptance checks and the [project s
 
 ## Play
 
-Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) and open the saved file in a modern browser. All five courses run offline with no account, subscription or API key. External reading links need a connection. Start with **Discrete Mathematics → View course → Start course** for a proof-oriented course, or **CourseKit Academy** to learn the framework.
+Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) and open the saved file in a modern browser. All six courses run offline with no account, subscription or API key. External reading links need a connection. Start with **Discrete Mathematics → View course → Start course** for a proof-oriented course, or **CourseKit Academy** to learn the framework.
 
 | Course | Lessons | Try this |
 | --- | ---: | --- |
@@ -157,7 +164,7 @@ Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/m
 
 **Explore the interfaces.** Choose **Read any lesson** and jump to the workshop, **Studio · Ship your own mini-course**. Choose **Try without credit** to experiment before completing the prerequisites. Repair the key, run both test cases, download the resulting package and import it back into your library. The [Academy field guide](docs/academy.md) links each unit to its implementation.
 
-The gear switches themes and saves or restores progress. Local file storage varies between browsers. Save a backup before moving the file. Imported courses are saved in this browser when storage is available. Download each .coursekit file as a backup before clearing site data or moving devices.
+Use **Library settings** to switch themes or back up and restore progress. Local file storage varies between browsers. Save a backup before moving the file. Imported courses are saved in this browser when storage is available. Download each .coursekit file as a backup before clearing site data or moving devices.
 
 ## Build from source
 

@@ -34,3 +34,9 @@ The app uses trusted build-time validators. It never executes newly imported cod
 The AI kit does not guarantee that every AI can generate correct JSON or high-quality lessons. The nontechnical path has contract and end-to-end simulated tests plus a live desktop Chrome smoke test for prompt creation, paste validation, local import and reload; independent user research, broad device/accessibility checks, factual review and community publishing remain open.
 
 See [the two-persona audit](usability-audit-alpha6.md) for observed failures, fixes and limitations. Recommendations are heuristics, not semantic assessment. Unknown configuration fields are advisory warnings; they are still omitted from portable packages. Reimporting a removed ID with saved progress requires confirmation; use a new ID for unrelated course content.
+
+## Customize an existing course
+
+[Customize Linear Algebra](https://coursekit.onrender.com/#copy/linear-algebra) or choose **Customize course** on any course page. Name your copy and select a lesson. Ask for extra exercises, a different pace or a lab. Copy the request to your preferred AI and paste its JSON response back, or start a manual draft. Choose **Preview changes** and review the lesson before saving.
+
+Each copy starts with separate progress and keeps the source credits and original exercises. Edits apply to one lesson at a time. CourseKit checks the course, lesson and revision before accepting an edit. Check the answers yourself, too. Your copy lives in this browser. Download its course package and back up progress separately before switching devices.

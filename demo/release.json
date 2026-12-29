@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-alpha.7",
+  "release": "0.1.0-alpha.8",
   "plugins": {
     "author.course": {
       "version": 1,
@@ -140,6 +140,24 @@
       },
       "sha256": "37dea5d28320b058871f527428302f230c8eb79622c870592106741b45147984"
     },
+    "linear-algebra": {
+      "version": 3,
+      "lock": {
+        "choice": 1,
+        "classify.groups": 1,
+        "data.aggregate": 1,
+        "data.table": 1,
+        "math.fraction": 1,
+        "math.matrix": 1,
+        "math.polynomial": 1,
+        "multi": 1,
+        "number": 1,
+        "scale.place": 1,
+        "widget:math.plane": 1,
+        "widget:math.rows": 1
+      },
+      "sha256": "eaaf5e51f34483b35bd51924271f3d5f386d3c21a4b1c53d1f3ef3b87dd52f8f"
+    },
     "plant": {
       "version": 2,
       "lock": {
@@ -160,7 +178,7 @@
       "sha256": "cd61ce11dddc8417486cc0cc2287ccfcd2870c234e34af8f9c3ec5d53e06df7a"
     },
     "toolbox": {
-      "version": 2,
+      "version": 3,
       "lock": {
         "choice": 1,
         "classify.groups": 1,
@@ -180,8 +198,8 @@
         "widget:math.plane": 1,
         "widget:math.rows": 1
       },
-      "sha256": "ebc18ce1c572bcef0574b449d3e6f79383e678b8c2682f1f4bcbd3065c6e7a07"
+      "sha256": "14ae1bab0a9ea29b8f4c4e425f614dc78bbf13d7af1c9920611f5bb6da17a51a"
     }
   },
-  "player": "9f320b33f566eb3fae360de644c6db6994c243c20af78800915fee6a0b3f7e82"
+  "player": "acf0ee46d49429f4f0a36299a1e471db39996799b0709e2a9d6d9ca3daa9e3ae"
 }

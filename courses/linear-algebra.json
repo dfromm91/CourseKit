@@ -1,0 +1,4448 @@
+{
+  "format": 1,
+  "version": 3,
+  "id": "linear-algebra",
+  "title": "Linear Algebra",
+  "category": "Mathematics",
+  "description": "Explore vector spaces, solve systems and see how matrices transform the plane. Includes proof practice, eigenvectors and applications to graphs and data.",
+  "level": "Intermediate / Undergraduate",
+  "minutes": 1500,
+  "author": "CourseKit",
+  "rights": "Original educational material, 0BSD; external references retain their rights",
+  "theme": "academia",
+  "cover": "vectors",
+  "sources": [
+    {
+      "id": "mit-one",
+      "title": "MIT OpenCourseWare · Linear Algebra, Unit I",
+      "edition": "18.06SC, Fall 2011",
+      "rights": "Further reading; original course exercises and explanations",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/ax-b-and-the-four-subspaces/"
+    },
+    {
+      "id": "mit-two",
+      "title": "MIT OpenCourseWare · Linear Algebra, Unit II",
+      "edition": "18.06SC, Fall 2011",
+      "rights": "Further reading",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/"
+    },
+    {
+      "id": "mit-three",
+      "title": "MIT OpenCourseWare · Linear Algebra, Unit III",
+      "edition": "18.06SC, Fall 2011",
+      "rights": "Further reading",
+      "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/"
+    },
+    {
+      "id": "mit-syllabus",
+      "title": "MIT OpenCourseWare · Linear Algebra syllabus and resource outline",
+      "edition": "18.06SC Fall 2011; 18.06 Spring 2010 applications",
+      "rights": "Scope and further reading, not reproduced course material",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/"
+    },
+    {
+      "id": "prior",
+      "title": "CourseKit · Discrete Mathematics",
+      "edition": "Alpha 6, course revision 3",
+      "rights": "0BSD original CourseKit content; linked external references retain their own terms",
+      "url": "https://coursekit.onrender.com/#course/discrete"
+    }
+  ],
+  "units": [
+    {
+      "id": "vectors",
+      "title": "1 · From discrete structures to vectors",
+      "lessons": [
+        {
+          "id": "fields",
+          "title": "Scalars, fields and vectors",
+          "goal": "Distinguish scalars, vector spaces and underlying fields.",
+          "body": "This course builds on Discrete Mathematics. It assumes high-school algebra and some familiarity with proofs, sets and functions. You can complete it without calculus. Keep a pencil and paper nearby for the written problems.\\n\\nDiscrete mathematics trained you to ask what objects are, how operations are defined, and which propositions follow from definitions. Linear algebra applies exactly those habits to vectors. A scalar is an element of a field: a set with addition, multiplication, additive inverses, and multiplicative inverses for nonzero elements, satisfying the usual field laws. The real numbers R, rational numbers Q, complex numbers C and integers modulo a prime p are familiar fields. Z is not a field because 2 has no multiplicative inverse in Z. A coordinate vector in F^n is an ordered n-tuple of scalars from F. Vector addition and scalar multiplication are componentwise.",
+          "example": "Over R, 2(1,−3)+(4,2)=(6,−4). Over F₂, 1+1=0, so (1,1)+(1,0)=(0,1).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "choice",
+              "q": "Which of these is not a field?",
+              "options": [
+                "R",
+                "F₂",
+                "Z",
+                "Q"
+              ],
+              "answer": 2,
+              "why": "2 has no multiplicative inverse in Z."
+            },
+            {
+              "id": "practice-2",
+              "type": "data.table",
+              "q": "Compute 3u−2v for u=(2,−1,4), v=(1,3,−2).",
+              "columns": [
+                "Component",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "First",
+                  null
+                ],
+                [
+                  "Second",
+                  null
+                ],
+                [
+                  "Third",
+                  null
+                ]
+              ],
+              "answers": [
+                4,
+                -9,
+                16
+              ],
+              "why": "Scale each coordinate, then subtract."
+            },
+            {
+              "id": "practice-3",
+              "type": "number",
+              "q": "Over F₂, what is 1+1+1?",
+              "answer": 1,
+              "why": "Reduce the integer sum modulo 2."
+            },
+            {
+              "id": "interpret",
+              "type": "choice",
+              "q": "Which polynomial has coordinates (−2, 3) in the ordered basis (1, t)?",
+              "options": [
+                "−2 + 3t",
+                "3 − 2t",
+                "−2t³"
+              ],
+              "answer": 0,
+              "why": "The constant coefficient comes first because 1 is the first basis vector."
+            }
+          ],
+          "sections": [
+            {
+              "title": "What a coordinate means",
+              "text": "Point east and call that direction e₁. Point north and call that e₂. The pair (3, −2) asks you to go three units east and two south. The same pair can describe a change in inventory or a polynomial 3 − 2t. The coordinates become meaningful once you specify the objects being combined.\n\nThe sliders below use real numbers. To switch to arithmetic over F₂ on paper, replace each integer coordinate with its remainder modulo 2. In that setting adding a vector to itself always gives zero."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Vector spaces do not require vectors to be arrows. Polynomials and functions may be vectors because addition and scalar multiplication are meaningful on them. Always specify the field; changing it can change dimension and valid operations."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Why does Z/6Z fail to be a field?",
+              "solution": "The nonzero element 2 has no inverse: 2x is always even modulo 6, never 1. In addition, 2·3=0 although neither factor is zero."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "The Geometry of Linear Equations; Multiplication and Inverse Matrices; Transposes, Permutations, Vector Spaces",
+          "needs": [],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "combine",
+            "u": [
+              1,
+              0
+            ],
+            "start": [
+              3,
+              -2
+            ],
+            "prompt": "Build the vector (−2, 3) from east and north. Change just one coefficient. Which coordinate stays fixed?",
+            "v": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "id": "combinations",
+          "title": "Linear combinations and span",
+          "goal": "Form linear combinations and describe the set they generate.",
+          "body": "Given vectors v₁,…,vₖ in a vector space over F, a linear combination is a₁v₁+…+aₖvₖ with aᵢ in F. Their span is the set of every such combination. A single nonzero real vector spans a line through the origin; two independent vectors in R² span all of R². The set of coefficients is the domain of a function from Fᵏ to the vector space, so span is its image. You can test membership by making the proposed vector the right-hand side of a system of linear equations.",
+          "example": "With u=(1,2), v=(2,−1), 2u+3v=(8,1). The coefficients record how much of each direction is used.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Compute the linear combination −u+2v, u=(1,2,3), v=(3,1,−1).",
+              "columns": [
+                "Coordinate",
+                "Result"
+              ],
+              "rows": [
+                [
+                  "x",
+                  null
+                ],
+                [
+                  "y",
+                  null
+                ],
+                [
+                  "z",
+                  null
+                ]
+              ],
+              "answers": [
+                5,
+                0,
+                -5
+              ],
+              "why": "−(1,2,3)+2(3,1,−1)=(5,0,−5)."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "Which point is in span{(2,4)}?",
+              "options": [
+                "(0,1)",
+                "(4,2)",
+                "(3,6)",
+                "(3,5)"
+              ],
+              "answer": 2,
+              "why": "Every point in the span has second coordinate twice its first."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "What is span of the zero vector alone?",
+              "options": [
+                "{0}",
+                "The empty set",
+                "All of R²",
+                "A line"
+              ],
+              "answer": 0,
+              "why": "Every scalar multiple of zero is zero."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Use the columns as directions. Where do weights −1 and 2 land?",
+              "left": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  -1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Reverse the construction",
+              "text": "Suppose the destination is (8, 1). Choosing weights for u and v means solving a + 2b = 8 and 2a − b = 1 simultaneously. Doubling the first equation and subtracting the second gives 5b = 15. Then b = 3 and a = 2. You have converted a geometric question into a system of equations.\n\nA drawing shows a few reachable points. To prove that every point is reachable, use an arbitrary destination (s, t) and repeat the argument."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Span contains zero even when the generating set does not. Coefficients may be negative or fractional. Span is different from the convex hull, which permits only nonnegative coefficients adding to 1."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Show that span{(1,0),(0,1)}=R².",
+              "solution": "For any (a,b) in R², choose coefficients a and b, giving a(1,0)+b(0,1). Every such combination belongs to R², so both inclusions hold."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "The Geometry of Linear Equations; Multiplication and Inverse Matrices; Transposes, Permutations, Vector Spaces",
+          "needs": [
+            "fields"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "combine",
+            "u": [
+              1,
+              2
+            ],
+            "start": [
+              2,
+              3
+            ],
+            "prompt": "Return to the origin, then find coefficients that land at (0, 5). Follow the two dotted sides to see why the order of addition makes no difference.",
+            "v": [
+              2,
+              -1
+            ]
+          }
+        },
+        {
+          "id": "matrix-action",
+          "title": "Matrices as functions",
+          "goal": "Use matrices to compute values of linear maps.",
+          "body": "An m×n matrix has m rows and n columns. Treat it as a function Fⁿ → Fᵐ by multiplying a column vector x: each output coordinate is the dot product of a row with x. The same product can be understood as a combination of the columns, weighted by the coordinates of x. These two perspectives are interchangeable. Matrix multiplication is defined to make composition of such functions work.",
+          "example": "A=[[1,2],[3,−1]], x=(4,2). Ax=(1·4+2·2,3·4−1·2)=(8,10).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Compute Ax for A=[[2,1,0],[−1,0,3]], x=(2,−3,4).",
+              "columns": [
+                "Output",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "First",
+                  null
+                ],
+                [
+                  "Second",
+                  null
+                ]
+              ],
+              "answers": [
+                1,
+                10
+              ],
+              "why": "Row products are 4−3=1 and −2+12=10."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "A 3×5 matrix maps which spaces?",
+              "options": [
+                "F⁵ to F³",
+                "F³ to F⁵",
+                "F³ to F³",
+                "F⁵ to F⁵"
+              ],
+              "answer": 0,
+              "why": "Input length equals columns; output length equals rows."
+            },
+            {
+              "id": "practice-3",
+              "type": "number",
+              "q": "For A=[[1,2],[3,4]], find the second coordinate of A(0,1).",
+              "answer": 4,
+              "why": "A(0,1) equals the second column."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Find the image of this vector in three-dimensional space.",
+              "left": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  -1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  3
+                ],
+                [
+                  -2
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Read both directions",
+              "text": "Run a matrix on e₁. Multiplying by 1 keeps the first column and multiplying by 0 erases the others. Running it on e₂ isolates the second column. Since every input is a combination of basis vectors, those two observations predict the action on the entire plane.",
+              "example": "[[1,2],[3,-1]] [[4],[2]] = 4 [[1],[3]] + 2 [[2],[-1]] = [[8],[10]]"
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "The column view is fundamental: Ax=b asks whether b lies in the span of A’s columns. The row view displays simultaneous equations. Neither row nor column is inherently a vector with the wrong orientation; specify the intended convention."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Explain why A(u+v)=Au+Av for all compatible u and v.",
+              "solution": "The i-th coordinate of A(u+v) is Σⱼ aᵢⱼ(uⱼ+vⱼ)=Σⱼ aᵢⱼuⱼ+Σⱼ aᵢⱼvⱼ. This equals the i-th coordinate of Au+Av."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "The Geometry of Linear Equations; Multiplication and Inverse Matrices; Transposes, Permutations, Vector Spaces",
+          "needs": [
+            "combinations"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              1,
+              2
+            ],
+            "start": [
+              1,
+              0
+            ],
+            "prompt": "Try (1, 0), then (0, 1). Find each green endpoint in the displayed matrix. Predict the endpoint for (1, 1).",
+            "v": [
+              3,
+              -1
+            ]
+          }
+        },
+        {
+          "id": "matrix-operations",
+          "title": "Matrix operations and composition",
+          "goal": "Compute matrix products and use dimension checks.",
+          "body": "Add matrices of identical dimensions by adding corresponding entries. Scalar multiplication scales every entry. A product AB exists when the number of columns of A equals the number of rows of B; (AB)ᵢⱼ=Σₖ AᵢₖBₖⱼ. This is composition: B acts first and A acts second. The identity matrix I has ones on its diagonal and zeros elsewhere. Transposition swaps rows and columns, and (AB)ᵀ=BᵀAᵀ. Associativity follows from composition, but commutativity generally fails.",
+          "example": "A=[[1,2],[0,1]], B=[[1,0],[3,1]]. AB=[[7,2],[3,1]], while BA=[[1,2],[3,7]].",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Find AB, with A=[[1,2],[3,0]], B=[[2,1],[−1,4]].",
+              "columns": [
+                "Row",
+                "Column 1",
+                "Column 2"
+              ],
+              "rows": [
+                [
+                  1,
+                  null,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null
+                ]
+              ],
+              "answers": [
+                0,
+                9,
+                6,
+                3
+              ],
+              "why": "Use row-column products."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "A is 2×3 and B is 3×4. What is the size of AB?",
+              "options": [
+                "Undefined",
+                "2×4",
+                "3×3",
+                "4×2"
+              ],
+              "answer": 1,
+              "why": "The inner dimensions match and the outer dimensions are retained."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "What is (AB)ᵀ?",
+              "options": [
+                "BᵀAᵀ",
+                "AᵀBᵀ",
+                "AB",
+                "BA"
+              ],
+              "answer": 0,
+              "why": "Transposing a row-column product reverses order."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Compute BA for the unit shears in the lab. The rightmost matrix acts first.",
+              "left": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Composition is read from right to left",
+              "text": "The first column of AB is A(Be₁). To compute it, read the first column of B and feed that vector to A. Every other column works the same way. The diagram below shows the composite AB for a pair of unit shears. Compare the result of feeding e₁ through B then A with the result in the opposite order."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "A useful debugging habit is to write matrix sizes next to each factor before multiplying. A matrix product is not elementwise multiplication. Even when both products exist, AB and BA can be different."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Find any two nonzero 2×2 matrices A and B with AB=0 but BA≠0.",
+              "solution": "Take A=[[1,0],[0,0]], B=[[0,0],[1,0]]. AB=0, whereas BA=B. Nonzero matrix products can vanish."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "The Geometry of Linear Equations; Multiplication and Inverse Matrices; Transposes, Permutations, Vector Spaces",
+          "needs": [
+            "matrix-action"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              2,
+              1
+            ],
+            "start": [
+              1,
+              0
+            ],
+            "prompt": "Here A shears horizontally by one unit per unit of height and B shears vertically by one per unit of width. This diagram shows AB for those two shears. Why does BA send (1, 0) somewhere else?",
+            "v": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "2 · Systems, elimination and invertibility",
+      "lessons": [
+        {
+          "id": "systems",
+          "title": "Systems of linear equations",
+          "goal": "Translate equations to Ax=b and interpret solutions.",
+          "body": "A linear equation in n unknowns is a sum of constant multiples of the unknowns equal to a constant. A system collects equations using the same unknowns. Put coefficients in the matrix A, unknowns in the vector x, and constants in b. The solution set is the intersection of the individual constraints. In R² a nontrivial linear equation describes a line, so two independent equations meet at one point; parallel distinct lines have no common point, and identical lines share infinitely many. The analogous picture holds in higher dimensions.",
+          "example": "2x+y=5 and x−y=1 give x=2,y=1. Substituting into both equations verifies the witness.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Solve x+y=7 and x−y=3.",
+              "columns": [
+                "Unknown",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "x",
+                  null
+                ],
+                [
+                  "y",
+                  null
+                ]
+              ],
+              "answers": [
+                5,
+                2
+              ],
+              "why": "Add equations to get 2x=10, then y=2."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "What can be said of x+y=3 and 2x+2y=7?",
+              "options": [
+                "All pairs are solutions",
+                "Infinitely many solutions",
+                "Inconsistent",
+                "Exactly one solution"
+              ],
+              "answer": 2,
+              "why": "Doubling the first equation gives 2x+2y=6, contradicting 7."
+            },
+            {
+              "id": "practice-3",
+              "type": "number",
+              "q": "For x+2y=4 and 2x+4y=8, how many independent equations are there?",
+              "answer": 1,
+              "why": "The second is twice the first."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Verify the proposed solution (3, −1) by computing the right-hand side.",
+              "left": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  3
+                ],
+                [
+                  -1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "From intersecting lines to a certificate",
+              "text": "The two equations describe lines. A pair solving both is their intersection. Adding a multiple of one equation to the other keeps every common point because both equalities already hold there. Undo the addition to show that no new common point was introduced. That reverse argument is what makes elimination a proof."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "For homogeneous systems Ax=0, x=0 is always a solution. For arbitrary b, consistency means at least one solution. Over R, a consistent system with a free variable has infinitely many solutions; over a finite field, the number is finite."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Translate 3x−z=2, y+4z=7 into an augmented matrix.",
+              "solution": "Rows are [3,0,−1 | 2] and [0,1,4 | 7]. A has size 2×3; b=(2,7)."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Elimination with Matrices; Solving Ax = b: Row Reduced Form R; Multiplication and Inverse Matrices; Factorization into A = LU",
+          "needs": [
+            "matrix-operations"
+          ],
+          "widget": {
+            "type": "math.rows",
+            "version": 1,
+            "rows": [
+              [
+                2,
+                1,
+                5
+              ],
+              [
+                1,
+                -1,
+                1
+              ]
+            ],
+            "prompt": "Guess the intersection from the original equations. Advance one step at a time. Why does a fraction appear even though the final coordinates are integers?"
+          }
+        },
+        {
+          "id": "elimination",
+          "title": "Gaussian elimination",
+          "goal": "Perform legal row operations and identify pivots.",
+          "body": "Elementary row operations replace equations by equivalent equations: swap rows, multiply a row by a nonzero scalar, or add a multiple of one row to another. Each operation is reversible. Apply them to the entire augmented matrix, including the right-hand side. Gaussian elimination creates pivots from left to right and clears entries below them. Back-substitution solves from the last pivot upward. Gauss–Jordan elimination also clears above pivots and normalizes each pivot to 1, producing the unique reduced row echelon form (RREF).",
+          "example": "[1,2|5; 3,4|11] → R₂−3R₁ → [1,2|5; 0,−2|−4] → y=2, x=1.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "For augmented rows [2,1|5] and [4,3|11], compute R₂←R₂−2R₁.",
+              "columns": [
+                "Column",
+                "Result"
+              ],
+              "rows": [
+                [
+                  "Coefficient 1",
+                  null
+                ],
+                [
+                  "Coefficient 2",
+                  null
+                ],
+                [
+                  "Constant",
+                  null
+                ]
+              ],
+              "answers": [
+                0,
+                1,
+                1
+              ],
+              "why": "Subtract twice each entry of row 1."
+            },
+            {
+              "id": "practice-2",
+              "type": "multi",
+              "q": "Which row operations are reversible?",
+              "options": [
+                "Swap two rows",
+                "Multiply a row by 0",
+                "Add 3 times another row",
+                "Divide a row by a nonzero scalar"
+              ],
+              "answer": [
+                0,
+                2,
+                3
+              ],
+              "why": "Multiplying by zero loses information."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Which augmented row signals inconsistency?",
+              "options": [
+                "[0,0 | 0]",
+                "[1,0 | 0]",
+                "[0,1 | 2]",
+                "[0,0 | 1]"
+              ],
+              "answer": 3,
+              "why": "The row represents 0=1."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Perform R₂ ← R₂ − 2R₁ by multiplying this augmented matrix on the left.",
+              "left": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  -2,
+                  1
+                ]
+              ],
+              "why": "The second output row subtracts twice the first row from the second, including the last entry.",
+              "right": [
+                [
+                  1,
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  5,
+                  7
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Treat the constants as a column",
+              "text": "Follow the augmented matrix below. The second equation is 3x + 4y = 11. Subtracting three copies of x + 2y = 5 gives −2y = −4. Subtracting only on the left would have produced −2y = 11 and changed the solution.",
+              "example": "[[1,2,5],[3,4,11]] → [[1,2,5],[0,-2,-4]] → [[1,0,1],[0,1,2]]"
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Never eliminate only the coefficient matrix while solving a nonhomogeneous system. If a candidate pivot is zero, look below for a nonzero entry and swap; if none exists, move to the next column. A pivot is a leading nonzero entry, not necessarily on the original diagonal."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Why does replacing row i by row i+c row j preserve the solution set?",
+              "solution": "Any original solution satisfies the linear combination. The original row is recovered by subtracting c times the unchanged row j; every new solution therefore also satisfies the old row."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Elimination with Matrices; Solving Ax = b: Row Reduced Form R; Multiplication and Inverse Matrices; Factorization into A = LU",
+          "needs": [
+            "systems"
+          ],
+          "widget": {
+            "type": "math.rows",
+            "version": 1,
+            "rows": [
+              [
+                1,
+                2,
+                5
+              ],
+              [
+                3,
+                4,
+                11
+              ]
+            ],
+            "prompt": "Pause after clearing the first column. Solve by back-substitution on paper before comparing with the remaining steps."
+          }
+        },
+        {
+          "id": "rref",
+          "title": "Free variables and solution families",
+          "goal": "Read a reduced system and parameterize all solutions.",
+          "body": "In RREF each pivot is 1, is the only nonzero entry in its column, and appears strictly to the right of the pivot above it. Nonzero rows precede zero rows. A pivot variable is determined by the equations after the nonpivot (free) variables have been assigned. A consistent system can be written as x=xₚ+v where xₚ is a particular solution and v ranges over the solutions of Ax=0. This is an affine translate of the nullspace. The homogeneous solution set itself contains the origin.",
+          "example": "For x+2z=3, y−z=2, let z=t. Then x=(3−2t,2+t,t)=(3,2,0)+t(−2,1,1).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "For x+3z=4, y−2z=1, give the solution when z=2.",
+              "columns": [
+                "Variable",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "x",
+                  null
+                ],
+                [
+                  "y",
+                  null
+                ],
+                [
+                  "z",
+                  null
+                ]
+              ],
+              "answers": [
+                -2,
+                5,
+                2
+              ],
+              "why": "Substitute z=2 into the two pivot equations."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "A consistent system has 5 unknowns and 3 pivot columns. How many free variables?",
+              "options": [
+                "5",
+                "0",
+                "2",
+                "3"
+              ],
+              "answer": 2,
+              "why": "Nonpivot columns number 5−3."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "What is the solution set of a consistent Ax=b?",
+              "options": [
+                "The row space",
+                "A particular solution plus Null(A)",
+                "Only Null(A), regardless of b",
+                "Always a linear subspace"
+              ],
+              "answer": 1,
+              "why": "The difference of any two solutions belongs to the nullspace."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Test the proposed direction by multiplying it by the coefficient matrix.",
+              "left": [
+                [
+                  1,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  -1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  -2
+                ],
+                [
+                  1
+                ],
+                [
+                  1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "A whole line of solutions",
+              "text": "The equations x + 2z = 3 and y − z = 2 leave z unassigned. Put z = t. At t = 0 the point (3, 2, 0) works. Increasing t by one changes the point by (−2, 1, 1). This direction solves the homogeneous system, which explains why moving along it never changes the constants."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Pivot columns must refer to the unknowns, not the augmented right-hand side. An augmented pivot in the last column signals inconsistency. Count rank from coefficient pivots. A solution set is not a subspace unless it contains zero."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Derive the solution set x−y+2z=0.",
+              "solution": "Let y=s,z=t. x=s−2t. All solutions are s(1,1,0)+t(−2,0,1)."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Elimination with Matrices; Solving Ax = b: Row Reduced Form R; Multiplication and Inverse Matrices; Factorization into A = LU",
+          "needs": [
+            "elimination"
+          ],
+          "widget": {
+            "type": "math.rows",
+            "version": 1,
+            "rows": [
+              [
+                1,
+                1,
+                1,
+                5
+              ],
+              [
+                0,
+                1,
+                -1,
+                2
+              ]
+            ],
+            "prompt": "Which coefficient column will lack a pivot? Check whether the resulting equations match the line described above."
+          }
+        },
+        {
+          "id": "inverse",
+          "title": "Inverses and elementary matrices",
+          "goal": "Compute and interpret inverses of square matrices.",
+          "body": "A square matrix A is invertible if there exists B such that AB=BA=I. Then Ax=b has the unique solution x=A⁻¹b for every b. Inverse matrices reverse transformations. To find one computationally, row-reduce [A|I] to [I|A⁻¹]. If A cannot be reduced to I it is singular. An elementary matrix E is obtained from I by a single elementary row operation; EA applies that operation to A. For 2×2 A=[[a,b],[c,d]], A⁻¹=(1/(ad−bc))[[d,−b],[−c,a]], provided ad−bc≠0.",
+          "example": "A=[[2,1],[1,1]] has determinant 1, inverse [[1,−1],[−1,2]]. Check multiplication gives I.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Find A⁻¹ for A=[[1,2],[1,3]].",
+              "columns": [
+                "Row",
+                "Column 1",
+                "Column 2"
+              ],
+              "rows": [
+                [
+                  1,
+                  null,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null
+                ]
+              ],
+              "answers": [
+                3,
+                -2,
+                -1,
+                1
+              ],
+              "why": "ad−bc=1. Swap diagonal, negate off-diagonal."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "If A and B are invertible, what is (AB)⁻¹?",
+              "options": [
+                "A⁻¹B⁻¹",
+                "AB",
+                "A+B",
+                "B⁻¹A⁻¹"
+              ],
+              "answer": 3,
+              "why": "Undo the transformations in reverse order."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Which matrix is singular?",
+              "options": [
+                "[[2,0],[0,3]]",
+                "[[0,1],[1,0]]",
+                "[[1,2],[2,4]]",
+                "[[1,0],[0,1]]"
+              ],
+              "answer": 2,
+              "why": "Its second row is twice its first."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Multiply this candidate inverse by the original matrix. What do you recover?",
+              "left": [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  -1,
+                  2
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Recover one column at a time",
+              "text": "The equation AX = I is a bundle of systems. The first column of X solves Ax = e₁, the second solves Ax = e₂, and so on. Applying the same reversible operations to each system simultaneously explains the familiar augmented construction [A | I]."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "An inverse is a mathematical concept, not necessarily the best numerical way to solve a system. Solving by factorization avoids explicitly forming an inverse. Rectangular matrices may have one-sided inverses but cannot have a two-sided inverse with the same square identity size."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Prove the inverse of an invertible matrix is unique.",
+              "solution": "If B and C are both inverses of A, B=B I=B(AC)=(BA)C=I C=C."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Elimination with Matrices; Solving Ax = b: Row Reduced Form R; Multiplication and Inverse Matrices; Factorization into A = LU",
+          "needs": [
+            "rref"
+          ],
+          "widget": {
+            "type": "math.rows",
+            "version": 1,
+            "rows": [
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "prompt": "Solve only for the first column of the inverse. Change the right-hand side to e₂ on paper and solve the second system yourself."
+          }
+        },
+        {
+          "id": "lu",
+          "title": "LU factorization",
+          "goal": "Factor a matrix using elimination multipliers.",
+          "body": "When elimination proceeds without row swaps or pivot scaling, the multipliers used to clear entries below pivots can be stored in a unit lower-triangular matrix L. The resulting upper-triangular matrix U satisfies A=LU. To solve Ax=b, solve Ly=b by forward substitution, then Ux=y by back substitution. When row swaps are necessary, a permutation matrix P gives PA=LU with suitable factors. Factorization is valuable when many right-hand sides share the same A.",
+          "example": "A=[[2,3],[4,7]]. Multiplier 2 yields U=[[2,3],[0,1]], L=[[1,0],[2,1]]. Verify LU=A.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "For A=[[3,2],[6,5]], find entries L₂₁ and U₂₂ in the no-pivot LU factorization.",
+              "columns": [
+                "Entry",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "L₂₁",
+                  null
+                ],
+                [
+                  "U₂₂",
+                  null
+                ]
+              ],
+              "answers": [
+                2,
+                1
+              ],
+              "why": "Eliminate using 6/3=2; U₂₂=5−2·2=1."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "Which systems should be solved in order for A=LU?",
+              "options": [
+                "Ly=b, then Ux=y",
+                "Uy=b, then Lx=y",
+                "Lx=b then Ux=b",
+                "Ux=b only"
+              ],
+              "answer": 0,
+              "why": "L(Ux)=b; define y=Ux."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "What can address a zero pivot during elimination?",
+              "options": [
+                "Row swaps represented by a permutation",
+                "Multiplying the pivot by 0",
+                "Deleting the row",
+                "Always declaring A singular"
+              ],
+              "answer": 0,
+              "why": "A nonzero entry lower down may be swapped into the pivot row."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Reconstruct the matrix from its triangular factors.",
+              "left": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Store the work",
+              "text": "The first elimination multiplier for the example is 4/2 = 2. Write it below the diagonal of L. Forward substitution in Ly = b does the same subtraction to the constants. Back-substitution in Ux = y finishes the solve. Reuse L and U when only b changes.",
+              "example": "For b = (5, 11), y = (5, 1). Now x₂ = 1 and 2x₁ + 3 = 5, so x₁ = 1."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Unlike a list of solutions, LU is reusable computational work. For large dense matrices, factoring once and reusing the triangular solves can be much cheaper than repeating elimination for many right-hand sides."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Solve Ax=b for A=[[2,3],[4,7]], b=(7,15), using the factors above.",
+              "solution": "Forward substitution: y₁=7, y₂=15−14=1. Back substitution: x₂=1, 2x₁+3=7 so x₁=2."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Elimination with Matrices; Solving Ax = b: Row Reduced Form R; Multiplication and Inverse Matrices; Factorization into A = LU",
+          "needs": [
+            "inverse"
+          ],
+          "widget": {
+            "type": "math.rows",
+            "version": 1,
+            "rows": [
+              [
+                2,
+                3,
+                5
+              ],
+              [
+                4,
+                7,
+                11
+              ]
+            ],
+            "prompt": "This stepper normalizes its pivot first. Explain why subtracting four normalized rows gives the same second row as subtracting two original rows."
+          }
+        }
+      ]
+    },
+    {
+      "id": "spaces",
+      "title": "3 · Vector spaces and bases",
+      "lessons": [
+        {
+          "id": "subspaces",
+          "title": "Vector-space axioms and subspaces",
+          "goal": "Use a subspace test rather than checking every axiom separately.",
+          "body": "A vector space over F has addition and scalar multiplication obeying axioms: addition is an abelian group operation, scalar action respects multiplication and both distributive laws, and multiplying by 1 leaves vectors unchanged. A subset W of a known vector space V is a subspace if it contains zero, is closed under addition, and is closed under scalar multiplication. Equivalently a nonempty W is closed under arbitrary linear combinations of two members. The inherited operations satisfy the other axioms automatically.",
+          "example": "W={(x,y,z): x+y+z=0} is a subspace of R³: zero satisfies the equation, and sums and scalar multiples preserve the zero sum.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "classify.groups",
+              "q": "Classify subsets of R².",
+              "groups": [
+                "Subspace",
+                "Not a subspace"
+              ],
+              "items": [
+                "{(x,y): y=2x}",
+                "{(x,y): y=2x+1}",
+                "{(x,y): x≥0}",
+                "{(0,0)}"
+              ],
+              "answers": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "why": "A subspace contains zero and is closed under all real linear combinations."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "Why is {(x,y):xy=0} not a subspace?",
+              "options": [
+                "Scalar multiples fail for every member",
+                "It has no vectors",
+                "(1,0)+(0,1) is not in it",
+                "It lacks zero"
+              ],
+              "answer": 2,
+              "why": "The union of the coordinate axes fails closure under addition."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Which statement proves W is a subspace of V?",
+              "options": [
+                "W contains only nonzero vectors",
+                "W contains one line not through zero",
+                "W is any nonempty subset",
+                "W nonempty and au+bv∈W for all u,v∈W and a,b∈F"
+              ],
+              "answer": 3,
+              "why": "Closure under linear combinations implies zero, addition and scalar closure."
+            },
+            {
+              "id": "interpret",
+              "type": "choice",
+              "q": "Which two points disprove closure of the union of the coordinate axes under addition?",
+              "options": [
+                "(1, 0) and (−1, 0)",
+                "(1, 0) and (0, 1)",
+                "(0, 0) and (0, 2)"
+              ],
+              "answer": 1,
+              "why": "The sum (1, 1) belongs to neither axis."
+            }
+          ],
+          "sections": [
+            {
+              "title": "Test a translated line",
+              "text": "The line y = 2x is closed under addition and scaling. For y = 2x + 1, taking the scalar 0 immediately gives a counterexample. The translated line misses the origin. Containing the origin is necessary, but the union of the two coordinate axes shows why that test alone cannot prove closure."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Examples outside coordinate geometry: polynomials of degree at most n under usual operations form a vector space; polynomials of degree exactly n do not contain zero. Solution sets of homogeneous linear equations are subspaces. Nonhomogeneous solution sets are generally affine."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Prove that the intersection of two subspaces U,V is a subspace.",
+              "solution": "0 belongs to both. If x,y lie in both, ax+by belongs to U and V by closure, hence to U∩V. Nonempty and closed under combinations."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Independence, Basis and Dimension; Column Space and Nullspace; The Four Fundamental Subspaces",
+          "needs": [
+            "lu"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "combine",
+            "u": [
+              1,
+              2
+            ],
+            "start": [
+              1,
+              0
+            ],
+            "prompt": "Try to escape the line y = 2x. Explain algebraically why every result has the form (a − b, 2(a − b)).",
+            "v": [
+              -1,
+              -2
+            ]
+          }
+        },
+        {
+          "id": "independence",
+          "title": "Linear independence and dependence",
+          "goal": "Decide whether a set of vectors has a nontrivial zero combination.",
+          "body": "Vectors v₁,…,vₖ are linearly independent if a₁v₁+…+aₖvₖ=0 implies every aᵢ=0. If there is a nonzero coefficient vector giving zero, the vectors are dependent. A dependent set has at least one vector expressible as a combination of the others: solve for a term whose coefficient is nonzero. Thus dependence captures redundancy. Put the vectors in columns of A and solve Ax=0. No free variables means the columns are independent.",
+          "example": "(1,2),(2,4) are dependent because 2(1,2)−(2,4)=0. The coefficient pair (2,−1) is a witness.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "choice",
+              "q": "Which set is independent in R²?",
+              "options": [
+                "{(1,1),(1,−1)}",
+                "{(1,1),(2,2)}",
+                "{(0,0),(1,2)}",
+                "{(1,0),(0,1),(1,1)}"
+              ],
+              "answer": 0,
+              "why": "The two columns are not multiples and their determinant is −2."
+            },
+            {
+              "id": "practice-2",
+              "type": "data.table",
+              "q": "For v₁=(1,0), v₂=(0,1), v₃=(3,−2), fill a,b so a v₁+b v₂−v₃=0.",
+              "columns": [
+                "Coefficient",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "a",
+                  null
+                ],
+                [
+                  "b",
+                  null
+                ]
+              ],
+              "answers": [
+                3,
+                -2
+              ],
+              "why": "v₃=3v₁−2v₂."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "If k>n, can k vectors in Rⁿ be independent?",
+              "options": [
+                "No",
+                "Yes, always",
+                "Only if all entries are integers",
+                "Only when all vectors are nonzero"
+              ],
+              "answer": 0,
+              "why": "An n×k matrix has rank at most n, leaving a free variable."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Check whether the weights below certify dependence.",
+              "left": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  4
+                ],
+                [
+                  -2
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Zero can be informative",
+              "text": "Every list makes zero when all coefficients vanish. Dependence asks for a second way. When the second vector is twice the first, moving two units forward along the first and one backward along the second cancels exactly. Any multiple of those weights works too."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Dependence is not the same as equality: distinct vectors can be dependent, and a set containing zero is always dependent. The empty set is independent under the convention that there is no nontrivial combination. Independent coefficients are unique whenever a representation exists."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Prove any subset of an independent set is independent.",
+              "solution": "A nontrivial zero combination of the subset extends to one of the original set by adding zero coefficients, contradicting independence."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Independence, Basis and Dimension; Column Space and Nullspace; The Four Fundamental Subspaces",
+          "needs": [
+            "subspaces"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "combine",
+            "u": [
+              1,
+              2
+            ],
+            "start": [
+              2,
+              -1
+            ],
+            "prompt": "Find a second nonzero pair of weights that returns to the origin. Could you reach (1, 0) with this pair of directions?",
+            "v": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "id": "basis",
+          "title": "Bases, dimension and coordinates",
+          "goal": "Find bases and explain uniqueness of coordinate representation.",
+          "body": "A basis is an independent spanning set. Spanning guarantees every vector has at least one expression in terms of the basis; independence guarantees that expression is unique. Dimension is the number of vectors in any basis of a finite-dimensional vector space. To find a basis for the span of matrix columns, row-reduce A and select the corresponding pivot columns from the original matrix, not from RREF. To give coordinates relative to a basis, solve the associated coefficient system.",
+          "example": "B=((1,1),(1,−1)), v=(4,2). Solve a+b=4, a−b=2: [v]ᴮ=(3,1).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Give coordinates of v=(7,1) relative to B=((1,1),(1,−1)).",
+              "columns": [
+                "Coordinate",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "a",
+                  null
+                ],
+                [
+                  "b",
+                  null
+                ]
+              ],
+              "answers": [
+                4,
+                3
+              ],
+              "why": "Add and subtract the component equations."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "What is dim of polynomials over R of degree at most 4?",
+              "answer": 5,
+              "why": "The basis is 1,x,x²,x³,x⁴."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "If elimination gives pivots in columns 1 and 3, which columns form a basis of Col(A)?",
+              "options": [
+                "Any two columns",
+                "Columns 1 and 3 of original A",
+                "Columns 1 and 3 of RREF only",
+                "Rows 1 and 3 of A"
+              ],
+              "answer": 1,
+              "why": "Row operations preserve dependence relations, not the original column space itself."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Convert the coordinate pair (−1, 2) to standard coordinates.",
+              "left": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  -1
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "A grid tilted by 45 degrees",
+              "text": "In the basis ((1, 1), (1, −1)), a single step along either new axis changes both ordinary coordinates. To reach (4, 2), take three steps northeast and one southeast. The coordinates are unique because subtracting any two recipes would give a dependence relation."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "A proof of coordinate uniqueness: if Σaᵢbᵢ=Σcᵢbᵢ, subtract to obtain Σ(aᵢ−cᵢ)bᵢ=0. Independence forces aᵢ=cᵢ. A maximal independent subset of a spanning set is a basis; this is why eliminating redundant columns works."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Explain why {(1,0,0),(0,1,0)} is a basis for the plane z=0 but not for R³.",
+              "solution": "It spans all (a,b,0) and is independent. It cannot span (0,0,1), so it does not span R³."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Independence, Basis and Dimension; Column Space and Nullspace; The Four Fundamental Subspaces",
+          "needs": [
+            "independence"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "combine",
+            "u": [
+              1,
+              1
+            ],
+            "start": [
+              3,
+              1
+            ],
+            "prompt": "Build (2, 0) and then (0, 2). Which weight changes sign?",
+            "v": [
+              1,
+              -1
+            ]
+          }
+        },
+        {
+          "id": "rank-nullity",
+          "title": "Rank, nullity and the four subspaces",
+          "goal": "Connect pivots to the dimensions of fundamental spaces.",
+          "body": "For an m×n matrix A, Col(A) is the span of columns in Fᵐ; Null(A)={x∈Fⁿ:Ax=0}; Row(A) is the span of rows in Fⁿ; and Null(Aᵀ) lies in Fᵐ. Rank r is the number of pivots, equal to both column-space and row-space dimensions. The rank-nullity theorem gives dim Null(A)=n−r. Over R, Null(A) is orthogonal to Row(A), and Null(Aᵀ) is orthogonal to Col(A). Each pair has dimensions adding to the ambient dimension.",
+          "example": "A 4×6 matrix with rank 3 has dim Col(A)=3, dim Row(A)=3, nullity=3, left-nullity=1.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "A 5×8 matrix has rank 4. Fill the dimensions.",
+              "columns": [
+                "Subspace",
+                "Dimension"
+              ],
+              "rows": [
+                [
+                  "Columns",
+                  null
+                ],
+                [
+                  "Rows",
+                  null
+                ],
+                [
+                  "Null",
+                  null
+                ],
+                [
+                  "Left null",
+                  null
+                ]
+              ],
+              "answers": [
+                4,
+                4,
+                4,
+                1
+              ],
+              "why": "Use r,r,n−r,m−r."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "Which condition makes Ax=b consistent for every b in Rᵐ?",
+              "options": [
+                "rank(A)=m",
+                "rank(A)=n always",
+                "Null(A)=Rⁿ",
+                "rank(A)=0"
+              ],
+              "answer": 0,
+              "why": "Col(A) must equal the entire codomain."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "For A of size 2×4, which must be true?",
+              "options": [
+                "Col(A) has dimension 4",
+                "Null(A) has dimension at least 2",
+                "rank(A)=4",
+                "Null(A) always zero"
+              ],
+              "answer": 1,
+              "why": "rank ≤2, so n−rank≥2."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Compute the images of these two columns simultaneously.",
+              "left": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "See the invisible direction",
+              "text": "The matrix below has two input coordinates but every image lies on y = 2x. The input (1, −1) disappears. Adding any multiple of this invisible direction to an input preserves its image. Thus one input dimension survives and one is lost."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Rank-nullity generalizes to linear maps T:V→W: choose a basis of ker T, extend it to a basis of V, then images of the added vectors form a basis of im T. This counts dimensions and determines whether injectivity or surjectivity is even possible."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Find bases and dimensions for the null and column spaces of [[1,2],[2,4]].",
+              "solution": "Null: x+2y=0, gives span{(−2,1)}, dimension 1. Column: span{(1,2)}, dimension 1. Their dimensions sum to 2."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Independence, Basis and Dimension; Column Space and Nullspace; The Four Fundamental Subspaces",
+          "needs": [
+            "basis"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              1,
+              1
+            ],
+            "start": [
+              1,
+              -1
+            ],
+            "prompt": "Watch the circle collapse onto a line. Compare (2, 0), (1, 1) and (0, 2). How can different inputs produce the same output?",
+            "v": [
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "id": "space-check",
+          "title": "Checkpoint: elimination and spaces",
+          "goal": "Combine systems, rank, basis, and proof.",
+          "body": "Review the chain of ideas: elimination discovers pivot structure; pivot columns locate independent directions; free variables determine the nullspace; and a solution exists when the target vector is in the column space. Work the following problems with scratch paper before submitting the values. Do not infer a set is a basis merely from its cardinality.",
+          "example": "A 3×3 matrix with rank 2 has one null direction and a two-dimensional column space.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "For [[1,2,3],[2,4,6],[0,1,0]], what is rank?",
+              "answer": 2,
+              "why": "First and second rows are dependent; third is independent."
+            },
+            {
+              "id": "practice-2",
+              "type": "data.table",
+              "q": "Solve x+2y+3z=0, y=0 with z=2.",
+              "columns": [
+                "Variable",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "x",
+                  null
+                ],
+                [
+                  "y",
+                  null
+                ],
+                [
+                  "z",
+                  null
+                ]
+              ],
+              "answers": [
+                -6,
+                0,
+                2
+              ],
+              "why": "Substitute y=0,z=2."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "A linear subspace of R⁴ of dimension 4 is necessarily…",
+              "options": [
+                "R⁴",
+                "A proper plane",
+                "Only {0}",
+                "Not well-defined"
+              ],
+              "answer": 0,
+              "why": "A basis of four independent vectors spans the ambient space."
+            },
+            {
+              "id": "practice-4",
+              "type": "choice",
+              "q": "Which is the best test for independence of k columns?",
+              "options": [
+                "Check each column is nonzero",
+                "Count rows only",
+                "Check AB=BA",
+                "Solve Ax=0 and check for only zero"
+              ],
+              "answer": 3,
+              "why": "The homogeneous kernel contains precisely dependence coefficients."
+            }
+          ],
+          "sections": [
+            {
+              "title": "Interrogate a reduction",
+              "text": "Cover the solution steps and make three predictions. Count the independent equations, decide whether the constants satisfy every dependency between the rows, and predict the number of free variables. Check those predictions before interpreting any numerical solution."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Use rank-nullity to cross-check every answer. If a nullspace basis has too many/few vectors, revisit pivot identification."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Show that a consistent system with rank n has exactly one solution for n unknowns.",
+              "solution": "Rank-nullity gives nullity zero. Difference of any two solutions lies in Null(A)={0}; consistency gives existence, so the solution is unique."
+            },
+            {
+              "prompt": "Describe all solutions in the stepper as a point plus a direction.",
+              "solution": "Put z = t. Then y = 2 − t and x = −1 + t. The solution set is (−1, 2, 0) + t(1, −1, 1). The direction is killed by all three original rows."
+            }
+          ],
+          "needs": [
+            "rank-nullity",
+            "basis",
+            "rref"
+          ],
+          "kind": "assessment",
+          "assesses": [
+            "rank-nullity",
+            "basis",
+            "rref"
+          ],
+          "boss": true,
+          "ref": "mit-one",
+          "locator": "Independence, Basis and Dimension; Column Space and Nullspace; The Four Fundamental Subspaces",
+          "widget": {
+            "type": "math.rows",
+            "version": 1,
+            "rows": [
+              [
+                1,
+                2,
+                1,
+                3
+              ],
+              [
+                2,
+                4,
+                2,
+                6
+              ],
+              [
+                0,
+                1,
+                1,
+                2
+              ]
+            ],
+            "prompt": "Find the redundant row. Which single change to the constants would make the system inconsistent?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "title": "4 · Linear transformations and coordinate systems",
+      "lessons": [
+        {
+          "id": "linear-maps",
+          "title": "Linear maps, kernel, and image",
+          "goal": "Determine linearity and interpret kernels and images.",
+          "body": "A function T:V→W is linear if T(au+bv)=aT(u)+bT(v) for all vectors u,v and scalars a,b. In particular T(0)=0, though that alone is insufficient. Kernel is the set mapped to zero, image the set of possible results. Kernel and image are subspaces. A map is injective exactly when its kernel is {0}; it is surjective exactly when its image equals W. This is the connection to functions and relations in Discrete Mathematics.",
+          "example": "T:R²→R², T(x,y)=(x+y,2y), is linear and invertible; T(x,y)=(x+y,1) is not linear.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "classify.groups",
+              "q": "Classify functions R²→R (usual vector spaces).",
+              "groups": [
+                "Linear",
+                "Not linear"
+              ],
+              "items": [
+                "T(x,y)=2x−y",
+                "T(x,y)=x+y+1",
+                "T(x,y)=xy",
+                "T(x,y)=0"
+              ],
+              "answers": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "why": "Test preservation of linear combinations."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "If ker(T)={0}, T is necessarily…",
+              "options": [
+                "Not linear",
+                "Injective",
+                "Surjective",
+                "Constant"
+              ],
+              "answer": 1,
+              "why": "T(u)=T(v) implies T(u−v)=0 so u=v."
+            },
+            {
+              "id": "practice-3",
+              "type": "data.table",
+              "q": "For T(x,y)=(2x−y,x+y), compute T(3,2).",
+              "columns": [
+                "Entry",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "First",
+                  null
+                ],
+                [
+                  "Second",
+                  null
+                ]
+              ],
+              "answers": [
+                4,
+                5
+              ],
+              "why": "Evaluate both output components."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Compute the two outputs side by side.",
+              "left": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Why two test vectors suffice once linearity is known",
+              "text": "Suppose a linear map agrees with another on e₁ and e₂. They agree on ae₁ + be₂ by linearity, hence on every input in the plane. If you have only a black box with no linearity guarantee, matching on those two inputs proves much less. A nonlinear correction such as xy vanishes on both axes."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Linearity is relative to specified vector-space operations. Affine maps preserve differences but may not send the origin to itself. Nonlinear maps can send zero to zero, e.g. x↦x²."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Prove that image(T) is a subspace of W.",
+              "solution": "0=T(0) belongs. If y=T(u),z=T(v), then ay+bz=T(au+bv) belongs to the image."
+            }
+          ],
+          "ref": "mit-three",
+          "locator": "Change of Basis and Linear Transformations",
+          "needs": [
+            "space-check"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              1,
+              1
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "prompt": "Record both basis images. Add them on paper and compare with the image of (1, 1). Then try a negative scalar multiple.",
+            "v": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "id": "map-matrix",
+          "title": "Represent a linear map by a matrix",
+          "goal": "Construct a matrix from images of basis vectors.",
+          "body": "For a linear map T:Fⁿ→Fᵐ, let eⱼ denote the j-th standard basis vector. The j-th column of its standard matrix is T(eⱼ). Since any x=Σxⱼeⱼ, linearity gives T(x)=ΣxⱼT(eⱼ)=Ax. A linear map is determined by its action on a basis. This is a constructive principle: you can specify any image for each basis vector, then extend linearly. Matrix product represents composition, and the identity map has matrix I.",
+          "example": "T(x,y)=(x−y,3x+2y,2y) has columns (1,3,0) and (−1,2,2); A is 3×2.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Construct the matrix of T(x,y)=(x+4y,−2x+y).",
+              "columns": [
+                "Row",
+                "e₁ image",
+                "e₂ image"
+              ],
+              "rows": [
+                [
+                  1,
+                  null,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null
+                ]
+              ],
+              "answers": [
+                1,
+                4,
+                -2,
+                1
+              ],
+              "why": "Columns are T(1,0) and T(0,1)."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "If T(e₁)=(2,1), T(e₂)=(3,−1), what is T(1,1)?",
+              "options": [
+                "(5,0)",
+                "(6,−1)",
+                "(2,1)",
+                "Unknown"
+              ],
+              "answer": 0,
+              "why": "T(e₁+e₂)=T(e₁)+T(e₂)."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "For composition S∘T, where T has matrix A and S matrix B, what is the product?",
+              "options": [
+                "AB",
+                "A+B",
+                "AB−BA",
+                "BA"
+              ],
+              "answer": 3,
+              "why": "T acts first, then S."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "transpose",
+              "q": "Transpose the matrix in the worked example. Check that your result maps three coordinates to two.",
+              "left": [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              "why": "Each of the two original columns becomes one row of length three."
+            }
+          ],
+          "sections": [
+            {
+              "title": "Keep track of the spaces",
+              "text": "For a map from a plane to three-dimensional space, two basis images give two columns, each with three entries. A row instead answers a different question. It gives the rule for just one output coordinate. Transposing exchanges the roles of rows and columns and changes the dimensions of the map."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "The same transformation may have different matrices when the coordinate bases change. The basis images must be expressed in the chosen output coordinates, not automatically the standard ones."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Describe the matrix for the linear map projecting R³ onto its xy-plane.",
+              "solution": "T(e₁)=e₁,T(e₂)=e₂,T(e₃)=0. The matrix is diag(1,1,0); rank 2, kernel span{e₃}."
+            }
+          ],
+          "ref": "mit-three",
+          "locator": "Change of Basis and Linear Transformations",
+          "needs": [
+            "linear-maps"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              1,
+              -1
+            ],
+            "start": [
+              0,
+              1
+            ],
+            "prompt": "The picture shows only the first two output coordinates of the worked example. Recover the missing third coordinate 2y on paper.",
+            "v": [
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "id": "change-basis",
+          "title": "Change of basis and similarity",
+          "goal": "Convert coordinates and represent one map in different bases.",
+          "body": "Given an ordered basis B=(b₁,…,bₙ), the matrix P whose columns are bᵢ converts B-coordinates to standard coordinates: v=P[v]ᴮ. Its inverse converts standard coordinates back. If a map T:V→V has standard matrix A, its matrix in basis B is P⁻¹AP: first convert the input to standard coordinates, apply A, then convert the output back. Matrices related by B=P⁻¹AP are similar and represent the same linear operator under two coordinate descriptions.",
+          "example": "P=[[1,1],[1,−1]]. B-coordinates (2,3) correspond to standard vector (5,−1).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Convert B-coordinates (3,−1) using P=[[2,1],[1,1]].",
+              "columns": [
+                "Component",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "x",
+                  null
+                ],
+                [
+                  "y",
+                  null
+                ]
+              ],
+              "answers": [
+                5,
+                2
+              ],
+              "why": "P times (3,−1) yields (6−1,3−1)."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "Which formula gives the matrix in the new basis B?",
+              "options": [
+                "PA",
+                "A+P",
+                "P⁻¹AP",
+                "PAP⁻¹"
+              ],
+              "answer": 2,
+              "why": "Convert to standard, act, then convert back."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Which property is preserved by similarity?",
+              "options": [
+                "All coordinate values",
+                "Rank",
+                "Every matrix entry",
+                "Every column vector"
+              ],
+              "answer": 1,
+              "why": "Multiplication by invertible matrices preserves rank."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Apply the swap in the new basis to coordinates (−2, 4).",
+              "left": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  -2
+                ],
+                [
+                  4
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Follow one vector through three descriptions",
+              "text": "Let A swap the two standard coordinates. In the basis ((1, 1), (1, −1)), swapping keeps the first basis vector and reverses the second. Starting from basis coordinates (2, 3), convert to (5, −1), swap to (−1, 5), then convert back to (2, −3). The new matrix must be diagonal."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Coordinate conversion and transformation are distinct. Changing the basis does not move a vector geometrically; it changes its representation. Similarity requires square matrices and an invertible change matrix."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "For A=[[2,0],[0,3]] and B=(e₂,e₁), find the new matrix.",
+              "solution": "The permutation swaps axes. P⁻¹=P; P⁻¹AP=diag(3,2)."
+            }
+          ],
+          "ref": "mit-three",
+          "locator": "Change of Basis and Linear Transformations",
+          "needs": [
+            "map-matrix"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "combine",
+            "u": [
+              1,
+              1
+            ],
+            "start": [
+              2,
+              3
+            ],
+            "prompt": "Change b from 3 to −3. Check that the two standard coordinates exchange places. The sliders display basis coordinates, the endpoint displays standard coordinates.",
+            "v": [
+              1,
+              -1
+            ]
+          }
+        },
+        {
+          "id": "f2",
+          "title": "Binary vector spaces and parity checks",
+          "goal": "Apply linear algebra over a finite field.",
+          "body": "In F₂={0,1}, addition is XOR and multiplication is AND on bits. All arithmetic is modulo 2; −1=1. This is useful for parity checks and binary systems. A vector in F₂ⁿ can be represented by n bits. A set of r independent binary generators spans exactly 2ʳ vectors because each coefficient is 0 or 1 and each coefficient vector produces a different result. The nullspace of a parity-check matrix is a linear code. No particular coding system is implied just by this construction.",
+          "example": "H=[1 1 1]. Its kernel contains all three-bit words with even parity: 000,011,101,110. Rank 1; dimension 2.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Add u=(1,1,0,1) and v=(0,1,1,1) over F₂.",
+              "columns": [
+                "Bit",
+                "Result"
+              ],
+              "rows": [
+                [
+                  1,
+                  null
+                ],
+                [
+                  2,
+                  null
+                ],
+                [
+                  3,
+                  null
+                ],
+                [
+                  4,
+                  null
+                ]
+              ],
+              "answers": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "why": "XOR each pair."
+            },
+            {
+              "id": "practice-2",
+              "type": "multi",
+              "q": "Which three-bit words are in ker([1 1 1]) over F₂?",
+              "options": [
+                "000",
+                "101",
+                "111",
+                "011",
+                "001",
+                "110"
+              ],
+              "answer": [
+                0,
+                1,
+                3,
+                5
+              ],
+              "why": "Words with an even number of ones have zero sum mod 2."
+            },
+            {
+              "id": "practice-3",
+              "type": "number",
+              "q": "How many vectors are in a dimension-5 F₂ vector space?",
+              "answer": 32,
+              "why": "Each basis coefficient has two choices; 2⁵=32."
+            },
+            {
+              "id": "interpret",
+              "type": "choice",
+              "q": "Flip just the second bit of 101. What syndrome does the parity check report over F₂?",
+              "options": [
+                "0",
+                "1",
+                "3"
+              ],
+              "answer": 1,
+              "why": "The new word is 111. The sum of three ones reduces to 1."
+            }
+          ],
+          "sections": [
+            {
+              "title": "List the kernel without guessing",
+              "text": "Write a three-bit word as (x, y, z). The parity equation x + y + z = 0 forces z = x + y in F₂. Choosing the free pair (x, y) gives four different words. Two basis words are (1, 0, 1) and (0, 1, 1). Their sum is (1, 1, 0).",
+              "example": "00 → 000     01 → 011\n10 → 101     11 → 110"
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "An equation such as 2x=0 behaves very differently over F₂ than over R: 2 is zero in F₂. Never carry real-number pivot rules to a different field without arithmetic in that field. A row is invertible only when its scaling scalar is nonzero."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Find a basis for ker([1 1 1]) over F₂.",
+              "solution": "Use (1,1,0) and (1,0,1); both have even parity and are independent. Their four combinations are the entire kernel."
+            }
+          ],
+          "ref": "prior",
+          "locator": "Congruence and modular arithmetic; Linear algebra application derived here",
+          "needs": [
+            "change-basis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "title": "5 · Geometry, orthogonality and approximation",
+      "lessons": [
+        {
+          "id": "inner-products",
+          "title": "Dot products, norms, and orthogonality",
+          "goal": "Compute geometric quantities and interpret orthogonality.",
+          "body": "For real vectors x,y in Rⁿ, x·y=Σxᵢyᵢ is the standard inner product. The Euclidean norm ||x||=√(x·x) measures length. Distance between x and y is ||x−y||. Two vectors are orthogonal when their dot product is zero. For nonzero vectors, cos θ=(x·y)/(||x||||y||); the Cauchy–Schwarz inequality guarantees that its absolute value is at most 1. Orthogonality includes zero as an algebraic relation, but the angle with a zero vector is undefined.",
+          "example": "x=(3,4), y=(4,−3), x·y=12−12=0, and both norms are 5.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "Find (2,−1,3)·(4,5,−2).",
+              "answer": -3,
+              "why": "8−5−6=−3."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "Find ||(2,3,6)||.",
+              "answer": 7,
+              "why": "√(4+9+36)=7."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Which vector is orthogonal to (2,3)?",
+              "options": [
+                "(1,1)",
+                "(−2,−3)",
+                "(3,−2)",
+                "(2,3)"
+              ],
+              "answer": 2,
+              "why": "2·3+3·(−2)=0."
+            },
+            {
+              "id": "place",
+              "type": "scale.place",
+              "q": "Place the length of (1, 1) within 0.01 of its three-decimal approximation.",
+              "why": "The length is √(1² + 1²) = √2, approximately 1.414.",
+              "min": 0,
+              "max": 2,
+              "tick": 0.25,
+              "step": 0.01,
+              "target": 1.414,
+              "tolerance": 0.01
+            }
+          ],
+          "sections": [
+            {
+              "title": "Use the shadow to read a sign",
+              "text": "Think of a dot product as the length of one vector multiplied by the signed length of the other vector’s shadow along it. A positive sign means the shadow points forward. A negative sign means it points backward. A vanishing dot product for nonzero vectors places them at right angles."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "The inner product on complex vectors uses conjugation in one argument; the plain real dot formula is not the complex inner product. Over F₂ the algebraic dot product still exists but is not a positive length. These are distinct structures."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Derive ||x+y||² = ||x||²+||y||² when x·y=0.",
+              "solution": "Expand (x+y)·(x+y)=x·x+2x·y+y·y. Orthogonality removes the cross term."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Orthogonal Vectors and Subspaces; Projections onto Subspaces; Projection Matrices and Least Squares; Orthogonal Bases and Gram-Schmidt",
+          "needs": [
+            "f2"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "project",
+            "u": [
+              3,
+              4
+            ],
+            "start": [
+              4,
+              -3
+            ],
+            "prompt": "The initial projection vanishes. Increase the first coordinate from 4 to 5 and predict the sign of the projection coefficient before moving the slider."
+          }
+        },
+        {
+          "id": "projection",
+          "title": "Orthogonal projection",
+          "goal": "Compute projections onto lines and interpret residuals.",
+          "body": "For nonzero v, the orthogonal projection of b onto span{v} is p=((b·v)/(v·v))v. The residual e=b−p is orthogonal to v because e·v=b·v−(b·v)/(v·v)(v·v)=0. This gives the unique closest point in the line: for any other z on the line, b−z=(b−p)+(p−z) is a sum of orthogonal vectors, so its squared length is ||b−p||²+||p−z||². The shortest distance is attained at p.",
+          "example": "b=(3,4), v=(1,0). p=(3,0); e=(0,4).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Project b=(4,2) onto v=(1,1).",
+              "columns": [
+                "Component",
+                "Projection"
+              ],
+              "rows": [
+                [
+                  "x",
+                  null
+                ],
+                [
+                  "y",
+                  null
+                ]
+              ],
+              "answers": [
+                3,
+                3
+              ],
+              "why": "Coefficient (4+2)/(1+1)=3."
+            },
+            {
+              "id": "practice-2",
+              "type": "math.fraction",
+              "q": "What is the projection coefficient for b=(1,0), v=(2,1)? Give a fraction.",
+              "answer": "2/5",
+              "why": "Dot products give 2/5."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "What relation must hold between b−p and v?",
+              "options": [
+                "Orthogonal",
+                "Parallel and nonzero",
+                "Equal",
+                "Same norm"
+              ],
+              "answer": 0,
+              "why": "The residual has zero dot product with the projecting direction."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "For projection onto y = x, this matrix equals 2P. Compute (2P)b, then halve its entries on paper.",
+              "left": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "why": "The matrix gives (6, 6). Dividing by 2 gives the projection (3, 3).",
+              "right": [
+                [
+                  4
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Why the nearest point is unique",
+              "text": "Write b = p + e, where p lies on the line and e is perpendicular to it. Pick any other point q on the line. The difference p − q stays on the line, so e and p − q form a right angle. Pythagoras gives ‖b − q‖² = ‖e‖² + ‖p − q‖². Moving away from p can only increase the distance.",
+              "example": "For b = (3, 1) and u = (1, 1), the coefficient is 4/2 = 2. Then p = (2, 2), e = (1, −1) and e · u = 0."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Projection does not generally preserve length. The projection matrix for a line is vvᵀ/(vᵀv), symmetric and idempotent (P²=P). For an orthonormal matrix Q, projection onto its column space is QQᵀ."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Prove that P²=P for P=vvᵀ/(vᵀv).",
+              "solution": "Multiply: P²=v(vᵀv)vᵀ/(vᵀv)²=vvᵀ/(vᵀv)=P."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Orthogonal Vectors and Subspaces; Projections onto Subspaces; Projection Matrices and Least Squares; Orthogonal Bases and Gram-Schmidt",
+          "needs": [
+            "inner-products"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "project",
+            "u": [
+              1,
+              1
+            ],
+            "start": [
+              3,
+              1
+            ],
+            "prompt": "The amber arrow runs from the projection to the original point. Move the input along (1, −1) to (4, 0). Why does the projection stay put?"
+          }
+        },
+        {
+          "id": "gram-schmidt",
+          "title": "Gram–Schmidt and QR",
+          "goal": "Orthogonalize independent vectors while preserving span.",
+          "body": "Gram–Schmidt constructs an orthonormal basis from independent input vectors. Let u₁=v₁ and q₁=u₁/||u₁||. At step k, subtract from vₖ its projections onto q₁,…,qₖ₋₁: uₖ=vₖ−Σ(qᵢ·vₖ)qᵢ. Independence ensures uₖ≠0, so normalize to qₖ. The spans are equal at each stage because each new u is its original vector minus a combination of earlier ones. In matrix form, for full column rank A, A=QR with Q having orthonormal columns and R upper triangular.",
+          "example": "v₁=(1,1), v₂=(2,0). Subtract projection (1,1) from v₂ to obtain u₂=(1,−1). Normalize both by √2.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "For v₁=(1,0,0), v₂=(3,4,0), find u₂ after subtracting the projection onto v₁.",
+              "columns": [
+                "Component",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "x",
+                  null
+                ],
+                [
+                  "y",
+                  null
+                ],
+                [
+                  "z",
+                  null
+                ]
+              ],
+              "answers": [
+                0,
+                4,
+                0
+              ],
+              "why": "Subtract (3,0,0)."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "How do you normalize u=(0,4,0)?",
+              "options": [
+                "(0,16,0)",
+                "(0,4,0)",
+                "(1,0,0)",
+                "(0,1,0)"
+              ],
+              "answer": 3,
+              "why": "Divide by norm 4."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "If columns of Q are orthonormal, what is QᵀQ?",
+              "options": [
+                "I",
+                "Zero",
+                "Q",
+                "Always QQᵀ"
+              ],
+              "answer": 0,
+              "why": "Each column dot itself is 1; cross dot products vanish."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Compute UᵀU for the two unnormalized orthogonal directions. Interpret the diagonal.",
+              "left": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "why": "The off-diagonal entries vanish. Each diagonal entry is the squared length of one column.",
+              "right": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Keep the part that is new",
+              "text": "The first vector supplies a direction. From the second, remove everything the first direction can already explain. The residual is perpendicular to that first direction. It still generates the same plane together with the first vector because adding the removed projection back recovers the original second vector."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "An input that lies in the span of earlier vectors yields zero residual, which cannot be normalized. QR with an orthonormal basis has well-understood numerical algorithms; classical Gram–Schmidt can lose orthogonality in floating-point arithmetic."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Orthogonalize (1,2,0) and (0,1,0) without normalizing.",
+              "solution": "u₁=(1,2,0). proj coefficient 2/5; u₂=(0,1,0)−(2/5,4/5,0)=(−2/5,1/5,0), orthogonal to u₁."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Orthogonal Vectors and Subspaces; Projections onto Subspaces; Projection Matrices and Least Squares; Orthogonal Bases and Gram-Schmidt",
+          "needs": [
+            "projection"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "project",
+            "u": [
+              1,
+              1
+            ],
+            "start": [
+              2,
+              0
+            ],
+            "prompt": "Use the residual as the second orthogonal vector. Then try (2, 2) as input. What prevents you from normalizing the new residual?"
+          }
+        },
+        {
+          "id": "least-squares",
+          "title": "Least squares and the normal equations",
+          "goal": "Fit an inconsistent system by minimizing squared error.",
+          "body": "When Ax=b has no exact solution, least squares chooses x̂ to minimize ||Ax−b||². The vector Ax̂ is the projection of b onto Col(A), so the residual b−Ax̂ must be orthogonal to every column of A. This gives AᵀA x̂=Aᵀb, the normal equations. If A has independent columns, AᵀA is invertible and the minimizer is unique. For a constant fit to observed data, A is a column of ones, and the normal equation says the fitted constant equals the arithmetic mean.",
+          "example": "For points (0,1),(1,3),(2,4), fitting y=a+bx gives normal equations 3a+3b=8 and 3a+5b=11. Thus b=3/2, a=7/6.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.aggregate",
+              "q": "Fit a constant to observations {values}. What is its least-squares value?",
+              "values": [
+                2,
+                4,
+                9
+              ],
+              "operation": "mean",
+              "why": "The minimizing constant equals the mean."
+            },
+            {
+              "id": "practice-2",
+              "type": "data.table",
+              "q": "For A=[[1,0],[1,1],[1,2]], b=(1,3,4), compute Aᵀb.",
+              "columns": [
+                "Coordinate",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "First",
+                  null
+                ],
+                [
+                  "Second",
+                  null
+                ]
+              ],
+              "answers": [
+                8,
+                11
+              ],
+              "why": "Sum b and sum the x-weighted observations."
+            },
+            {
+              "id": "practice-3",
+              "type": "math.fraction",
+              "q": "For that same fit, find slope b in y=a+bx.",
+              "answer": "3/2",
+              "why": "Subtract the first normal equation from the second: 2b=3."
+            },
+            {
+              "id": "place",
+              "type": "scale.place",
+              "q": "Fit a single constant to 1, 2 and 5. Mark the minimizer to within 0.01.",
+              "why": "The mean is 8/3 ≈ 2.667. Deviations from that value sum to zero.",
+              "min": 0,
+              "max": 5,
+              "tick": 0.5,
+              "step": 0.01,
+              "target": 2.667,
+              "tolerance": 0.01
+            }
+          ],
+          "sections": [
+            {
+              "title": "Fit one number before fitting a line",
+              "text": "Suppose two instruments report 1 and 5 for the same quantity. Every constant prediction looks like (c, c). Project (1, 5) onto the line of predictions. The closest point is (3, 3) and the residual is (−2, 2). The residual entries sum to zero because the residual is perpendicular to (1, 1).",
+              "example": "At c = 2 the squared errors sum to 1 + 9 = 10. At c = 3 they sum to 4 + 4 = 8. For c = 3 + h the total is 8 + 2h²."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Normal equations amplify conditioning problems because they square the ratio of singular values. QR or SVD is often preferable for numerical least squares. Least squares minimizes squared residuals, not absolute errors and not necessarily out-of-sample prediction error."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Why is AᵀA positive definite if A has independent columns?",
+              "solution": "For any nonzero x, xᵀAᵀAx=||Ax||²>0 because independent columns imply Ax≠0. Hence AᵀA is invertible."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Orthogonal Vectors and Subspaces; Projections onto Subspaces; Projection Matrices and Least Squares; Orthogonal Bases and Gram-Schmidt",
+          "needs": [
+            "gram-schmidt"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "project",
+            "u": [
+              1,
+              1
+            ],
+            "start": [
+              1,
+              5
+            ],
+            "prompt": "The input coordinates are two observations. Raise the first by one. How far does each fitted coordinate move?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "determinants",
+      "title": "6 · Determinants and transformations",
+      "lessons": [
+        {
+          "id": "determinant",
+          "title": "Determinants as signed volume",
+          "goal": "Calculate determinants and interpret singularity.",
+          "body": "The determinant assigns a scalar to each square matrix. For 2×2 matrices det([[a,b],[c,d]])=ad−bc. For n×n matrices it is the unique alternating multilinear function of the columns normalized by det(I)=1. Geometrically in Rⁿ, |det A| gives the scaling factor for n-dimensional volume; the sign indicates orientation. A determinant is zero precisely when the columns are dependent, which means the map collapses at least one dimension.",
+          "example": "[[3,1],[2,4]] has determinant 12−2=10. A unit square is sent to a parallelogram of area 10.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "Compute det([[5,2],[3,−1]]).",
+              "answer": -11,
+              "why": "5·(−1)−2·3=−11."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "What is the volume multiplier for det A=−7?",
+              "answer": 7,
+              "why": "Absolute determinant is volume scaling."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "If det A=0, what must be true?",
+              "options": [
+                "A is diagonal",
+                "A is positive definite",
+                "A is singular",
+                "A=0"
+              ],
+              "answer": 2,
+              "why": "Its columns are dependent."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "determinant",
+              "q": "Find the signed area multiplier. Pay attention to orientation.",
+              "left": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "why": "1·2 − 3·4 is negative. The map reverses orientation."
+            }
+          ],
+          "sections": [
+            {
+              "title": "Cut the parallelogram into signed pieces",
+              "text": "For columns (a, c) and (b, d), a vertical shear that sends the first vector to the horizontal axis without changing area can simplify the picture. When a ≠ 0, subtract c/a times the first row from the second. The new diagonal is a and d − cb/a. Their product is ad − bc.",
+              "example": "The shear makes the second row of [[3,1],[2,4]] equal to (0, 10/3). Multiplying the diagonal entries gives 10."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Determinants apply to square matrices, not arbitrary rectangular matrices. A negative determinant does not mean a negative physical area. Determinant magnitude alone is not a good numerical measure of conditioning because rescaling alters its magnitude."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Why does swapping two columns reverse det?",
+              "solution": "The determinant is alternating: exchanging two column arguments multiplies its value by −1. Geometrically it reverses orientation."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Properties of Determinants; Determinant Formulas and Cofactors; Cramer’s Rule, Inverse Matrix, and Volume",
+          "needs": [
+            "least-squares"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              3,
+              1
+            ],
+            "start": [
+              1,
+              0
+            ],
+            "prompt": "Trace the image of the unit square. Read the two edge vectors from the columns. Compare the area multiplier with the length ratio as you change the input.",
+            "v": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "id": "det-rules",
+          "title": "Determinant computation and row operations",
+          "goal": "Use row operations and cofactors to compute determinants.",
+          "body": "Triangular matrices have determinant equal to the product of diagonal entries. Under row swaps determinant changes sign; scaling a row by c multiplies it by c; adding a multiple of another row leaves it unchanged. These rules allow efficient computation by elimination. Cofactor expansion along a row expresses det A as Σⱼ (−1)^(i+j) aᵢⱼ det Aᵢⱼ, with Aᵢⱼ the matrix after deleting row i and column j. The formula connects to signed permutations, but elimination is usually cheaper for large matrices.",
+          "example": "For [[1,2,0],[0,3,4],[0,0,5]], det=1·3·5=15.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "Compute det([[0,2,0],[3,1,0],[4,5,2]]).",
+              "answer": -12,
+              "why": "Expand along column 3: 2(0·1−2·3)=−12."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "A has det 6. Swap two rows then scale one row by 3. New determinant?",
+              "answer": -18,
+              "why": "Swap negates; scale multiplies by 3."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Which operation leaves determinant unchanged?",
+              "options": [
+                "Swap R₁,R₂",
+                "R₁←2R₁",
+                "R₂←0R₂",
+                "R₂←R₂+5R₁"
+              ],
+              "answer": 3,
+              "why": "Adding a multiple preserves determinant."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "determinant",
+              "q": "One swap makes this matrix upper triangular. Compute its determinant.",
+              "left": [
+                [
+                  0,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  5
+                ]
+              ],
+              "why": "After the swap the diagonal product is 15. Undoing that swap restores the minus sign."
+            }
+          ],
+          "sections": [
+            {
+              "title": "Track the sign separately",
+              "text": "Swapping the two coordinates reflects the plane in the diagonal. The square still has area one, but its ordered edges have reversed orientation. This is why a row exchange multiplies the determinant by −1. A second exchange restores the sign."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "The signs in cofactor expansion alternate like a checkerboard starting with + at (1,1). For det(AB)=det(A)det(B), a product is invertible exactly when both square factors are invertible."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Show det(A⁻¹)=1/det(A) for invertible A.",
+              "solution": "det(A)det(A⁻¹)=det(AA⁻¹)=det I=1. Since det A≠0, divide."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Properties of Determinants; Determinant Formulas and Cofactors; Cramer’s Rule, Inverse Matrix, and Volume",
+          "needs": [
+            "determinant"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              0,
+              1
+            ],
+            "start": [
+              2,
+              1
+            ],
+            "prompt": "Observe that the square and circle keep their outlines. Follow the two basis vectors to discover what the outlines conceal.",
+            "v": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "id": "cramer",
+          "title": "Cramer’s rule and invertible-matrix equivalences",
+          "goal": "Connect determinants, pivots and unique solutions.",
+          "body": "For n×n A with det A≠0, Cramer’s rule gives xᵢ=det(Aᵢ)/det(A), where Aᵢ replaces column i with b. It is useful for small symbolic systems, not efficient for large numerical systems. For square A the following are equivalent: invertible, rank n, trivial nullspace, nonzero determinant, columns forming a basis, injectivity, surjectivity, and exactly one solution Ax=b for each b. These equivalences form a powerful diagnostic network.",
+          "example": "For x+2y=5, 3x+y=5, det A=−5; det A₁=−5 gives x=1; det A₂=−10 gives y=2.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "Find x in 2x+y=7, x+y=4 using any exact method.",
+              "answer": 3,
+              "why": "Subtract the second equation from the first."
+            },
+            {
+              "id": "practice-2",
+              "type": "multi",
+              "q": "Which statements imply square A is invertible?",
+              "options": [
+                "rank A=n",
+                "det A=0",
+                "Null(A)={0}",
+                "Columns span Rⁿ",
+                "At least one zero column"
+              ],
+              "answer": [
+                0,
+                2,
+                3
+              ],
+              "why": "These are equivalent invertibility conditions."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Why not use Cramer’s rule when det A=0?",
+              "options": [
+                "Division by zero; rule assumes invertibility",
+                "Because b must be zero",
+                "Because determinant is always negative",
+                "Because n must be even"
+              ],
+              "answer": 0,
+              "why": "The proposed ratios are undefined."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "determinant",
+              "q": "Compute the numerator for the second unknown after replacing column two by (5, 5).",
+              "left": [
+                [
+                  1,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ]
+              ],
+              "why": "The numerator is 5 − 15 = −10. Divide by the original determinant −5 to obtain 2."
+            }
+          ],
+          "sections": [
+            {
+              "title": "Why replacing a column isolates one weight",
+              "text": "Write b = x₁a₁ + x₂a₂. Expand det[b, a₂] in its first column. The x₂ term contains two copies of a₂, so it vanishes. What remains is x₁ det[a₁, a₂]. Division gives x₁ precisely when the original determinant is nonzero."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Over any field the determinant-based invertibility theorem holds, but geometric signed volume is a real-vector-space interpretation. Rectangular maps require separate injectivity and surjectivity tests."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Prove that a square injective linear map is surjective using rank-nullity.",
+              "solution": "The kernel has dimension zero, so rank equals n. The image is an n-dimensional subspace of the n-dimensional codomain and therefore equals the codomain."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Properties of Determinants; Determinant Formulas and Cofactors; Cramer’s Rule, Inverse Matrix, and Volume",
+          "needs": [
+            "det-rules"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "combine",
+            "u": [
+              1,
+              3
+            ],
+            "start": [
+              1,
+              2
+            ],
+            "prompt": "Read b at the endpoint. Keep a fixed and change only b’s second weight. Why does the determinant formed with the second direction stay the same?",
+            "v": [
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spectral",
+      "title": "7 · Eigenvalues, eigenvectors and matrix powers",
+      "lessons": [
+        {
+          "id": "eigen",
+          "title": "Eigenvalues and eigenspaces",
+          "goal": "Recognize an eigenvector and compute associated eigenvalues.",
+          "body": "An eigenvector of square A is a nonzero vector v satisfying Av=λv for some scalar λ. The direction is preserved up to scaling, even if λ=0. The eigenspace for λ is ker(A−λI), including zero though zero itself is not an eigenvector. Eigenvalues are precisely scalars λ for which det(A−λI)=0. A real matrix can have complex eigenvalues; specify the field when asking whether eigenvectors exist.",
+          "example": "A=[[2,1],[0,3]]. e₁=(1,0) has eigenvalue 2. (1,1) has eigenvalue 3 because A(1,1)=(3,3).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "choice",
+              "q": "For A=diag(2,5), which vector is an eigenvector with eigenvalue 5?",
+              "options": [
+                "(1,0)",
+                "(1,1)",
+                "(0,0)",
+                "(0,3)"
+              ],
+              "answer": 3,
+              "why": "A(0,3)=(0,15)=5(0,3)."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "If Av=(−6,9) and v=(2,−3), what is λ?",
+              "answer": -3,
+              "why": "Av=−3v."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Why exclude the zero vector from the definition?",
+              "options": [
+                "It is never in a kernel",
+                "It has norm 1",
+                "It cannot be multiplied by a matrix",
+                "It satisfies Av=λv for every λ and gives no eigenvalue information"
+              ],
+              "answer": 3,
+              "why": "A0=0 for every A and every λ."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Apply A to a new candidate (2, 2). Recover the eigenvalue by comparing coordinates.",
+              "left": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  2
+                ],
+                [
+                  2
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Find the lines the map preserves",
+              "text": "An eigenvector has to be nonzero. Its image can be zero. If a nonzero vector is in the kernel, it is an eigenvector for eigenvalue zero. A negative eigenvalue reverses the arrow while leaving the same line invariant. A length ratio alone cannot distinguish opposite signs."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "An eigenspace is a subspace because it is a kernel. Eigenvectors of different eigenvalues are independent, which follows by applying A−λI to a presumed dependence relation and inducting on the number of distinct eigenvalues."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Find the eigenvectors for λ=2 of [[2,1],[0,3]].",
+              "solution": "A−2I=[[0,1],[0,1]], so y=0; every nonzero (x,0) is an eigenvector."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Eigenvalues and Eigenvectors; Diagonalization and Powers of A; Unit III: Symmetric Matrices and Positive Definiteness",
+          "needs": [
+            "cramer"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              2,
+              1
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "prompt": "Compare the input and image arrows at (1, 1) and (1, 0). They line up at both points. Try (0, 1) to see the difference between stretching and changing direction.",
+            "v": [
+              0,
+              3
+            ]
+          }
+        },
+        {
+          "id": "charpoly",
+          "title": "Characteristic polynomials and multiplicity",
+          "goal": "Calculate characteristic polynomials and interpret roots.",
+          "body": "Choose p_A(x)=det(xI−A), a monic polynomial of degree n for n×n A. Its roots are the eigenvalues in any field where the roots exist. For 2×2 A the polynomial is x²−tr(A)x+det(A). Algebraic multiplicity counts repetitions of a root; geometric multiplicity is dim ker(A−λI). Geometric multiplicity is at least 1 and at most algebraic multiplicity. For triangular A the eigenvalues are the diagonal entries with multiplicities.",
+          "example": "For [[2,1],[0,3]], p(x)=(x−2)(x−3)=x²−5x+6.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "math.polynomial",
+              "q": "Enter p(x)=det(xI−A) for A=[[4,1],[2,3]] as an expanded polynomial using ^.",
+              "answer": "x^2-7x+10",
+              "why": "Trace is 7, determinant is 10."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "One eigenvalue of a 2×2 matrix with trace 7 is 2. What is the other?",
+              "answer": 5,
+              "why": "The sum of eigenvalues (counted with multiplicities) equals trace."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "For [[2,1],[0,2]], what is geometric multiplicity of eigenvalue 2?",
+              "options": [
+                "2",
+                "0",
+                "Cannot tell",
+                "1"
+              ],
+              "answer": 3,
+              "why": "(A−2I)v=0 forces second coordinate zero."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "determinant",
+              "q": "Evaluate p(3) for J by taking the determinant of 3I − J.",
+              "left": [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "why": "The upper triangular diagonal product is 1, agreeing with (3 − 2)²."
+            }
+          ],
+          "sections": [
+            {
+              "title": "What a double root fails to tell you",
+              "text": "Compare 2I with J = [[2,1],[0,2]]. Both have characteristic polynomial (x − 2)². For J, the equation (J − 2I)v = 0 forces the second coordinate to vanish. For 2I there is no constraint. Counting roots alone misses this distinction."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "A repeated eigenvalue does not guarantee multiple independent eigenvectors. If the characteristic polynomial has no root over the current field, there are no eigenvectors in that field for the missing eigenvalue. Over C every nonconstant polynomial splits into linear factors."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Find eigenvalues over C for R=[[0,−1],[1,0]]. Explain why none are real.",
+              "solution": "p(x)=x²+1; roots are ±i. Real rotations by 90° have no nonzero real vector parallel to its image."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Eigenvalues and Eigenvectors; Diagonalization and Powers of A; Unit III: Symmetric Matrices and Positive Definiteness",
+          "needs": [
+            "eigen"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              2,
+              1
+            ],
+            "start": [
+              0,
+              1
+            ],
+            "prompt": "Find a nonzero input whose image is twice itself. Can you find another that is independent of the first? Use the equation above to justify the answer.",
+            "v": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "id": "diagonalization",
+          "title": "Diagonalization and matrix powers",
+          "goal": "Decide when a matrix can be diagonalized and compute powers.",
+          "body": "If A has a basis of n eigenvectors, put them as columns of P and corresponding eigenvalues on the diagonal of D. Then AP=PD and A=PDP⁻¹. Consequently Aᵏ=PDᵏP⁻¹ for nonnegative integers k, because inner P⁻¹P factors cancel. Distinct eigenvalues (n of them in the field) guarantee diagonalizability, but are not necessary: a scalar identity matrix is diagonal despite one distinct eigenvalue. A defective matrix lacks an eigenbasis.",
+          "example": "For D=diag(2,−1), D⁴=diag(16,1). In an eigenbasis each coordinate evolves independently.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "If Av=3v, compute the scalar c such that A⁴v=cv.",
+              "answer": 81,
+              "why": "Each application multiplies by 3."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "Is [[1,1],[0,1]] diagonalizable over R?",
+              "options": [
+                "Yes because triangular",
+                "Yes because det=1",
+                "No because det=0",
+                "No; its sole eigenspace has dimension 1"
+              ],
+              "answer": 3,
+              "why": "The only eigenvalue 1 has algebraic multiplicity 2 but geometric multiplicity 1."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "What is A⁵ when A=PDP⁻¹?",
+              "options": [
+                "P⁻¹D⁵P",
+                "PD⁵P⁻¹",
+                "P⁵D⁵P⁻⁵",
+                "D⁵P"
+              ],
+              "answer": 1,
+              "why": "P⁻¹P cancels between adjacent factors."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Compute D². Compare its action with two successive steps.",
+              "left": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "A power becomes two scalar recurrences",
+              "text": "If Av₁ = 2v₁ and Av₂ = −v₂, then Aᵏ(av₁ + bv₂) = 2ᵏav₁ + (−1)ᵏbv₂. Start with a = b = 1. After three steps the coefficients are (8, −1). After four they are (16, 1). The second coordinate remembers the parity of the step."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "For matrices without an eigenbasis, Jordan form is a later topic; do not pretend diagonalization always works. You can still compute repeated powers by squaring. Distinct eigenvectors are not necessarily orthogonal unless additional structure holds."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Diagonalize A=[[2,1],[0,3]] using the eigenvectors from earlier lessons.",
+              "solution": "P=[[1,1],[0,1]], D=diag(2,3), P⁻¹=[[1,−1],[0,1]]. PDP⁻¹ reproduces A."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Eigenvalues and Eigenvectors; Diagonalization and Powers of A; Unit III: Symmetric Matrices and Positive Definiteness",
+          "needs": [
+            "charpoly"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              2,
+              0
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "prompt": "Use the displayed output as the next input twice. Which component grows, and which only switches sign?",
+            "v": [
+              0,
+              -1
+            ]
+          }
+        },
+        {
+          "id": "symmetric",
+          "title": "Real symmetric matrices and the spectral theorem",
+          "goal": "Use orthogonal diagonalization and identify positive definiteness.",
+          "body": "A real matrix is symmetric if Aᵀ=A. The spectral theorem says every real symmetric matrix has an orthonormal eigenbasis and real eigenvalues: A=QΛQᵀ. For a real symmetric A, positive definiteness means xᵀAx>0 for every nonzero x, equivalent to all eigenvalues being positive; positive semidefiniteness allows zero. These statements explain why symmetric quadratic forms can be analyzed along eigenvector axes.",
+          "example": "A=[[2,1],[1,2]] has eigenvalues 3 (direction (1,1)) and 1 (direction (1,−1)); it is positive definite.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "multi",
+              "q": "Which matrices are real symmetric and positive definite?",
+              "options": [
+                "diag(1,2)",
+                "diag(1,−2)",
+                "[[2,1],[1,2]]",
+                "diag(0,3)"
+              ],
+              "answer": [
+                0,
+                2
+              ],
+              "why": "All eigenvalues must be strictly positive."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "For A=diag(2,3), compute xᵀAx at x=(1,2).",
+              "answer": 14,
+              "why": "2·1²+3·2²=14."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "What is the inverse of the orthogonal eigenvector matrix Q?",
+              "options": [
+                "Q+I",
+                "Always Q",
+                "Qᵀ",
+                "−Q"
+              ],
+              "answer": 2,
+              "why": "QᵀQ=I."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Apply the symmetric map to both eigenvectors at once.",
+              "left": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Why different eigenvalues give perpendicular vectors",
+              "text": "Suppose Au = λu and Av = μv with A real symmetric. Moving A across the dot product gives λ(u · v) = (Au) · v = u · (Av) = μ(u · v). If λ and μ differ, the dot product must vanish. Within a repeated eigenspace, use Gram–Schmidt to choose orthogonal directions."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Positive definite is a statement about all nonzero vectors, not positive entries. A matrix can have negative off-diagonal entries and be positive definite. Conversely a matrix of positive entries may have a negative eigenvalue."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "For symmetric A, prove eigenvectors u,v with distinct eigenvalues λ,μ are orthogonal.",
+              "solution": "λ(u·v)=(Au)·v=u·(Av)=μ(u·v) by symmetry. Since λ−μ≠0, u·v=0."
+            }
+          ],
+          "ref": "mit-two",
+          "locator": "Eigenvalues and Eigenvectors; Diagonalization and Powers of A; Unit III: Symmetric Matrices and Positive Definiteness",
+          "needs": [
+            "diagonalization"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              2,
+              1
+            ],
+            "start": [
+              1,
+              -1
+            ],
+            "prompt": "Find the long and short axes of the ellipse using (1, 1) and (1, −1). Compare both length ratios with the eigenvalues.",
+            "v": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "id": "spectral-check",
+          "title": "Checkpoint: eigen-analysis",
+          "goal": "Connect determinants, eigenspaces, and diagonalizability.",
+          "body": "Work from the characteristic polynomial to the eigenspace system. Compute dimensions, not just eigenvalues. For symmetric matrices exploit orthogonality. Check powers by applying them to eigenvectors, and use determinants and trace as independent arithmetic cross-checks.",
+          "example": "For a 2×2 matrix with eigenvalues 2 and −3, determinant −6 and trace −1.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "math.polynomial",
+              "q": "Compute the monic characteristic polynomial of [[1,2],[0,4]].",
+              "answer": "x^2-5x+4",
+              "why": "The roots are 1 and 4."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "Given eigenvalues 1,4, compute det(A³).",
+              "answer": 64,
+              "why": "det A=4, det A³=4³."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Is [[1,2],[0,4]] diagonalizable over R?",
+              "options": [
+                "Yes, distinct eigenvalues",
+                "No, non-symmetric matrices cannot be diagonalized",
+                "No, one entry is zero",
+                "Only over C"
+              ],
+              "answer": 0,
+              "why": "Distinct eigenvalues give independent eigenvectors."
+            },
+            {
+              "id": "practice-4",
+              "type": "choice",
+              "q": "Which matrix is positive semidefinite but not definite?",
+              "options": [
+                "diag(0,2)",
+                "diag(−1,2)",
+                "diag(1,2)",
+                "diag(−1,−2)"
+              ],
+              "answer": 0,
+              "why": "Eigenvalues nonnegative with at least one zero."
+            },
+            {
+              "id": "place",
+              "type": "scale.place",
+              "q": "Locate the negative eigenvalue of a two-dimensional map with trace −1 and determinant −6.",
+              "why": "The two roots must add to −1 and multiply to −6. They are −3 and 2.",
+              "min": -6,
+              "max": 6,
+              "tick": 1,
+              "step": 1,
+              "target": -3
+            }
+          ],
+          "sections": [
+            {
+              "title": "Choose a second way to check",
+              "text": "Use the trace to test the sum of the roots and the determinant to test their product. To test the directions, substitute one proposed eigenvector at a time. Finally use the dimensions of the eigenspaces to decide whether an eigenbasis is available."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "The fact that two matrices have the same eigenvalues is not enough for similarity in general, especially with repeated eigenvalues. Check the eigenbasis or further structure."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Find an eigenbasis for [[1,2],[0,4]].",
+              "solution": "λ=1 gives (1,0); λ=4 gives −3x+2y=0, so choose (2,3). These independent vectors form a basis."
+            }
+          ],
+          "needs": [
+            "diagonalization",
+            "symmetric",
+            "charpoly",
+            "cramer"
+          ],
+          "kind": "assessment",
+          "assesses": [
+            "diagonalization",
+            "symmetric",
+            "charpoly",
+            "cramer"
+          ],
+          "boss": true,
+          "ref": "mit-two",
+          "locator": "Eigenvalues and Eigenvectors; Diagonalization and Powers of A; Unit III: Symmetric Matrices and Positive Definiteness",
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              2,
+              0
+            ],
+            "start": [
+              0,
+              1
+            ],
+            "prompt": "Why does the vertical length ratio read 3 even though the vertical eigenvalue is negative? Compare the signed coordinates.",
+            "v": [
+              0,
+              -3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "title": "8 · Discrete applications and numerical perspective",
+      "lessons": [
+        {
+          "id": "adjacency",
+          "title": "Graphs and adjacency matrices",
+          "goal": "Use matrix products to count walks in graphs.",
+          "body": "For a graph with ordered vertices v₁,…,vₙ, define Aᵢⱼ as the number of directed edges from i to j. For an undirected simple graph A is symmetric with zeros on the diagonal. The (i,j) entry of Aᵏ counts walks of length k from i to j: the induction step splits walks according to their penultimate vertex and uses matrix multiplication. A walk can repeat vertices and edges; counting walks is not counting simple paths. For directed graphs the convention here is row=source, column=destination.",
+          "example": "Path A—B—C has adjacency [[0,1,0],[1,0,1],[0,1,0]]. A²=[[1,0,1],[0,2,0],[1,0,1]].",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "For the undirected path A—B—C, fill the entries of A².",
+              "columns": [
+                "Start",
+                "A",
+                "B",
+                "C"
+              ],
+              "rows": [
+                [
+                  "A",
+                  null,
+                  null,
+                  null
+                ],
+                [
+                  "B",
+                  null,
+                  null,
+                  null
+                ],
+                [
+                  "C",
+                  null,
+                  null,
+                  null
+                ]
+              ],
+              "answers": [
+                1,
+                0,
+                1,
+                0,
+                2,
+                0,
+                1,
+                0,
+                1
+              ],
+              "why": "Count two-edge walks through each adjacent middle vertex."
+            },
+            {
+              "id": "practice-2",
+              "type": "number",
+              "q": "In a triangle graph, how many length-2 walks start and end at A?",
+              "answer": 2,
+              "why": "A can go to either of two neighbors and immediately return."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "What does (A³)ᵢⱼ count?",
+              "options": [
+                "Shortest-path cost",
+                "Number of components",
+                "Length-three walks",
+                "Length-three simple paths only"
+              ],
+              "answer": 2,
+              "why": "Products sum over all intermediate vertices, including repeats."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Square this adjacency matrix. Check the middle diagonal entry by counting walks.",
+              "left": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ],
+              "why": "Each entry counts two-step walks. The central vertex has two possible return walks.",
+              "right": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Count a walk by its middle vertex",
+              "text": "Select B in the graph and identify its two neighbors. A two-step walk from B back to B can visit A or C between the two visits to B. For the walk from A to C, the only intermediate choice is B. This is exactly the sum over intermediate indices in a matrix product."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "The graph problem and the matrix computation have distinct interfaces: a graph supplies data, a matrix multiplication evolves counts. For shortest paths one needs algorithms such as Dijkstra or different algebraic operations, not ordinary multiplication alone."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Prove the walk-counting formula by induction on k.",
+              "solution": "Base k=1 is the definition. Every length k+1 walk from i to j consists of a length k walk to some vertex t followed by an edge t→j. Sum (Aᵏ)ᵢₜ Aₜⱼ over t, obtaining (Aᵏ⁺¹)ᵢⱼ."
+            }
+          ],
+          "ref": "mit-one",
+          "locator": "Matrix Spaces; Rank 1; Small World Graphs; Graphs, Networks, Incidence Matrices",
+          "needs": [
+            "spectral-check"
+          ],
+          "graph": [
+            "AB",
+            "BC"
+          ]
+        },
+        {
+          "id": "markov",
+          "title": "Markov chains and stationary distributions",
+          "goal": "Evolve probability vectors and determine stationary states.",
+          "body": "A finite Markov chain uses transition probabilities depending only on the current state. Here use a column-stochastic matrix P with Pᵢⱼ=probability of moving from j to i; columns sum to 1 and entries are nonnegative. A probability column p has nonnegative entries summing to 1, and evolves by pₖ₊₁=Ppₖ. A stationary distribution satisfies Pp=p with total probability 1. Thus stationary distributions are normalized eigenvectors for eigenvalue 1. Stationarity does not by itself guarantee convergence from every initial distribution.",
+          "example": "P=[[0.8,0.3],[0.2,0.7]]. If p=(1,0), after one step p=(0.8,0.2); stationary p=(0.6,0.4).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "Starting in state 1, what is probability of state 1 after 2 steps for the example P?",
+              "answer": 0.7,
+              "why": "0.8·0.8+0.3·0.2=0.70.",
+              "tolerance": 1e-09
+            },
+            {
+              "id": "practice-2",
+              "type": "math.fraction",
+              "q": "For P=[[3/4,1/2],[1/4,1/2]], find first stationary probability as a fraction.",
+              "answer": "2/3",
+              "why": "Equilibrium x=3x/4+(1−x)/2, giving x=2/3."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "Which property is required of a column-stochastic P?",
+              "options": [
+                "Every row and column sums to 0",
+                "det P=1",
+                "All entries equal",
+                "Nonnegative entries, each column sums to 1"
+              ],
+              "answer": 3,
+              "why": "Each column describes a conditional probability distribution from one state."
+            },
+            {
+              "id": "place",
+              "type": "scale.place",
+              "q": "Starting entirely in state one, mark the probability of state one after three transitions.",
+              "why": "Three steps give 0.8, then 0.7, then 0.65.",
+              "min": 0,
+              "max": 1,
+              "tick": 0.1,
+              "step": 0.01,
+              "target": 0.65
+            }
+          ],
+          "sections": [
+            {
+              "title": "Reduce two probabilities to a single recurrence",
+              "text": "Write the distribution as (s, 1 − s). The next first coordinate is 0.8s + 0.3(1 − s) = 0.5s + 0.3. Subtract 0.6 from both sides. The new deviation from 0.6 is exactly half the old deviation, so this particular chain converges from every starting distribution.",
+              "example": "Starting from s = 1 gives 1 → 0.8 → 0.7 → 0.65 → 0.625. Each step halves the distance to 0.6."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "A two-state swap chain P=[[0,1],[1,0]] has a stationary uniform distribution, but a chain starting in one state alternates forever. Convergence requires additional conditions. Distinguish the row-stochastic convention used in some books."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Show the sum of probabilities is preserved under the stated convention.",
+              "solution": "Let 1ᵀ be a row of ones. Column sums imply 1ᵀP=1ᵀ. Thus 1ᵀPp=1ᵀp=1. Nonnegative entries ensure nonnegative probabilities."
+            }
+          ],
+          "ref": "mit-syllabus",
+          "locator": "Linear algebra in engineering: Markov matrices",
+          "needs": [
+            "adjacency"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              0.8,
+              0.3
+            ],
+            "start": [
+              1,
+              0
+            ],
+            "prompt": "Compare (1, 0), (0.5, 0.5) and (0, 1). Only nonnegative inputs summing to one represent probability distributions. Check the output sums.",
+            "v": [
+              0.2,
+              0.7
+            ]
+          }
+        },
+        {
+          "id": "recurrence",
+          "title": "Matrix models of linear recurrences",
+          "goal": "Encode a recurrence as a first-order vector update.",
+          "body": "From Discrete Mathematics, a second-order recurrence has aₖ₊₂=c aₖ₊₁+d aₖ. Introduce state sₖ=(aₖ₊₁,aₖ)ᵀ. Then sₖ₊₁=M sₖ for M=[[c,d],[1,0]]. Hence sₖ=Mᵏs₀, turning recurrence iteration into a matrix power. Eigenvalues of M satisfy x²−cx−d=0, the characteristic equation of the recurrence. Distinct roots can enable a closed form via diagonalization; repeated roots may require another method.",
+          "example": "Fibonacci a₀=0,a₁=1 uses M=[[1,1],[1,0]]. s₀=(1,0), s₁=(1,1), s₂=(2,1), s₃=(3,2).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "For aₖ₊₂=3aₖ₊₁−2aₖ and state (aₖ₊₁,aₖ), enter M.",
+              "columns": [
+                "Row",
+                "Column 1",
+                "Column 2"
+              ],
+              "rows": [
+                [
+                  1,
+                  null,
+                  null
+                ],
+                [
+                  2,
+                  null,
+                  null
+                ]
+              ],
+              "answers": [
+                3,
+                -2,
+                1,
+                0
+              ],
+              "why": "First row computes new term; second copies previous first coordinate."
+            },
+            {
+              "id": "practice-2",
+              "type": "math.polynomial",
+              "q": "Enter the characteristic polynomial of [[3,−2],[1,0]].",
+              "answer": "x^2-3x+2",
+              "why": "Trace 3 and determinant 2."
+            },
+            {
+              "id": "practice-3",
+              "type": "number",
+              "q": "If a₀=1,a₁=2 with aₖ₊₂=3aₖ₊₁−2aₖ, find a₃.",
+              "answer": 8,
+              "why": "a₂=6−2=4, a₃=12−4=8."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Square the update matrix to make a two-step rule.",
+              "left": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Read the state before reading the formula",
+              "text": "Write the newer number on top. The first row adds both entries to make the next number. The second row keeps the old top entry. Storing just the newest value would erase information needed to take the next step."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "The state definition matters: ordering (aₖ,aₖ₊₁) gives another matrix related by a permutation. State-based modeling is the common abstraction behind simulations and finite-dimensional linear dynamical systems."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Derive a closed form for the recurrence example with a₀=1,a₁=2.",
+              "solution": "The roots of x²−3x+2 are 1 and 2. aₖ=A+B·2ᵏ; initial values give A+B=1 and A+2B=2, so A=0,B=1. Thus aₖ=2ᵏ; substitution verifies."
+            }
+          ],
+          "ref": "prior",
+          "locator": "Second-order linear recurrences; matrix derivation here",
+          "needs": [
+            "markov"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              1,
+              1
+            ],
+            "start": [
+              1,
+              0
+            ],
+            "prompt": "Start at (1, 0). Feed each output back as input until the next output would exceed the sliders. Read the lower coordinates as a sequence.",
+            "v": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "id": "complex",
+          "title": "Complex vector spaces and Hermitian matrices",
+          "goal": "Extend the real theory using complex conjugates.",
+          "body": "Complex vectors in Cⁿ have complex coordinates and complex scalar coefficients. A complex inner product in the convention used here is ⟨u,v⟩=conj(u)ᵀv, conjugate-linear in the first variable and linear in the second. Then ⟨u,u⟩=Σ|uᵢ|² is real and nonnegative. The conjugate transpose A* is the transpose with conjugation. Hermitian A satisfies A*=A, has real eigenvalues, and admits a unitary eigenbasis. A unitary Q satisfies Q*Q=I. Real symmetric matrices are the real special case.",
+          "example": "u=(1,i) has squared norm 1+1=2, not 1+i²=0. (1,0) and (0,i) are orthonormal.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "Compute ||(2i,3+4i)||² over C.",
+              "answer": 29,
+              "why": "|2i|²+|3+4i|²=4+25=29."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "Which complex matrix is Hermitian?",
+              "options": [
+                "[[i,0],[0,2]]",
+                "[[1,2],[3,1]]",
+                "[[2,i],[−i,3]]",
+                "[[2,i],[i,3]]"
+              ],
+              "answer": 2,
+              "why": "Conjugate transpose swaps and conjugates off-diagonal entries, diagonal entries real."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "If C is regarded as a vector space over R, its dimension is…",
+              "options": [
+                "0",
+                "Infinite",
+                "2",
+                "1"
+              ],
+              "answer": 2,
+              "why": "Basis {1,i} over R; over C the dimension is 1."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Square the real matrix representing multiplication by i.",
+              "left": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "why": "Multiplying by i twice negates both real coordinates.",
+              "right": [
+                [
+                  0,
+                  -1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Multiplication by i as a real matrix",
+              "text": "Identify z = x + iy with (x, y). Then iz = −y + ix. Over the reals this is the matrix [[0,-1],[1,0]], a quarter turn. Applying it twice gives −I. No real line through the origin is preserved, yet over the complex numbers this matrix has two eigenvalues i and −i."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Do not confuse the underlying field with ambient coordinates. Cⁿ has dimension n over C but 2n over R. Hermitian inner products adapt orthogonality and positive definiteness without changing the logic of the earlier proofs."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Why does Hermitian A imply x*Ax is real?",
+              "solution": "Conjugating the scalar gives (x*Ax)*=x*A*x=x*Ax, since A*=A. A complex scalar equal to its conjugate is real."
+            }
+          ],
+          "ref": "mit-three",
+          "locator": "Symmetric Matrices and Positive Definiteness; Complex Matrices; Fast Fourier Transform",
+          "needs": [
+            "recurrence"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              0,
+              -1
+            ],
+            "start": [
+              2,
+              1
+            ],
+            "prompt": "Follow the point representing 2 + i through four quarter turns. What happens to its distance from zero?",
+            "v": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "id": "svd",
+          "title": "Singular values and the SVD",
+          "goal": "Explain a decomposition that works for rectangular matrices.",
+          "body": "Every real m×n matrix has a singular value decomposition A=UΣVᵀ, where U and V are square orthogonal matrices and Σ is rectangular diagonal with nonnegative singular values. The nonzero singular values are square roots of the positive eigenvalues of AᵀA. Right singular vectors vᵢ and left singular vectors uᵢ satisfy Avᵢ=σᵢuᵢ for σᵢ>0. The rank is the count of positive singular values. Keeping the largest k terms gives a best rank-k approximation in the Frobenius norm, an important principle for compression and denoising.",
+          "example": "A=diag(3,−2) has singular values 3 and 2, although one eigenvalue is negative; AᵀA=diag(9,4).",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "For A=diag(4,0,−2), list singular values in descending order.",
+              "columns": [
+                "Position",
+                "Value"
+              ],
+              "rows": [
+                [
+                  1,
+                  null
+                ],
+                [
+                  2,
+                  null
+                ],
+                [
+                  3,
+                  null
+                ]
+              ],
+              "answers": [
+                4,
+                2,
+                0
+              ],
+              "why": "Square, take square roots, then sort descending."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "What is rank if singular values are 7,3,0,0?",
+              "options": [
+                "2",
+                "4",
+                "0",
+                "10"
+              ],
+              "answer": 0,
+              "why": "Rank is the number of strictly positive singular values."
+            },
+            {
+              "id": "practice-3",
+              "type": "number",
+              "q": "If an eigenvalue of AᵀA is 25, what singular value corresponds to it?",
+              "answer": 5,
+              "why": "Singular values are nonnegative square roots."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Compute AᵀA and take square roots of the diagonal entries on paper.",
+              "left": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  -2
+                ]
+              ],
+              "why": "Read one row against each column. Every entry is a dot product.",
+              "right": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  -2
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Read a decomposition from the ellipse",
+              "text": "The right singular vectors are perpendicular input directions that land on the principal axes of the image ellipse. For diag(3, −2), the horizontal unit vector stretches to length 3 and the vertical one to length 2. The minus sign belongs in the output direction. Dropping the smaller term flattens the ellipse onto its long axis.",
+              "example": "The rank-one approximation [[3,0],[0,0]] loses exactly the vertical contribution. The Frobenius norm of the error is 2."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "Diagonalization of A itself is not SVD: SVD uses generally different orthogonal bases of domain and codomain and works even for rectangular/defective A. Eigenvalues may be negative or complex; singular values are always nonnegative."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Find an SVD of diag(3,−2).",
+              "solution": "Take U=diag(1,−1), Σ=diag(3,2), V=I. All orthogonal factors satisfy UΣVᵀ=A."
+            }
+          ],
+          "ref": "mit-three",
+          "locator": "Singular Value Decomposition",
+          "needs": [
+            "complex"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              3,
+              0
+            ],
+            "start": [
+              0,
+              1
+            ],
+            "prompt": "Compare the two coordinate directions and then a diagonal. Can a diagonal stretch more than the long axis? Check your answer by squaring the output length.",
+            "v": [
+              0,
+              -2
+            ]
+          }
+        },
+        {
+          "id": "conditioning",
+          "title": "Conditioning and numerical reliability",
+          "goal": "Distinguish exact mathematics from floating-point computation.",
+          "body": "In exact arithmetic, a nonsingular system has a unique solution. In computation, rounding and input noise can make a solution sensitive. In the Euclidean norm, the condition number of an invertible matrix is κ₂(A)=σ_max/σ_min. Large κ indicates potential amplification of relative perturbations; small residual does not necessarily imply a small forward error. Numerical algorithms can be stable or unstable independent of the problem’s inherent conditioning. Numerical rank may require a tolerance, so exact equality needs care with noisy data.",
+          "example": "A=diag(1,0.001) has κ₂=1000. A change of 0.001 in second component of b changes second component of x by 1.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "number",
+              "q": "Compute κ₂ for singular values 10 and 0.1.",
+              "answer": 100,
+              "why": "10/0.1=100."
+            },
+            {
+              "id": "practice-2",
+              "type": "choice",
+              "q": "Which is more ill-conditioned in 2-norm?",
+              "options": [
+                "An orthogonal matrix",
+                "diag(1,0.000001)",
+                "I",
+                "diag(2,2)"
+              ],
+              "answer": 1,
+              "why": "The ratio of largest to smallest singular value is 10⁶."
+            },
+            {
+              "id": "practice-3",
+              "type": "choice",
+              "q": "When is a numeric tolerance appropriate?",
+              "options": [
+                "When approximation or measurement error is expected",
+                "When an exact integer identity is required and the tolerance is arbitrary",
+                "To hide an incorrect answer key",
+                "To make all submissions pass"
+              ],
+              "answer": 0,
+              "why": "Tolerance should reflect a justified error model."
+            },
+            {
+              "id": "place",
+              "type": "scale.place",
+              "q": "If the second component of b increases by 0.003, mark the resulting change in the second component of x.",
+              "why": "Divide the change in b by 0.001 to recover a change of 3.",
+              "min": -5,
+              "max": 5,
+              "tick": 1,
+              "step": 0.1,
+              "target": 3
+            }
+          ],
+          "sections": [
+            {
+              "title": "A picture can hide a tiny direction",
+              "text": "The image ellipse below is so thin that it appears to be a line. Read the numeric coordinates before declaring the matrix singular. An input one unit up still produces a nonzero vertical output. Reversing this map magnifies even a small vertical measurement error.",
+              "example": "For b = (1, 0), the solution is (1, 0). Replacing b by (1, 0.001) gives (1, 1). The relative input error is 0.001 and the relative change in the solution is 1."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "This lesson distinguishes problem conditioning from algorithmic stability. Partial pivoting is useful for elimination; QR or SVD is often preferable for least squares. CourseKit exercises use exact small examples or specified tolerances, not a numerical linear algebra software package."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Explain why det A alone is not a good condition indicator.",
+              "solution": "For A=εI, det A=εⁿ can be tiny but κ₂=1 for ε≠0. Uniform scaling changes determinant drastically without changing relative conditioning."
+            }
+          ],
+          "ref": "mit-syllabus",
+          "locator": "Elimination, least squares, singular value decomposition; numerical interpretation derived here",
+          "needs": [
+            "svd"
+          ],
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              1,
+              0
+            ],
+            "start": [
+              0,
+              1
+            ],
+            "prompt": "Compare the printed length ratios for the two basis vectors. Explain why the thin image still has positive area.",
+            "v": [
+              0,
+              0.001
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "9 · Cumulative mathematical practice",
+      "lessons": [
+        {
+          "id": "capstone",
+          "title": "Capstone: analyze a network transformation",
+          "goal": "Integrate linear maps, systems, rank, projections, eigen-analysis and graph counts.",
+          "body": "Use this assessment as a written paper exercise as well as an interactive quiz. Consider A=[[2,1],[1,2]]. It maps R² to itself and can model a simple symmetric interaction. Describe its action algebraically, geometrically and spectrally. Then compare it to the adjacency matrix B for the path graph P₃. The numerical checks assess consequences of the theorems; your written work should justify definitions and reasoning. Use earlier lessons, not external computation, to work the exercise once before checking it.",
+          "example": "A has determinant 3. Its symmetry suggests orthogonal eigenvectors. Its inverse exists; its rank is 2 and its kernel is zero.",
+          "tasks": [
+            {
+              "id": "practice-1",
+              "type": "data.table",
+              "q": "Solve Ax=(7,5) for A=[[2,1],[1,2]].",
+              "columns": [
+                "Coordinate",
+                "Value"
+              ],
+              "rows": [
+                [
+                  "x₁",
+                  null
+                ],
+                [
+                  "x₂",
+                  null
+                ]
+              ],
+              "answers": [
+                3,
+                1
+              ],
+              "why": "2·3+1=7, 3+2·1=5."
+            },
+            {
+              "id": "practice-2",
+              "type": "math.polynomial",
+              "q": "Enter the monic characteristic polynomial of A.",
+              "answer": "x^2-4x+3",
+              "why": "Trace 4 and determinant 3."
+            },
+            {
+              "id": "practice-3",
+              "type": "data.table",
+              "q": "Give eigenvalues for directions (1,1) and (1,−1).",
+              "columns": [
+                "Direction",
+                "Eigenvalue"
+              ],
+              "rows": [
+                [
+                  "(1,1)",
+                  null
+                ],
+                [
+                  "(1,−1)",
+                  null
+                ]
+              ],
+              "answers": [
+                3,
+                1
+              ],
+              "why": "Applying A scales the first direction by 3 and the second by 1."
+            },
+            {
+              "id": "practice-4",
+              "type": "number",
+              "q": "Compute the first coordinate of A⁴(1,1).",
+              "answer": 81,
+              "why": "The eigenvalue is 3 so A⁴(1,1)=81(1,1)."
+            },
+            {
+              "id": "practice-5",
+              "type": "math.fraction",
+              "q": "Project b=(1,0) onto span{(1,1)}. Give the first coordinate.",
+              "answer": "1/2",
+              "why": "Projection coefficient is (1+0)/(1+1)=1/2."
+            },
+            {
+              "id": "practice-6",
+              "type": "number",
+              "q": "The path A—B—C has how many length-3 walks from A to B?",
+              "answer": 2,
+              "why": "A-B-A-B and A-B-C-B are the two walks."
+            },
+            {
+              "id": "practice-7",
+              "type": "choice",
+              "q": "What is the condition number of A in 2-norm?",
+              "options": [
+                "1",
+                "0",
+                "9",
+                "3"
+              ],
+              "answer": 3,
+              "why": "The positive eigenvalues 3 and 1 are its singular values."
+            },
+            {
+              "id": "calculate",
+              "type": "math.matrix",
+              "op": "product",
+              "q": "Calculate A² and verify that your model predicts its two eigenvalues.",
+              "left": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "why": "A² has diagonal entries 5 and off-diagonal entries 4. On the two eigenlines the stretch factors are 9 and 1.",
+              "right": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          ],
+          "sections": [
+            {
+              "title": "Connect the three descriptions",
+              "text": "Before opening the visual check, sketch the image of a unit square. Mark the images of (1, 1) and (1, −1). Explain how their stretch factors predict both the area of the square’s image and the behavior of repeated multiplication. Then solve for an input whose image is (4, 2). Verify it by direct substitution."
+            },
+            {
+              "title": "Reasoning and common pitfalls",
+              "text": "After calculating, verify Ax=b and each eigenvector equation directly. Think of the eigenvectors as a coordinate system that makes the transformation simpler. Be precise about walks versus paths in the graph part."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Prove that the given A is positive definite without relying on its entries being positive.",
+              "solution": "Use its orthonormal eigenbasis, with eigenvalues 3 and 1, both positive. Alternatively xᵀAx=2x₁²+2x₁x₂+2x₂²=(x₁+x₂)²+x₁²+x₂²>0 whenever x≠0."
+            },
+            {
+              "prompt": "Construct P,D with A=PDP⁻¹. Then explain how the same strategy handles a two-dimensional recurrence when two distinct eigenvalues exist.",
+              "solution": "P=[[1,1],[1,−1]], D=diag(3,1), P⁻¹=½P. Aᵏ=PDᵏP⁻¹. Express the initial state in the eigenbasis; multiply each coordinate by its eigenvalue to the kth power, then convert back."
+            },
+            {
+              "prompt": "Prove that an m×n matrix has full column rank exactly when its nullspace is trivial.",
+              "solution": "Rank-nullity gives dim Null(A)=n−rank(A). The nullspace is zero-dimensional exactly when rank(A)=n. This is equivalent to column independence by the definition of dependence."
+            },
+            {
+              "prompt": "For any positive integer n, derive a formula for Aⁿ(1, 0) without repeated multiplication. Check it for n = 2.",
+              "solution": "Decompose (1, 0) into half of (1, 1) plus half of (1, −1). The eigenvalues are 3 and 1. The result is ((3ⁿ + 1)/2, (3ⁿ − 1)/2). At n = 2 this is (5, 4), the first column of A²."
+            }
+          ],
+          "needs": [
+            "space-check",
+            "change-basis",
+            "f2",
+            "least-squares",
+            "spectral-check",
+            "adjacency",
+            "markov",
+            "recurrence",
+            "complex",
+            "svd",
+            "conditioning"
+          ],
+          "kind": "assessment",
+          "assesses": [
+            "space-check",
+            "change-basis",
+            "f2",
+            "least-squares",
+            "spectral-check",
+            "adjacency",
+            "markov",
+            "recurrence",
+            "complex",
+            "svd",
+            "conditioning"
+          ],
+          "boss": true,
+          "ref": "mit-syllabus",
+          "locator": "Course goals and applications; original cumulative assessment",
+          "widget": {
+            "type": "math.plane",
+            "version": 1,
+            "mode": "map",
+            "u": [
+              2,
+              1
+            ],
+            "start": [
+              2,
+              0
+            ],
+            "prompt": "Test your sketch, including the direction of maximum stretch. If two vectors have the same image here, what must their difference be?",
+            "v": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

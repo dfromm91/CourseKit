@@ -1,16 +1,16 @@
 {
   "format": 1,
-  "version": 2,
+  "version": 3,
   "id": "toolbox",
   "title": "CourseKit Toolbox",
   "category": "Learning",
-  "description": "Explore interactive exercise types that verify structure, generate practice and accept alternate correct solutions.",
+  "description": "Try interactive tools for visual math, data analysis, planning and problem solving.",
   "level": "Beginner",
   "minutes": 60,
   "author": "CourseKit",
   "rights": "0BSD",
   "theme": "academia",
-  "cover": "geometry",
+  "cover": "workshop",
   "sources": [],
   "units": [
     {

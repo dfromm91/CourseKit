@@ -1,8 +1,9 @@
-import {bundledPlugins,testPlugins} from './plugins.js'
+import {testPlugins} from './plugins.js'
 import {scope,applyUnit,usage} from './author.js'
 import {indexSource,search,verifyRefs,evidence} from './source.js'
-import {readFileSync as read, writeFileSync as write, readdirSync, mkdirSync, renameSync} from 'node:fs'
-import {createServer} from 'node:http'
+import {readFileSync as read, writeFileSync as write, readdirSync} from 'node:fs'
+import {preview} from './preview.js'
+import {writePlayer} from './player.js'
 import {compile,readPackage} from '../src/model.js'
 import {registry,manifests} from '../src/activities.js'
 import {widgetSpecs} from '../src/widgets.js'
@@ -43,35 +44,16 @@ try {
   else if(cmd==='verify')console.log(verifyRefs(indexSource(file),buildCourse(process.argv[4]),process.argv[5]),'verified references')
   else if(cmd==='capabilities')console.log(JSON.stringify(file?findTools(process.argv.slice(3).join(' ')):{widgets:widgetSpecs(),types:[...registry.keys()],manifests:manifests(),specifications:capabilitySpecs(),modules:[...mods.keys()]}))
   else if(cmd==='new')write(file,load('examples/minimal.json'),{flag:'wx'})
-  else if(cmd==='preview') {
-    const html=load('dist/index.html')
-    createServer((req,res)=>{
-      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'})
-      res.end(html)
-    }).listen(4173,'127.0.0.1',()=>console.log('http://127.0.0.1:4173'))
-  } else if(['check','build','inspect'].includes(cmd)) {
+  else if(cmd==='preview')preview('dist')
+  else if(['check','build','inspect'].includes(cmd)) {
     const courses=(file?[file]:list('courses')).map(buildCourse)
     if(new Set(courses.map(c=>c.id)).size!==courses.length) throw Error('duplicate course ID')
     for(const c of courses) {
       const gaps=c.lessons.filter(l=>!l.ref).map(l=>l.id)
-      console.log(c.id,c.lessons.length,'lessons · no source:',gaps.join(', ')||'none')
+      if(cmd!=='inspect')console.log(c.id,c.lessons.length,'lessons ·',gaps.length?'direct source omitted on '+gaps.length+' lessons':'all lessons referenced')
       if(cmd==='inspect')console.log(JSON.stringify(c,null,2))
     }
-    if(cmd==='build') {
-      // Trusted project modules only. Keep imports single-line and named exports.
-      const js=['src/activities.js','src/widgets.js','src/model.js','src/catalog.js','src/studio.js','web/art.js','web/views.js','src/plugins.js']
-        .map(f=>load(f).replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n')
-      const player=js+'\n'+bundledPlugins+'\n'+load('web/studio.js').replace(/^import .*$/gm,'').replace(/^export /gm,'')+'\n'+load('web/app.js').replace(/^import .*$/gm,'')
-      const payload=JSON.stringify(JSON.stringify(courses)).replaceAll('<','\\u003c')
-      const modulePayload=JSON.stringify(JSON.stringify([...mods])).replaceAll('<','\\u003c')
-      const html=load('web/shell.html').replace('/*STYLES*/',()=>load('web/reader.css')+load('web/style.css'))
-        .replace('/*APP*/',()=>'const catalog=JSON.parse('+payload+');\nconst browserModules=new Map(JSON.parse('+modulePayload+'));\n'+player)
-      mkdirSync('dist',{recursive:true})
-      for(const [f,data] of [...courses.map(c=>[c.id+'.coursekit',JSON.stringify(c)]),['index.html',html]]) {
-        write('dist/'+f+'.tmp',data)
-        renameSync('dist/'+f+'.tmp','dist/'+f)
-      }
-    }
+    if(cmd==='build')writePlayer('dist',courses,mods)
   } else throw Error('Usage: node tools/ck.js new|check|inspect|build|capabilities|preview|find|verify|scope|patch|usage|evidence|plugins [path]')
 } catch(e) {
   console.error('CourseKit:',e.message)

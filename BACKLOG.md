@@ -1,6 +1,6 @@
 # CourseKit · MVP checklist
 
-The latest implementation brief supersedes the earlier 136-item vision. Checked items must have evidence in this repository. Open items include partially implemented work. Dependencies after each epic are starting points. Each line describes the acceptance check.
+Checked items must have evidence in this repository. Open items include partially implemented work. Dependencies after each epic are starting points. Each line describes the acceptance check.
 
 ## A • Foundations — start here
 - [x] A01 Audit ArmQuest at a pinned revision and identify what changes (docs/architecture.md).
@@ -226,3 +226,10 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [x] W04 Search installed tools and generate recommended, basic, custom and full-context instructions for new courses or additional units. · tests/toolbox.test.js and the generated catalog
 - [x] W05 Confirm a newer personal edition only when existing graded tasks survive under the same keys. · tests/widgets.test.js
 - [ ] W06 Independently review mobile readability and assistive technology behavior for zoom, matrix navigation, chart labels, sliders, the row stepper and debug controls. Record browser/OS and any remaining problems with PL19.
+
+## Alpha 8
+
+- [x] Publish Linear Algebra and check its exercises and labs (tests/linear-algebra.test.js).
+- [x] Support personal forks with independent progress and preview scoped edits (tests/customize.test.js).
+- [x] Make longer courses navigable and preserve earlier imports (tests/library.test.js).
+- [x] Keep local drafts out of public builds and serve real preview downloads (tests/site.test.js).

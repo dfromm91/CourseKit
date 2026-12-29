@@ -1,6 +1,8 @@
-# Alpha 0.1.0-alpha.7
+# Alpha 0.1.0-alpha.8
 
-The public library contains five courses with 115 lessons and four reusable modules. Ten built-ins and twenty [activity plugins](../plugins/enabled.json) provide 30 graded activity types. Two [lesson widgets](widgets.md) let authors add ungraded exploration. The [standalone player](../demo/CourseKit.html) contains the same catalog and reading font as the site.
+The public library contains six courses with 152 lessons and four reusable modules. Ten built-ins and twenty [activity plugins](../plugins/enabled.json) provide 30 graded activity types. Two [lesson widgets](widgets.md) let authors add ungraded exploration. The [standalone player](../demo/CourseKit.html) contains the same catalog and reading font as the site.
+
+[Linear Algebra](https://coursekit.onrender.com/#course/linear-algebra) adds 37 lessons. Personal copies support scoped lesson edits with preview and separate progress. Static builds isolate public courses from earlier local drafts. See the [release notes](../CHANGELOG.md).
 
 [Toolbox](https://coursekit.onrender.com/#course/toolbox) now includes scale placement, a shear and a ticket system. Studio can search all installed tools, include a compact directory or provide all examples without browsing. Imported course updates require confirmation and preservation of existing tasks. Debug mode is tab scoped and gives no credit.
 

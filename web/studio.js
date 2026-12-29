@@ -19,15 +19,15 @@ function studioPage(){
  const extending=studioMode==='extend'&&locals.length>0
  main.innerHTML=`<section class="studio-wrap">
  <a class="subnav" href="#library">← Back to courses</a>
- <div class="studio-header"><div><h1>Create a course</h1><p>Use the AI you already have. CourseKit turns its response into an interactive course you can study here.</p></div><div class="privacy-tag"><span aria-hidden="true">◎</span> Your documents stay with you</div></div>
- <div class="studio-steps"><a href="#request-step"><b>1</b> Create a request</a><a href="#import-step"><b>2</b> Bring back the response</a><span><b>3</b> Start learning</span></div>
+ <div class="studio-header"><div><h1>Create a course</h1><p>Use the AI you already have. CourseKit turns its response into an interactive course you can study here.</p></div><div class="privacy-tag"><span aria-hidden="true">◎</span> Files are checked on this device</div></div>
+ <div class="studio-steps"><a href="#request-step"><b>1</b> Create a request</a><a href="#import-step"><b>2</b> Import the response</a></div>
  <div class="studio-layout">
  <section class="panel studio-panel" id="request-step"><h2>1. Tell us what you want to learn</h2>
  <p>Choose a topic and get a ready-to-use request. No programming needed.</p>
  ${locals.length?`<div class="mode-switch" role="group" aria-label="Course creation mode"><button id="new-mode" aria-pressed="${!extending}">New course</button><button id="extend-mode" aria-pressed="${extending}">Add a unit to my course</button></div>`:''}
  <label class="field" ${extending?'':'hidden'}>My course<select id="studio-target">${locals.map(c=>`<option value="${esc(c.id)}"${c.id===studioTarget?' selected':''}>${esc(c.title)}</option>`).join('')}</select></label>
  <label class="field">What would you like to learn?<input id="studio-topic" placeholder="${extending?'e.g. Advanced chord progressions':'e.g. Guitar theory, statistics, Spanish…'}" maxlength="200"></label>
- <div class="field-grid" ${extending?'hidden':''}><label class="field">Your level<select id="studio-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label class="field">Course depth<select id="studio-depth"><option>Quick introduction (3–5 lessons)</option><option selected>Practical foundations (about 8–12 lessons)</option><option>In-depth study (start with one substantial unit)</option></select></label></div>
+ <div class="field-grid" ${extending?'hidden':''}><label class="field">Your level<select id="studio-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label class="field">Course depth<select id="studio-depth"><option value="Quick introduction (3–5 lessons)">3–5 lessons</option><option value="Practical foundations (about 8–12 lessons)" selected>8–12 lessons</option><option value="In-depth study (start with one substantial unit)">One in-depth unit</option></select></label></div>
  <label class="field" ${extending?'hidden':''}>What do you want to achieve? <span class="optional">Optional</span><textarea id="studio-goal" rows="2" placeholder="e.g. Be able to read and interpret research papers" maxlength="1000"></textarea></label>
  <label class="check-line" ${extending?'hidden':''}><input id="studio-source" type="checkbox"> I have a PDF, textbook or notes to use with my AI</label>
  <details class="studio-options"><summary>Customize practice tools and appearance</summary>
@@ -50,7 +50,8 @@ function studioPage(){
  </div>
  </section>
  <section class="panel studio-panel" id="import-step"><h2>2. Add your AI's course</h2><p>When your AI is finished, drop in its response. We'll check the format and turn it into lessons.</p>
- <div class="dropzone" id="studio-drop"><div class="drop-icon" aria-hidden="true">↑</div><strong>Choose a course file</strong><p>JSON or .coursekit · up to 1 MB</p><button type="button" id="studio-choose">Browse files</button><input type="file" accept=".json,.coursekit,.txt" id="studio-file" hidden></div>
+ <button type="button" class="dropzone" id="studio-drop"><span class="drop-icon" aria-hidden="true">↑</span><strong>Choose or drop a course file</strong><span class="quiet">JSON or .coursekit · up to 1 MB</span></button>
+ <input type="file" accept=".json,.coursekit,.txt" id="studio-file" hidden>
  <span class="paste-separator">or paste the AI's response</span>
  <textarea id="studio-raw" rows="5" spellcheck="false" placeholder="Paste your course here…" aria-label="AI course response">${esc(studioInput)}</textarea>
  <div class="actions"><button class="primary large" id="studio-check">Check my course</button>${extending?'':'<button type="button" id="studio-sample">Try a sample response</button>'}</div>
@@ -106,7 +107,7 @@ function studioPage(){
  get('studio-copy').onclick=()=>studioCopy(get('studio-request'),get('studio-copy-note'))
  get('studio-download').onclick=()=>saveTextFile('CourseKit-request.txt',get('studio-request').value)
  get('studio-kit').onclick=()=>saveTextFile('CourseKit-authoring-kit.txt',fullAuthoringKit())
- get('studio-choose').onclick=()=>get('studio-file').click()
+ get('studio-drop').onclick=()=>{get('studio-file').value='';get('studio-file').click()}
  async function loadFile(file){
   if(!file)return
   invalidate()
@@ -123,7 +124,7 @@ function studioPage(){
   const edition=!extending&&compatibleEdition(localCourses.find(x=>x.id===c.id),c)
   if(!edition&&!extending&&catalog.some(x=>x.id===c.id))throw Error('A course with this name ID already exists. Ask your AI to give the new course a different ID, or choose Add a unit to my course.')
   const count=c.lessons.reduce((n,l)=>n+l.tasks.length,0)
-  note.textContent='✓ Ready to learn! Course format and activities passed validation.'
+  note.textContent='Course structure and activities passed validation.'
   const warnings=studioWarnings(raw.value,c)
   results.innerHTML=`<div class="course-ready"><small>${esc(c.level)} · ${esc(c.category)}</small><h3>${esc(c.title)}</h3><p>${c.lessons.length} lessons · ${count} practice activities</p><p class="quiet">Format checked. Review factual accuracy and sources before relying on the material.</p>${warnings.length?`<details open class="studio-warnings"><summary>Review ${warnings.length} configuration note${warnings.length===1?'':'s'}</summary><ul>${warnings.map(w=>'<li>'+esc(w)+'</li>').join('')}</ul></details>`:''}<button id="studio-add" class="primary large">${extending?'Save new unit':edition?'Update my course':'Add to my courses'} →</button><button id="studio-export">Download course file</button></div>`
   get('studio-add').onclick=()=>{

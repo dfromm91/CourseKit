@@ -15,6 +15,7 @@ function publicData(c,lock){
   const root=pickFields(c,['id','format','version','title','description','minutes','category','level','author','rights','theme','cover'])
   const sources=c.sources.map(s=>pickFields(s,['id','title','edition','rights','url']))
   const units=c.units.map(u=>pickFields(u,['id','title']))
+  if(c.forkOf)root.forkOf=pickFields(c.forkOf,['id','title','version'])
   const lessons=c.lessons.map(l=>{
     const lesson=pickFields(l,['id','unit','title','body','goal','example','needs','teaches','boss','graph','v','kind','assesses','ref','locator'])
     if(l.widget)lesson.widget=pickFields(l.widget,['type','version','prompt',...widgets.get(l.widget.type).fields])
@@ -33,6 +34,7 @@ function publicData(c,lock){
 }
 export function validateCourse(c) {
   guard(c?.format===1&&validKey(c.id)&&whole(c.version,1,10000),'CK01 bad format/id/version')
+  if(c.forkOf!==undefined)guard(validKey(c.forkOf?.id)&&c.forkOf.id!==c.id&&isText(c.forkOf.title)&&whole(c.forkOf.version,1,10000),'CK02 invalid original course')
   for(const k of ['title','description','category','author','rights','level'])guard(isText(c[k]),'CK02 '+k)
   for(const k of ['cover','theme']) if(c[k]!==undefined) guard(validKey(c[k]),'CK02 '+k)
   guard(whole(c.minutes,1,5000)&&sequence(c.units)&&sequence(c.lessons),'CK03 invalid duration or empty path')

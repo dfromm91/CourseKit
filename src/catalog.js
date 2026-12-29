@@ -44,7 +44,7 @@ export const themes=[
  {id:'academia',label:'Academia',description:'Quiet study and reading theme.'},
  {id:'terminal',label:'Terminal',description:'Dark technical theme.'}
 ]
-export const covers=['geometry','castle','chip','bowl']
+export const covers=['geometry','castle','chip','bowl','workshop','vectors']
 const topics={
  math:/\b(math|algebra|arithmetic|geometry|calculus|number|fraction|equation|probability|statistic|discrete|trigonometry)\b/i,
  statistics:/\b(statistics?|data|probability|survey|analytics|spreadsheet|research)\b/i,

@@ -6,3 +6,4 @@ dist/
 *.progress.json
 .DS_Store
 __pycache__/
+.ck-site-*/

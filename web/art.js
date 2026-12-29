@@ -66,6 +66,44 @@ export function paint(canvas){
   for(const [x,d] of [[242,28],[255,17],[276,23],[7,35],[18,20],[301,14]])pine(x,96,d,'#25604e')
   for(let i=0;i<74;i++)r(192+rng()*115,84+rng()*8,2,1,rng()>.5?'#fff3b2':'#e78442')
   for(const [x,y] of [[237,30],[245,26],[329,22],[317,18],[338,19]]){r(x,y,2,1,'#36594e');r(x+2,y+1,1,1,'#36594e');r(x+3,y,2,1,'#36594e')}
+ }else if(scene==='vectors'){
+  // A basis and its parallelogram, with the resultant in mint.
+  r(0,0,w,h,'#243864')
+  for(let x=0;x<w;x+=10)r(x,0,1,h,'#324d82')
+  for(let y=0;y<h;y+=10)r(0,y,w,1,'#324d82')
+  const paper='#7d9dd5',teal='#63edcf',orange='#ffb25e'
+  for(let i=0;i<=22;i++)line(30+i,60-i*2,78+i,60-i*2,'#365889')
+  r(0,60,w,1,paper);r(30,0,1,h,paper)
+  for(let x=0;x<w;x+=10)r(x,59,1,3,paper)
+  for(let i=0;i<8;i++)line(52+i*6,16,55+i*6,16,orange)
+  for(let i=0;i<11;i++)line(78+i*2,60-i*4,79+i*2,58-i*4,orange)
+  for(const [x,y,dx,dy,c] of [[78,60,1,0,orange],[52,16,.5,-1,orange],[100,16,1,-.625,teal]]){
+   line(29,59,x-1,y-1,c,3)
+   for(let i=0;i<7;i++)line(x-i*dx+i*dy*.5,y-i*dy-i*dx*.5,x-i*dx-i*dy*.5,y-i*dy+i*dx*.5,c,2)
+  }
+  oval(30,60,3,3,'#fff4cc')
+  for(const p of [[14,40],[37,13],[106,46],[85,31]])star(...p,'#fff8dd')
+ }else if(scene==='workshop'){
+  // Brass drafting instruments on a dark gridded cutting mat.
+  r(0,0,w,h,'#155860')
+  for(let x=4;x<w;x+=8)r(x,0,1,h,'#226969')
+  for(let y=6;y<h;y+=8)r(0,y,w,1,'#226969')
+  oval(61,62,43,5,'#103a48')
+  const beam=(x,y,a,b,c)=>line(x,y,a,b,c,3)
+  // A folding ruler and carpenter's pencil, behind a red tool chest.
+  line(32,37,22,16,ink,12);line(33,36,23,17,'#efb052',10)
+  for(let i=0;i<5;i++)line(24+2*i,20+4*i,27+2*i,19+4*i,ink)
+  line(74,39,90,9,ink,7);line(75,39,91,10,'#f65645',5)
+  beam(91,11,93,7,gold)
+  r(44,14,32,22,ink);r(47,17,26,20,'#84d8bd');r(51,21,18,16,'#155860')
+  r(41,13,37,7,ink);r(43,14,33,4,'#f8c768')
+  r(24,30,72,31,ink);r(26,32,68,27,'#af3d42');r(28,46,64,12,'#e25442')
+  r(22,29,76,15,ink);r(24,31,72,10,'#fc7750');r(25,31,70,2,'#ffab71')
+  for(const x of [34,78]){
+   r(x,38,9,11,ink);r(x+2,39,5,8,'#ffdc83');r(x+3,42,3,2,ink)
+  }
+  r(50,48,20,7,ink);r(52,50,16,3,gold)
+  for(const p of [[15,27],[103,35],[81,12],[102,14],[15,53]])star(...p,'#fff2c0')
  }else if(scene==='castle'){
   r(0,0,w,h,'#ffb96e');r(0,30,w,h,'#ffcf80');oval(81,29,21,21,'#fff19f')
   for(const p of [[7,19],[93,15],[38,35]])cloud(...p,'#ffe7a1')

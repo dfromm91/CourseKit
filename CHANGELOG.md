@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.8
+
+- Added Linear Algebra to the public and offline libraries.
+- Added personal course copies, lesson requests and validated previews.
+- Improved course search, reading access, navigation and recovery of older imports.
+- Isolated public builds and corrected preview download paths and missing-file responses.
+
 ## 0.1.0-alpha.7
 
 - Add `math.matrix` and `scale.place`, three Toolbox lessons, an offline serif font and accessible bracketed matrices.

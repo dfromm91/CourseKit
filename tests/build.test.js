@@ -377,3 +377,44 @@ test('a third-party lesson widget installs through a pin and ships only configur
  assert.doesNotMatch(source,/function marks/)
  assert.match(get('dist/index.html'),/function marks/)
 })
+test('personal editing previews before persisting and preserves conflicting previous imports',t=>{
+ const {run,get}=project(t)
+ run('build')
+ const script=get('dist/index.html').split('<script type="module">')[1].split('</script>')[0]
+ const location={hash:'#copy/linear-algebra'},els=new Map()
+ const original=JSON.parse(get('dist/linear-algebra.coursekit'))
+ const local={...original,title:'Earlier personal edition',version:2}
+ const saved=new Map([['ck.courses.1',JSON.stringify([local])]])
+ const el=k=>{
+  if(!els.has(k))els.set(k,{value:'',focus(){},querySelectorAll:()=>[],classList:{toggle(){},add(){}}})
+  return els.get(k)
+ }
+ let render
+ const context={URL,document:{body:{dataset:{}},querySelector:el,querySelectorAll:()=>[]},location,
+  localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},
+  window:{addEventListener:(event,cb)=>{render=cb},scrollTo(){}},structuredClone}
+ runInNewContext(script,context,{timeout:2000})
+ assert.match(el('#retained').innerHTML,/Earlier personal edition/)
+ el('#copy-title').value='Study group'
+ el('#copy-start').onclick()
+ assert.equal(location.hash,'edit/linear-algebra-copy',el('#copy-error').textContent)
+ const courses=()=>JSON.parse(saved.get('ck.courses.1'))
+ assert.equal(courses().length,2)
+ assert.deepEqual(courses()[1],local)
+ location.hash='#'+location.hash;render()
+ el('#edit-target').value='fields';el('#edit-mode').value='pace'
+ el('#edit-generate').onclick()
+ assert.match(el('#edit-prompt').value,/baseVersion/)
+ el('#edit-draft').onclick()
+ const draft=JSON.parse(el('#edit-reply').value)
+ draft.body='First predict the effect of each coordinate.'
+ el('#edit-reply').value=JSON.stringify(draft)
+ el('#edit-check').onclick()
+ assert.match(el('#edit-preview').innerHTML,/First predict/)
+ assert.equal(courses()[0].version,1)
+ el('#edit-save').onclick()
+ assert.equal(courses()[0].version,2)
+ assert.equal(courses()[0].lessons[0].body,draft.body)
+ assert.equal(saved.has('ck.progress.1'),false)
+ assert.deepEqual(courses()[1],local)
+})

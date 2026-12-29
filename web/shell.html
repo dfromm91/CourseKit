@@ -1,19 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none';form-action 'none'">
-<meta name="description" content="Learn at your own pace or create an interactive course using the AI you already have. Free, open-source and no account needed.">
-<title>CourseKit — Learn anything, make it yours</title><style>/*STYLES*/</style></head>
-<body><header><div class="wrap bar">
-<a class="brand" href="#library"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><path fill="#173b33" d="M1 6h4V3h9v2h3v2h2V5h3V3h9v3h4v24H22v2h-8v-2H1z"/><path fill="#65c294" d="M4 8h8v2h3v16h-3v-2H4z"/><path fill="#ffcf53" d="M32 8h-8v2h-3v16h3v-2h8z"/></svg>CourseKit</a>
-<nav aria-label="Main navigation"><a href="#library">Learn</a><a href="#create">Create</a><a href="#practice">Practice</a><a href="#progress">Progress</a></nav>
-<strong id="points"></strong><button aria-label="Library settings" title="Library settings" id="settings" class="small">⚙</button>
-</div></header>
+<meta name="description" content="Practice with instant feedback or create an interactive course from your notes. CourseKit works offline, with no account required.">
+<meta name="theme-color" content="#215e49">
+<meta property="og:title" content="CourseKit · Interactive courses that work offline">
+<meta property="og:description" content="Study a course, build your own or share a single portable file.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23173b33' d='M1 6h4V3h9v2h3v2h2V5h3V3h9v3h4v24H22v2h-8v-2H1z'/%3E%3Cpath fill='%2365c294' d='M4 8h8v2h3v16h-3v-2H4z'/%3E%3Cpath fill='%23ffcf53' d='M32 8h-8v2h-3v16h3v-2h8z'/%3E%3C/svg%3E">
+<title>CourseKit · Interactive courses that work offline</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<button id="skip">Skip to main content</button>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#library"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true">
+   <path fill="#173b33" d="M1 6h4V3h9v2h3v2h2V5h3V3h9v3h4v24H22v2h-8v-2H1z"/>
+   <path fill="#65c294" d="M4 8h8v2h3v16h-3v-2H4z"/>
+   <path fill="#ffcf53" d="M32 8h-8v2h-3v16h3v-2h8z"/>
+  </svg>CourseKit</a>
+  <nav aria-label="Main navigation">
+   <a href="#library">Learn</a>
+   <a href="#create">Create</a>
+   <a href="#practice">Practice</a>
+   <a href="#progress">Progress</a>
+  </nav>
+  <strong id="points"></strong>
+  <button aria-label="Library settings" title="Library settings" id="settings" class="small">
+   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 6h3m5 0h10M3 12h11m5 0h2M3 18h4m5 0h9"/>
+    <circle cx="8.5" cy="6" r="2.4"/><circle cx="16.5" cy="12" r="2.4"/><circle cx="9.5" cy="18" r="2.4"/>
+   </svg>
+  </button>
+ </div>
+</header>
+<noscript><p class="wrap">Enable JavaScript to open the interactive course player. All lessons and grading run in your browser.</p></noscript>
 <div id="debug-bar" hidden><div class="wrap row"><strong>Debug mode · All lessons unlocked · No XP or progress saved</strong><button id="debug-exit">Exit debug mode</button></div></div>
+<div class="wrap" id="storage" role="alert" hidden></div>
+<div class="wrap"><button id="retained-note" hidden>Previous course copies available in Library settings →</button></div>
 <main tabindex="-1" class="wrap"></main>
-<dialog><form method="dialog"><button class="small close" aria-label="Close">×</button></form><h2>Library settings</h2>
-<label>Theme <select id="theme"><option value="auto">Course default</option><option value="adventure">Adventure</option><option value="terminal">Terminal</option><option value="academia">Academia</option></select></label>
-<label class="debug-toggle"><input type="checkbox" id="debug-all"> Unlock all courses for debugging</label>
-<small>Jump to any lesson or activity in this tab. Turn off to restore ordinary prerequisites.</small>
-<p>Progress lives in this browser. Back it up before moving the file or clearing site data.</p>
-<button id="backup">Save progress file</button> <button id="restore">Restore progress</button>
-<p id="storage"></p></dialog>
-<input type="file" hidden id="upload"><script type="module">/*APP*/</script></body></html>
+<dialog aria-labelledby="settings-title">
+ <form method="dialog"><button class="small close" aria-label="Close">×</button></form>
+ <h2 id="settings-title">Library settings</h2>
+ <label class="row">Theme
+  <select id="theme">
+   <option value="auto">Course default</option>
+   <option value="adventure">Adventure</option>
+   <option value="terminal">Terminal</option>
+   <option value="academia">Academia</option>
+  </select>
+ </label>
+ <hr>
+ <h3>Progress backups</h3>
+ <p>Progress stays in this browser. Save a backup before switching devices or clearing site data. Download imported courses separately.</p>
+ <div class="actions"><button id="backup">Save progress file</button><button id="restore">Restore progress</button></div>
+ <hr>
+ <label class="debug-toggle"><input type="checkbox" id="debug-all"> Unlock all courses for debugging</label>
+ <small>Jump to any lesson or activity in this tab without earning XP. Turn off to restore prerequisites.</small>
+ <section id="retained" hidden></section>
+ <small id="release"></small>
+</dialog>
+<input type="file" hidden id="upload">
+<script type="module">/*APP*/</script>
+</body>
+</html>

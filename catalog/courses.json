@@ -1,7 +1,7 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.7",
+  "release": "0.1.0-alpha.8",
   "courses": [
     {
       "id": "academy",
@@ -54,7 +54,7 @@
         "final",
         "publish"
       ],
-      "package": "academy.coursekit"
+      "package": "../academy.coursekit"
     },
     {
       "id": "armquest",
@@ -77,7 +77,7 @@
         "memory",
         "final"
       ],
-      "package": "armquest.coursekit"
+      "package": "../armquest.coursekit"
     },
     {
       "id": "discrete",
@@ -163,7 +163,71 @@
         "complexity",
         "capstone"
       ],
-      "package": "discrete.coursekit"
+      "package": "../discrete.coursekit"
+    },
+    {
+      "id": "linear-algebra",
+      "version": 3,
+      "title": "Linear Algebra",
+      "category": "Mathematics",
+      "level": "Intermediate / Undergraduate",
+      "description": "Explore vector spaces, solve systems and see how matrices transform the plane. Includes proof practice, eigenvectors and applications to graphs and data.",
+      "minutes": 1500,
+      "lessonCount": 37,
+      "capabilities": {
+        "choice": 1,
+        "classify.groups": 1,
+        "data.aggregate": 1,
+        "data.table": 1,
+        "math.fraction": 1,
+        "math.matrix": 1,
+        "math.polynomial": 1,
+        "multi": 1,
+        "number": 1,
+        "scale.place": 1,
+        "widget:math.plane": 1,
+        "widget:math.rows": 1
+      },
+      "competencies": [
+        "fields",
+        "combinations",
+        "matrix-action",
+        "matrix-operations",
+        "systems",
+        "elimination",
+        "rref",
+        "inverse",
+        "lu",
+        "subspaces",
+        "independence",
+        "basis",
+        "rank-nullity",
+        "space-check",
+        "linear-maps",
+        "map-matrix",
+        "change-basis",
+        "f2",
+        "inner-products",
+        "projection",
+        "gram-schmidt",
+        "least-squares",
+        "determinant",
+        "det-rules",
+        "cramer",
+        "eigen",
+        "charpoly",
+        "diagonalization",
+        "symmetric",
+        "spectral-check",
+        "adjacency",
+        "markov",
+        "recurrence",
+        "complex",
+        "svd",
+        "conditioning",
+        "capstone"
+      ],
+      "package": "../linear-algebra.coursekit"
     },
     {
       "id": "plant",
@@ -191,15 +255,15 @@
         "basket",
         "final"
       ],
-      "package": "plant.coursekit"
+      "package": "../plant.coursekit"
     },
     {
       "id": "toolbox",
-      "version": 2,
+      "version": 3,
       "title": "CourseKit Toolbox",
       "category": "Learning",
       "level": "Beginner",
-      "description": "Explore interactive exercise types that verify structure, generate practice and accept alternate correct solutions.",
+      "description": "Try interactive tools for visual math, data analysis, planning and problem solving.",
       "minutes": 60,
       "lessonCount": 13,
       "capabilities": {
@@ -236,7 +300,7 @@
         "matrix-lab",
         "row-lab"
       ],
-      "package": "toolbox.coursekit"
+      "package": "../toolbox.coursekit"
     }
   ]
 }
