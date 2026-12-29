@@ -4,7 +4,9 @@
 
 [Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#editor) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
-## What you can try in Alpha 11
+## What you can try in Alpha 12
+
+**[Run a Python exercise](https://coursekit.onrender.com/#course/toolbox/python).** Fix a staircase counting bug, experiment with inputs and run five tests offline. The [integer subset](docs/python.md) supports loops and branches. Authors can choose **Programming** in the exercise menu and edit starter code, a reference solution and tests in the form. Seven common exercise types remain directly available. Specialist activities are grouped by subject.
 
 **Study over several days.** [Daily review](https://coursekit.onrender.com/#practice) opens individual exercises, with missed first attempts prioritized among due items. Open the scratchpad for temporary work or keep lesson notes in your progress backup. Course downloads exclude both.
 
@@ -14,7 +16,7 @@ Open the [visual course editor](https://coursekit.onrender.com/#editor) to start
 
 Drafts stay in this browser. You can work offline without an AI account. For AI requests, source splitting or existing files, choose [AI & import](https://coursekit.onrender.com/#create). [Read the Studio walkthrough](docs/studio.md).
 
-The [public player](https://coursekit.onrender.com) includes six courses with 152 lessons, 30 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
+The [public player](https://coursekit.onrender.com) includes six courses with 153 lessons, 31 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
 
 | Try it | What to look for |
 | --- | --- |
@@ -118,7 +120,7 @@ A register exercise should accept different programs that compute the same resul
 
 The expanded Discrete Mathematics course adds [logic.table](plugins/logic.table.js), [math.congruence](plugins/math.congruence.js) and [graph.select](plugins/graph.select.js). Their reusable models generate truth tables from Boolean expressions, accept any valid integer witness and grade graph selections against structural constraints.
 
-**Explore the toolbox.** [Thirteen short lessons](https://coursekit.onrender.com/#course/toolbox) cover quantities, polynomials, classification, tables, constraints, routes, matrices and scales. Ten built-in activities and twenty independently registered activity plugins share the [generated catalog](catalog/index.json). Two ungraded widgets use a [separate manifest](plugins/widgets.json).
+**Explore the toolbox.** [Fourteen short lessons](https://coursekit.onrender.com/#course/toolbox) cover quantities, polynomials, classification, tables, constraints, routes, matrices and scales. Ten built-in activities and twenty-one independently registered activity plugins share the [generated catalog](catalog/index.json). Two ungraded widgets use a [separate manifest](plugins/widgets.json).
 
 Developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
 
@@ -140,7 +142,7 @@ The longer-term test is whether learners can solve an unfamiliar problem a week 
 
 We want authors to be able to publish a course to a shared catalog, maintain their own collection, or hand someone a single file. A community catalog could make high-quality material easier to find, especially for subjects too specialized to sustain a commercial platform.
 
-The current public catalog includes five subject pilots plus the 13-lesson CourseKit Toolbox. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
+The current public catalog includes five subject pilots plus the 14-lesson CourseKit Toolbox. Course Studio adds personally imported courses to browser storage without a hosted model, login, or executable plugin uploads. A player can be hosted independently or opened locally. A hosted submission service, moderation, accounts, synchronization and native apps remain future work. The local study path should continue to work without a model provider or a CourseKit account.
 
 ## How we will measure success
 

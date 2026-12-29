@@ -58,6 +58,7 @@ const topics={
  education:/\b(coursekit|teaching|course author|education)\b/i
 }
 const cues={
+ 'code.python':/\b(python|coding|programming|loops?|functions?)\b/i,
  'scale.place':/\b(number line|estimat(?:e|es|ion)|chronology|timeline|temperature)\b/i,
  'math.matrix':/\b(linear algebra|matrices|matrix|vectors?|determinants?|eigen\w*|linear systems?|row reduction|rref)\b/i,
  'math.polynomial':/\b(polynomials?|algebra|expand|equations?)\b/i,
@@ -85,7 +86,7 @@ export function selectCapabilities({mode='smart',selected=[],topic='',prior=[]}=
  if(mode==='full')return specs
  if(mode==='custom')return specs.filter(s=>Array.isArray(selected)&&selected.includes(s.id))
  const tags=Object.keys(topics).filter(k=>topics[k].test(topic))
- const ranked=specs.map(s=>({s,score:s.tags.filter(t=>tags.includes(t)).length*3+(cues[s.id]?.test(topic)?20:0)-(['arm.words','author.course'].includes(s.id)&&!cues[s.id]?.test(topic)?30:0)+
+ const ranked=specs.map(s=>({s,score:s.tags.filter(t=>tags.includes(t)).length*3+(cues[s.id]?.test(topic)?20:0)-(['code.python','arm.words','author.course'].includes(s.id)&&!cues[s.id]?.test(topic)?30:0)+
    (prior.includes(s.id)?2:0)+(['classify.groups','sequence.dependencies'].includes(s.id)?1:0)}))
  return ranked.filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.s.id.localeCompare(b.s.id,'en')).slice(0,5).map(x=>x.s)
 }
@@ -125,4 +126,29 @@ export function capabilityInstructions(options={}){
  if(specs.length)lines.push('OPTIONAL GRADED TASKS · use task.type, include q and why. Use only when useful.',...specs.map(describe))
  if(labs.length)lines.push('OPTIONAL UNGRADED WIDGETS · one lesson.widget object per lesson. Include type, version, prompt and fields exactly as specified. Keep a separate graded task. Ask for a prediction and explain how to interpret the result.',...labs.map(describe))
  return lines.join('\n')+'\n'
+}
+
+// A trusted plugin without a curated label remains available in Other.
+const exerciseSections=[
+ ['Basics',{choice:'Multiple choice',multi:'Select all that apply',text:'Short answer',number:'Number',cloze:'Fill in the blank',order:'Put in order',match:'Match pairs'}],
+ ['Programming',{'code.python':'Python sandbox · integers','arm.words':'ARM register lab','process.trace':'Trace a program','data.contract':'Repair JSON','author.course':'Build a mini-course'}],
+ ['Math & measurement',{'math.operation':'Arithmetic','math.scale':'Multiplication','math.fraction':'Equivalent fractions','math.quantity':'Convert units','scale.place':'Number line','math.range':'Intervals'}],
+ ['Algebra',{'math.polynomial':'Polynomials','math.matrix':'Matrix operations'}],
+ ['Logic & graphs',{'logic.table':'Truth table','math.congruence':'Modular arithmetic','sets.intersection':'Set intersection','graph.route':'Find a route','graph.select':'Build a graph'}],
+ ['Data & planning',{'data.table':'Fill a table','data.aggregate':'Summarize data','classify.groups':'Sort into groups','plan.basket':'Shopping basket','plan.constraints':'Plan with constraints','sequence.dependencies':'Order dependent steps'}]
+]
+export function exerciseGroups(specs=capabilitySpecs()){
+ const remaining=new Map(specs.filter(s=>s.example).map(s=>[s.id,s]))
+ const groups=[]
+ for(const [name,labels] of exerciseSections){
+  const items=[]
+  for(const [id,label] of Object.entries(labels)){
+   if(!remaining.has(id))continue
+   items.push({...remaining.get(id),label})
+   remaining.delete(id)
+  }
+  if(items.length)groups.push({name,items})
+ }
+ if(remaining.size)groups.push({name:'Other',items:[...remaining.values()].map(s=>({...s,label:s.summary}))})
+ return groups
 }

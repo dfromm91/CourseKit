@@ -28,8 +28,8 @@ test('recommendations are scoped and direct keywords win',()=>{
 })
 test('toolbox covers each new capability and every witness passes',()=>{
  const c=compile(get('courses/toolbox.json'),mods)
- assert.equal(c.lessons.length,13)
- const types=['math.matrix','scale.place','math.quantity','math.range','math.polynomial','math.operation','classify.groups','data.table','process.trace','graph.route','plan.constraints','data.aggregate','sequence.dependencies']
+ assert.equal(c.lessons.length,14)
+ const types=['code.python','math.matrix','scale.place','math.quantity','math.range','math.polynomial','math.operation','classify.groups','data.table','process.trace','graph.route','plan.constraints','data.aggregate','sequence.dependencies']
  assert.ok(types.every(id=>Object.hasOwn(c.lock,id)))
  for(const l of c.lessons)for(const a of l.tasks){
   const item=instance(a,212)

@@ -1,7 +1,7 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.11",
+  "release": "0.1.0-alpha.12",
   "courses": [
     {
       "id": "academy",
@@ -259,16 +259,17 @@
     },
     {
       "id": "toolbox",
-      "version": 3,
+      "version": 4,
       "title": "CourseKit Toolbox",
       "category": "Learning",
       "level": "Beginner",
       "description": "Try interactive tools for visual math, data analysis, planning and problem solving.",
-      "minutes": 60,
-      "lessonCount": 13,
+      "minutes": 65,
+      "lessonCount": 14,
       "capabilities": {
         "choice": 1,
         "classify.groups": 1,
+        "code.python": 1,
         "data.aggregate": 1,
         "data.table": 1,
         "graph.route": 1,
@@ -298,7 +299,8 @@
         "routes",
         "place",
         "matrix-lab",
-        "row-lab"
+        "row-lab",
+        "python"
       ],
       "package": "../toolbox.coursekit"
     }

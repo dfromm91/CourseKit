@@ -446,3 +446,27 @@ a.stop:hover{border-color:var(--accent)}
 .type-row{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:14px 0}
 .builder .type-row .field{flex:1 1 200px;margin:0}
 .type-row button{min-height:46px}
+.picker-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.picker-tabs button{min-height:44px;border-radius:24px;padding:7px 14px}
+.picker-tabs [aria-pressed=true]{background:var(--accent);color:var(--on)}
+.picker-list h3{grid-column:1/-1;margin:12px 0 0}
+.code-author fieldset{min-width:0;border-radius:12px;border:1px solid var(--line)}
+.code-author .case-row{display:flex;gap:10px;align-items:end;margin:8px 0}
+.builder .case-row .field{flex:1;margin:0}
+.case-row .mini,.code-lab button{min-width:44px;min-height:44px}
+.code-lab{margin:16px 0;min-width:0}
+.code-head,.code-run{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.code-head{justify-content:space-between;margin-bottom:8px}
+.code-lab .row{gap:6px;margin:6px 0}
+.code-area{display:grid;grid-template-columns:3em minmax(0,1fr);border-radius:12px;overflow:hidden;background:#102422}
+.code-area:focus-within{outline:3px solid #d88a25;outline-offset:2px}
+.code-area textarea,.code-area pre{margin:0;padding:14px 10px;border:0;border-radius:0;font:16px/1.6 ui-monospace,monospace;white-space:pre;letter-spacing:normal;overflow-wrap:normal}
+.code-area pre{background:#193631;color:#a2c9bc;text-align:right;overflow:hidden;height:100%;min-height:0;contain:size}
+.code-area textarea{resize:vertical;color:#dbffe9;background:#102422;outline:none;overflow:auto}
+.code-area textarea:disabled{opacity:1}
+.code-run{margin:14px 0;align-items:end}
+.code-run label{flex:1 1 90px;font-weight:bold;font-size:14px;max-width:160px}
+.code-run input{display:block;width:100%;min-height:44px;font-size:16px;margin-top:5px}
+.code-console{background:var(--paper);border:1px solid var(--line);padding:14px;margin:8px 0;white-space:pre-wrap;font:15px/1.65 ui-monospace,monospace;border-radius:10px;max-height:260px;overflow:auto}
+.code-console .passed{color:var(--accent)}
+.code-console .failed{color:var(--bad)}

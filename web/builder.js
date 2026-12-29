@@ -1,6 +1,6 @@
 import {esc,mathText,views,graphLab} from './views.js'
 import {blockedRequirements,draftHistory,duplicateLesson,resizeGrid,freshId,newBuilderDraft,addBuilderLesson,buildVisualCourse,blankExercise,removeBuilderOption,exerciseIssue} from '../src/builder.js'
-import {findTools,commonTypes,capabilitySpecs,covers,themes} from '../src/catalog.js'
+import {exerciseGroups,findTools,commonTypes,capabilitySpecs,covers,themes} from '../src/catalog.js'
 import {widgetSpecs} from '../src/widgets.js'
 import {instance,registry,assess,guard} from '../src/activities.js'
 import {studioAuthor,compatibleEdition,practiceWarnings} from '../src/studio.js'
@@ -12,8 +12,6 @@ function authorTabs(visual){
   <a href="#create" ${visual?'':'aria-current="page"'}>AI &amp; import</a></div>`
 }
 const draftCache=new Map()
-const exerciseLabels={choice:'Multiple choice',multi:'Select all that apply',text:'Short answer',number:'Number',cloze:'Fill in the blank',order:'Put in order',match:'Match pairs'}
-
 function builderPage(id){
  const old=localCourses.find(c=>c.id===id)
  if(id&&!old){
@@ -35,6 +33,7 @@ function builderPage(id){
  const owner=l=>d.units.find(u=>u.lessons.includes(l))
  const counted=(n,name)=>n+' '+name+(n===1?'':'s')
  const specs=capabilitySpecs().filter(s=>s.example)
+ const groups=exerciseGroups(specs)
  const labSpecs=widgetSpecs()
  let handlers=[],editing=null
  function travel(direction){
@@ -232,28 +231,64 @@ function builderPage(id){
   }).join('')}
   ${list.length<12?action('+ Add '+label.toLowerCase(),()=>{list.push('');if(match)t.left.push('');redraw()},'outline-add'):''}</fieldset>`
  }
- function activityPicker(choose){
+ function activityPicker(choose,initial=''){
   const box=$('#builder-popup')
   box.onclose=null
   box.innerHTML=`<div class="row"><h2>Exercise library</h2><button id="picker-close">Cancel</button></div>
-   <label class="field">Search exercises<input id="picker-search" type="search" placeholder="Try fractions, routes or vocabulary" maxlength="100"></label>
+   <label class="field">Search exercises<input id="picker-search" type="search" placeholder="Try Python, fractions or routes" maxlength="100"></label>
+   <div class="picker-tabs" role="group" aria-label="Exercise categories">
+    ${['',...groups.map(g=>g.name)].map(name=>`<button data-category="${esc(name)}">${esc(name||'All')}</button>`).join('')}
+   </div>
    <small id="picker-count" role="status"></small><div class="picker-list"></div>`
   const search=$('#picker-search')
-  const tools=specs.map(s=>({...s,summary:exerciseLabels[s.id]||s.summary,tags:[...s.tags,s.summary]}))
+  let active=initial
   function update(){
-   const hits=findTools(search.value,tools).sort((a,b)=>Number(commonTypes.includes(b.id))-Number(commonTypes.includes(a.id)))
-   $('#picker-count').textContent=hits.length?counted(hits.length,'exercise type'):'No results. Try a subject or clear your search.'
    const list=box.querySelector('.picker-list')
-   list.innerHTML=hits.map((s,i)=>`<button data-hit="${i}"><strong>${esc(s.summary)}</strong><small>${esc(s.example.q)}</small></button>`).join('')
+   box.querySelectorAll('[data-category]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.category===active)))
+   let count=0
+   list.innerHTML=groups.map(({name,items})=>{
+    if(active&&active!==name)return ''
+    const hits=findTools(search.value,items.map(s=>({...s,tags:[...s.tags,s.label,name,s.example.q]})))
+    if(!hits.length)return ''
+    count+=hits.length
+    return `<h3>${esc(name)}</h3>`+hits.map(s=>`<button data-hit="${esc(s.id)}"><strong>${esc(s.label)}</strong><small>${esc(s.example.q)}</small></button>`).join('')
+   }).join('')
+   $('#picker-count').textContent=count?counted(count,'exercise type'):'No results. Try a different word or select All.'
    for(const btn of list.querySelectorAll('button'))btn.onclick=()=>{
-    const hit=hits[Number(btn.dataset.hit)]
     box.close()
-    choose(hit.id)
+    choose(btn.dataset.hit)
    }
   }
-  search.oninput=update
+  box.querySelectorAll('[data-category]').forEach(btn=>btn.onclick=()=>{active=btn.dataset.category;update()})
+  search.oninput=()=>{active='';update()}
   $('#picker-close').onclick=()=>box.close()
-  update();box.showModal();search.focus()
+  update();box.showModal();box.scrollTop=0;search.focus({preventScroll:true})
+ }
+ function typePicker(t,replace){
+  const handler=handlers.push(el=>{
+   if(el.value.startsWith(':')){
+    const name=el.value.slice(1)
+    el.value=t.type
+    activityPicker(replace,name)
+   }else replace(el.value)
+  })-1
+  const quick=groups.flatMap(g=>g.items).filter(s=>commonTypes.includes(s.id)||s.id===t.type)
+  return `<label class="field">Exercise type<select data-pick="${handler}">
+   ${quick.map(s=>`<option value="${esc(s.id)}" ${t.type===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}
+   <optgroup label="Browse by subject">${groups.slice(1).map(g=>`<option value=":${esc(g.name)}">${esc(g.name)}…</option>`).join('')}</optgroup>
+  </select></label>`
+ }
+ function codeFields(t,i){
+  return `<div class="code-author">
+   <p>Write one function with a single integer input. The solution must pass every test. Leave something for the learner to fix.</p>
+   ${field(t,'starter','Starter code','def double(n):',4)}
+   ${field(t,'answer','Reference solution','def double(n):',5)}
+   <fieldset><legend>Test cases</legend>
+   ${t.cases.map((row,j)=>`<div class="case-row">${field(row,0,'Input '+(j+1),'Integer',0,true)}${field(row,1,'Expected '+(j+1),'Integer',0,true)}
+    ${t.cases.length>2?action('×',()=>{t.cases.splice(j,1);redraw('#exercise-'+i)},'mini',`aria-label="Remove test ${j+1}"`):''}</div>`).join('')}
+   ${t.cases.length<10?action('+ Add test',()=>{t.cases.push([null,null]);redraw();$('#exercise-'+i+' .case-row:last-of-type input').focus()},'outline-add'):''}
+   </fieldset>
+  </div>`
  }
  function taskCard(l,t,i){
   const advanced=!commonTypes.includes(t.type)
@@ -269,10 +304,10 @@ function builderPage(id){
     l.tasks.splice(i+1,0,{...structuredClone(t),id:freshId('exercise',l.tasks)})
     redraw('#exercise-'+(i+1))
    },'quiet-btn')}${action('Remove',()=>remove(l.tasks,t,'this exercise'),'quiet-btn')}</div></div>
-   <div class="type-row">${select('Exercise type',[...commonTypes.map(x=>[x,exerciseLabels[x]]),...specs.filter(s=>!commonTypes.includes(s.id)).map(s=>[s.id,s.summary])],t.type,replace)}${action('Browse types',()=>activityPicker(replace))}</div>
+   <div class="type-row">${typePicker(t,replace)}${action('Browse types',()=>activityPicker(replace))}</div>
    ${advanced?`<details><summary>How to configure this activity</summary><p>${esc(spec?.usage||'')}</p></details>`:''}
    ${field(t,'q','Question',t.type==='cloze'?'Use ___ for the missing word':'What would you like to ask?',2)}
-   ${t.type==='math.matrix'?matrixFields(t):advanced?scalarFields(t,spec?.fields||[]):t.type==='number'?`<div class="field-grid">${field(t,'answer','Correct answer','Enter a number',0,true)}${field(t,'tolerance','Allowed error','0',0,true)}</div>`:optionFields(t,i)}
+   ${t.type==='code.python'?codeFields(t,i):t.type==='math.matrix'?matrixFields(t):advanced?scalarFields(t,spec?.fields||[]):t.type==='number'?`<div class="field-grid">${field(t,'answer','Correct answer','Enter a number',0,true)}${field(t,'tolerance','Allowed error','0',0,true)}</div>`:optionFields(t,i)}
    ${field(t,'why','Explanation','Explain why the answer is correct.',2)}
    <div class="row"><small class="task-state"></small>${action('Try exercise',()=>preview(l,i,true),'quiet-btn')}</div>
   </section>`

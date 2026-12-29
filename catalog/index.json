@@ -1,7 +1,7 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.11",
+  "release": "0.1.0-alpha.12",
   "description": "Installed capabilities; retrieve only the specifications needed.",
   "capabilities": [
     {
@@ -54,6 +54,19 @@
         "general"
       ],
       "spec": "specs/cloze.json"
+    },
+    {
+      "id": "code.python",
+      "version": 1,
+      "summary": "Write and test a Python function using an offline integer subset.",
+      "tags": [
+        "programming",
+        "python",
+        "code",
+        "sandbox",
+        "loops"
+      ],
+      "spec": "specs/code.python.json"
     },
     {
       "id": "data.aggregate",

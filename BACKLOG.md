@@ -280,3 +280,10 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [x] Search the exercise library, inspect example questions and preview every installed advanced starter at 360 px. See tests/gallery_browser.py.
 - [x] Exercise stories 2.1–2.3 with fixed-time tests, clean-browser restore and shared-file privacy checks. See tests/study.test.js and tests/review_browser.py.
 - [ ] Conduct an observed review with first-time authors and returning learners. Use docs/usability-alpha11.md and record findings separately from simulated checks.
+
+## Alpha 12 · Programming and exercise discovery
+
+- [x] Group specialist activities by subject with examples and global search. Cover every starter including future plugins. See tests/code.test.js and tests/gallery_browser.py.
+- [x] Add a bounded Python integer exercise with editable tests, draft recovery and ungraded experimentation. See docs/python.md for scope and tests/code_browser.py for the offline walkthrough.
+- [x] Check reference solutions, equivalent submissions, unsupported syntax, infinite loops and execution limits. All 82 unit tests and the browser suite passed.
+- [ ] Test the new coding lab with novice programmers and physical phone keyboards. Keep PL27 and 4.1 separate from closed interpreters.

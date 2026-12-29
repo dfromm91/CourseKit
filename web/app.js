@@ -225,7 +225,7 @@ function lesson(c,l,index,preview=false,daily=false){
  if(l.graph)graphLab($('.lab'),l.graph)
  else if(a.type==='math.scale')arrayLab($('.lab'))
  if(debugging)$('#debug-task').onchange=e=>{lesson(c,l,Number(e.target.value),true);$('#debug-task').focus()}
- const read=views.get(registry.get(a.type).view)(a,$('#controls'),isMathCourse(c)?mathText:esc)
+ const read=views.get(registry.get(a.type).view)(a,$('#controls'),isMathCourse(c)?mathText:esc,{draftKey:preview?null:[c.id,c.version,l.id,t.id].join('/')})
  const note=$('.feedback')
  $('#exercise').onsubmit=e=>{
   e.preventDefault()

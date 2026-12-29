@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-alpha.11",
+  "release": "0.1.0-alpha.12",
   "plugins": {
     "author.course": {
       "version": 1,
@@ -8,6 +8,10 @@
     "classify.groups": {
       "version": 1,
       "sha256": "b12bfe87e6c0b235de5ef7b3c9a6a4bd10d832b43383b29c7b9472acf9e1b411"
+    },
+    "code.python": {
+      "version": 1,
+      "sha256": "ddd71f44918ecaa12b40b3297efa20ed9d4c835ec624e53f2a58a8573bfb6602"
     },
     "data.aggregate": {
       "version": 1,
@@ -178,10 +182,11 @@
       "sha256": "cd61ce11dddc8417486cc0cc2287ccfcd2870c234e34af8f9c3ec5d53e06df7a"
     },
     "toolbox": {
-      "version": 3,
+      "version": 4,
       "lock": {
         "choice": 1,
         "classify.groups": 1,
+        "code.python": 1,
         "data.aggregate": 1,
         "data.table": 1,
         "graph.route": 1,
@@ -198,8 +203,8 @@
         "widget:math.plane": 1,
         "widget:math.rows": 1
       },
-      "sha256": "14ae1bab0a9ea29b8f4c4e425f614dc78bbf13d7af1c9920611f5bb6da17a51a"
+      "sha256": "89b85a6d1f94a0507a2eeb3aa14dbb3a7f29f46bb136b3f05ff71d8bf2094831"
     }
   },
-  "player": "fa86950b2b916f3bfd069f9e90be1f729a83da2c71ef844c79f9d27298f44203"
+  "player": "66a91217f00b26274bb9f0f56ba297b285cedc21cdd6738247a1da5440b01d5f"
 }

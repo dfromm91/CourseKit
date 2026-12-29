@@ -1,0 +1,68 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.12",
+  "capability": {
+    "id": "code.python",
+    "version": 1,
+    "summary": "Write and test a Python function using an offline integer subset.",
+    "fields": [
+      "starter",
+      "answer",
+      "cases"
+    ],
+    "tags": [
+      "programming",
+      "python",
+      "code",
+      "sandbox",
+      "loops"
+    ],
+    "usage": "starter and answer are one def name(n): function each with the same name, one integer parameter and an indented body. Starter must parse and fail a test. answer must return expected integers for 2–10 distinct [input,expected] pairs in cases. Only integers ±1 billion, assignment, += -= *=, + - * // %, comparisons, if/else, for i in range(n), while, pass, print(number), return. No imports, lists, strings, calls or floats. 60 lines, 2400 characters, 10000 steps per case.",
+    "example": {
+      "id": "practice",
+      "type": "code.python",
+      "q": "Return twice the input. Try a negative number too.",
+      "starter": "def double(n):\n    return n",
+      "answer": "def double(n):\n    return n * 2",
+      "cases": [
+        [
+          3,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -4,
+          -8
+        ]
+      ],
+      "why": "Adding n to itself gives twice n, including when n is negative."
+    },
+    "conformance": {
+      "accept": [
+        "def double(n):\n    return n * 2",
+        "def double(x):\n    return x + x"
+      ],
+      "reject": [
+        "def double(n):\n    pass",
+        "def double(n):\n    return n + 3",
+        "import math"
+      ],
+      "invalid": {
+        "cases": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      }
+    }
+  }
+}

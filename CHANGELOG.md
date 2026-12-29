@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.12
+
+- Group specialist exercises by subject and keep basic formats in the quick menu.
+- Add a Python integer lab, visual test-case authoring and a staircase challenge in Toolbox.
+- Keep practice runs separate from graded attempts and save local learner code per exercise.
+
 ## 0.1.0-alpha.11
 
 - Search and duplicate exercises, undo edits, choose prerequisites and resize matrix grids.
