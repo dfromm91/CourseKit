@@ -1,18 +1,19 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.13",
+  "release": "0.1.0-alpha.14",
   "courses": [
     {
       "id": "academy",
-      "version": 4,
+      "version": 5,
       "title": "CourseKit Academy",
       "category": "Authoring",
       "level": "Beginner",
       "description": "Build your first lesson, test a Python exercise and share a playable course. Then see how the editor, plugins and player work together.",
-      "minutes": 195,
-      "lessonCount": 36,
+      "minutes": 205,
+      "lessonCount": 37,
       "capabilities": {
+        "arm.words": 1,
         "author.course": 1,
         "choice": 1,
         "cloze": 1,
@@ -25,8 +26,11 @@
         "number": 1,
         "order": 1,
         "scale.place": 1,
+        "scenario.path": 1,
+        "sequence.build": 1,
         "sets.intersection": 1,
         "text": 1,
+        "text.select": 1,
         "widget:math.plane": 1,
         "widget:math.rows": 1
       },
@@ -38,6 +42,7 @@
         "matrix-lab",
         "row-lab",
         "python",
+        "repair-lab",
         "path",
         "customize",
         "daily",

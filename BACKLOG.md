@@ -2,6 +2,24 @@
 
 Checked items must have evidence in this repository. Open items include partially implemented work. Dependencies after each epic are starting points. Each line describes the acceptance check.
 
+## Next work in priority order
+
+Use this queue to choose the next task. The linked story IDs below carry the full checks. Independent tasks can proceed while waiting for reviewers or measurement access.
+
+| Rank | Outcome | Start with | Evidence needed to close |
+| --- | --- | --- | --- |
+| 1 | People can author and complete the new interactions without assistance | P07, G12, L06, 4.2, PL19 and W06. Use the [review plan](docs/usability-alpha11.md) and [repair lesson](https://coursekit.onrender.com/#course/academy/repair-lab). | Observe a first-time author creating a second valid answer and a returning learner debugging a failed case. Verify focus, announcements, keyboard-only play and 44 px targets on physical phones and across browser engines. Record devices, barriers and retests. |
+| 2 | Establish whether reuse saves model tokens at matched quality | 5.1, K02–K05, K07–K10. Freeze two subject fixtures, a model version and hidden grading keys using [K01](benchmarks/README.md). | Compare standalone, explicit tasks, generators and pinned modules over at least five fresh runs per condition per subject. Count instructions, repairs and one revision. Keep logs private. Report failures, reviewer scores and usage per accepted objective. Leave K06 syntax comparisons until a baseline exists. |
+| 3 | Play one authorized clip offline from two different exercises | PL01 → PL02 → PL03 → PL04. Review packaging and cancellation before enabling playback. | One local asset survives export and reimport, works with choice and text, has a transcript, starts only on request and stops on navigation. Reject malformed and oversized assets. Defer recording and speech until this works. |
+| 4 | Make harder register exercises possible while preserving old courses | ARM02 after ARM01. First check which ArmQuest problems need instructions outside the current subset. | Compare new instruction results with independent expected states and verify that version 1 files and grades still work. Keep hosted execution out of scope. |
+
+## Alpha 14 • Guided practice and decision-making
+
+- [x] ARM01 Share the code editor across Python and ARM, run custom inputs, show traces per case, report line errors, recover drafts and keep practice runs separate from grading. See [code tests](tests/code.test.js) and [offline ARM walkthrough](tests/arm_browser.py).
+- [x] Close PL07, PL09, PL10 and PL37 below. Register three reusable types, expose them in the editor and AI catalog, and compose the fourth experience in Academy. See the [interaction guide](docs/interactions.md) and [executable examples](tests/interactions.test.js).
+- [x] Retain the original Academy tasks, add five activities and verify completion, export and reimport of the learner project. See [build tests](tests/build.test.js) and [Chromium walkthrough](tests/academy_browser.py). Narrow and wide Chromium checks cover the new editor workflows. Human reviews remain open.
+- [ ] ARM02 Define a separately versioned, bounded extension for a demonstrated teaching gap such as shifts or bitwise operations. Specify operands and wrap rules, add independent edge-case and invalid-input vectors, show each write in the trace and round-trip both versions. Preserve the old format and avoid a native execution dependency.
+
 ## Alpha 13 • Academy and the public library
 
 - [x] Publish only Academy, Discrete Mathematics and Linear Algebra. Check the index, packages and removal of unlisted outputs after an explicit local build (tests/site.test.js).
@@ -170,7 +188,7 @@ S1 competency types • S2 shared knowledge registry • S3 evidence graph • S
 
 ## Post-Alpha 6 · Plugin and media ecosystem
 
-Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execution), G12/L06 (accessibility) and K01–K10 (efficiency research). See [plugin roadmap](docs/plugin-roadmap.md) for the reconciled Alpha 6 inventory, interfaces, architectural decision gates, dependency slices and common definition of done. Alpha 7 ships PL08 and PL16. Advertise only tools in the generated catalog. Priorities are P0 = next vertical slices, P1 = broader domains/advanced input, P2 = pedagogy and later ecosystem; not dates or commitments. Dependencies refer to PL or existing backlog IDs. Every story carries acceptance criteria. Cross-browser and independent accessibility review remain open under PL19.
+Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execution), G12/L06 (accessibility) and K01–K10 (efficiency research). See [plugin roadmap](docs/plugin-roadmap.md) for the Alpha 14 inventory, dependencies and shared verification requirements. PL07–PL10, PL16 and PL37 have shipped. Advertise only tools in the generated catalog. P0 covers shared foundations, P1 broader domains and advanced input, and P2 pedagogy and later extensions. Dependencies refer to PL or existing backlog IDs. Every story carries acceptance criteria. Cross-browser and independent accessibility review remain open under PL19.
 
 ### P0 · Shared foundation and multimedia
 
@@ -180,10 +198,10 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [ ] PL04 Shared audio playback (audio.play; PL02–PL03). **Accept:** lesson or task references one authorized local audio asset by ID; user can play/pause/replay, supported types documented; malformed or unavailable assets safely fail; audio stops on exit; same component usable with ordinary choice and text grading.
 - [ ] PL05 Optional on-device speech (audio.speech; PL03–PL04). **Accept:** declarative text/language/rate with bounded parameters and explicit user gesture; choose verified local voices where available; no implicit network/provider requirement, graceful offline/no-voice fallback to readable text; cancellation and pronunciation-quality limitations documented.
 - [ ] PL06 Bounded procedural audio stimuli (audio.synthesize; PL03–PL04). **Accept:** deterministic educational tone/noise/silence descriptors with safe frequency, duration, volume and event limits; no sample/code downloads; waveform or event fixtures reproducible, no autoplay and cleanup; original basic demonstrations of frequency/interval concepts.
-- [ ] PL07 text.select · select contextual lines, sentences or spans (D04, T01; no media dependency). **Accept:** unique stable IDs, keyboard selection, escaped source, configurable acceptable selections, meaningful incorrect/missing/extra feedback and tests for duplicate labels. Demonstrate bug/log reading and source reasoning.
+- [x] PL07 text.select · select contextual lines or sentences (D04, T01; no media dependency). **Accept:** unique stable IDs, keyboard selection, escaped source, configurable acceptable selections, meaningful incorrect/missing/extra feedback and tests for duplicate labels. Demonstrate bug/log reading and source reasoning. · Lines and sentences use stable IDs. See tests/parts.test.js, tests/parts_browser.py and Academy’s repair lab.
 - [x] PL08 scale.place · place value on number line or discrete scale (D04, T03). **Accept:** bounded domain/ticks/step/units/interval/tolerance and reachable witness; numeric/keyboard input equivalent to pointer; inclusive/exclusive boundary and malformed/out-of-range tests. Demonstrate estimate and chronology. · Alpha 7 implementation verified in plugins/scale.place.js, tests/math.test.js and Toolbox → Find a position on a scale.
-- [ ] PL09 sequence.build · construct from tiles with distractors (D04, T04). **Accept:** finite stable tile IDs, repeated labels, multiple accepted sequences, add/reorder/remove/reset via keyboard/touch; reject omitted, extra or overused tiles; demonstrate language and command syntax without executing commands.
-- [ ] PL10 scenario.path · bounded branching decisions (D04, T04–T05, PL01 lifecycle review). **Accept:** data-only graph with stable decisions, feedback and multiple terminal outcomes; validate edges/reachability, reject cycles in v1; replay submitted path independently, no claimed client score, restart/preview semantics; troubleshooting and nontechnical scenarios.
+- [x] PL09 sequence.build · construct from tiles with distractors (D04, T04). **Accept:** finite stable tile IDs, repeated labels, multiple accepted sequences, add/reorder/remove/reset via keyboard/touch; reject omitted, extra or overused tiles; demonstrate language and command syntax without executing commands. · See tests/parts.test.js, tests/parts_browser.py and catalog/specs/sequence.build.json.
+- [x] PL10 scenario.path · bounded branching decisions (D04, T04–T05, synchronous lifecycle review). **Accept:** data-only graph with stable decisions, feedback and multiple terminal outcomes; validate edges/reachability, reject cycles in v1; replay submitted path independently, no claimed client score, restart/preview semantics; troubleshooting and nontechnical scenarios. · See docs/interactions.md for the synchronous lifecycle, tests/scenario.test.js and tests/scenario_browser.py. PL01 remains open for asynchronous media.
 - [ ] PL11 Listening identification recipe (audio.identify; PL04, optionally PL05–PL06). **Accept:** shared media plus existing choice/multi controls can identify a spoken word or original sound; correct/incorrect and unavailable audio tested; introduce a separate registered type only if reusable grading cannot meet the objective.
 - [ ] PL12 Listening transcription recipe (audio.transcribe; PL04). **Accept:** shared replay plus text/cloze answers with explicit normalization/aliases and punctuation policy; accessible accommodation distinct from answer leakage; no speech recognition or cloud API required; manual corrected and incorrect examples.
 - [ ] PL13 Listening comparison recipe (audio.compare; PL04, optionally PL06). **Accept:** two or more labeled authorized audio stimuli, replay controls, ordinary or justified new comparison grader, no accidental answer disclosure; correct, wrong, missing media and offline cases.
@@ -216,7 +234,7 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 ### P2 · Pedagogical extensions (not all need new activity IDs)
 
 - [ ] PL36 example.fade · staged worked-example removal (PL17, G05). **Accept:** declarative steps and staged omitted fields with answer/feedback validated; author controls progression and can use existing tasks; preserve accessible complete explanation after attempt; no hidden state leakage into grading.
-- [ ] PL37 error.detect · find and repair deliberately incorrect material (PL07, data.contract). **Accept:** compose localization and correction activities; error locations mapped to feedback, plausible alternatives and no-error controls, prevent intentional mistakes being presented as source facts; add a new ID only for an unmet interaction.
+- [x] PL37 Guided repair · find and repair deliberately incorrect material (PL07, PL09, arm.words). **Accept:** compose localization and correction activities; error locations mapped to feedback, plausible alternatives and no-error controls, prevent intentional mistakes being presented as source facts; add a new ID only for an unmet interaction. · Academy’s repair-lab composes text.select, sequence.build and arm.words. The final control has no bug. See tests/academy_browser.py.
 - [ ] PL38 confidence.rate · confidence separate from correctness (G07, G11). **Accept:** optional self-report with clear scale, local persistence/version migration, calibration report without rewarding confidence or changing correctness; no collection/telemetry by default.
 - [ ] PL39 rubric.self · guided open-ended assessment (G03, G05, PL38 optional). **Accept:** reusable criteria and model-answer reveal, self-check distinguished from automatically graded mastery; allow multiple valid solutions, no fake subjective AI grading; accessible and exportable without private response disclosure.
 - [ ] PL40 hint.progressive · layered guidance (G05, PL36). **Accept:** bounded hint levels, author chooses when to reveal, learner can retry; hint usage recorded separately only with versioned semantics and no surprise XP penalties, feedback remains useful.
@@ -261,11 +279,11 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [ ] 3.3 Export supported flashcards to CSV with escaped prompts, answers and explanations.
 
 ### Extensions and devices
-- [ ] 4.1 Specify isolated third-party validators with restricted storage and networking, message validation and resource limits before enabling code imports.
+- [ ] 4.1 Specify isolated third-party validators with restricted storage and networking, message validation and resource limits before enabling code imports. Coordinate the threat model with PL27 and S11. Closed teaching interpreters do not satisfy this story.
 - [ ] 4.2 Finish touch and virtual keyboard testing on phones. Chromium smoke coverage at 360 px is in tests/editor_browser.py. Verify every control at 44 px.
 
 ### Generation efficiency and quality
-- [ ] 5.1 Compare measured model usage with from-scratch generation at matched quality.
+- [ ] 5.1 Compare measured model usage with from-scratch generation at matched quality. Use the K01–K10 plan above. File-size measurements alone cannot close this story.
 - [ ] 5.2 Recommend reusable modules from prerequisites and goals.
 - [ ] 5.3 Expose seeded exercise templates in the editor.
 - [ ] 5.4 Track coverage by source section and competency.
@@ -277,7 +295,7 @@ Expands deferred S5 (extensions), H04–H05 (assets), S6 (pedagogy), S11 (execut
 - [x] Start from a blank course on a dedicated page. Configure a cover, theme and optional sequential progression. Build, reorder and preview lessons without an import.
 - [x] Use the installed activity catalog and labs, save a browser draft and export a validated course. See tests/builder.test.js.
 - [x] Exercise the offline flow at 360 and 1280 px, including reload, preview grading, JSON export and a separate edition after changing a key. See tests/builder_browser.py.
-- [ ] Support resizing remaining nested plugin structures beyond matrix activities and row reduction.
+- [ ] Support resizing remaining nested structures such as graph edges and table rows. Matrices, case lists, lines, tiles, scene lists and choices already have dedicated controls.
 
 ## Alpha 11 · Editor and study review
 

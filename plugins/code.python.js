@@ -1,4 +1,4 @@
-export default function pythonLab({guard,whole,isText}){
+export default function pythonLab({guard,whole,isText,codeLab}){
  // Closed integer interpreter. No host evaluation, modules or property access.
  const bounded=n=>whole(n,-1000000000,1000000000)
  const reserved=new Set('def if else elif for in range return print pass while import from True False None and or not is lambda yield break continue try except finally async await raise class global nonlocal with as del assert'.split(' '))
@@ -167,81 +167,17 @@ export default function pythonLab({guard,whole,isText}){
   },
   grade,
   render(a,box,format,context={}){
-   const draft=context.draftKey&&'ck.code.1.'+context.draftKey
-   box.innerHTML=`<div class="code-lab">
-    <div class="code-head"><strong>Python · Integer subset</strong><button type="button" data-reset>Reset</button></div>
-    <div class="code-area"><pre aria-hidden="true"></pre><textarea aria-label="Your Python code" aria-describedby="code-help" wrap="off" rows="7" maxlength="2400" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
-    <div class="row"><small data-save></small><button type="button" data-indent>Indent</button></div>
-    <details id="code-help"><summary>Supported Python syntax</summary>
-     <p>Write one function with one integer input. Indent with spaces. Use variables, + − * // %, comparisons, if and else, for i in range(n), while, print(n) and return. Comparisons produce 1 or 0. No imports, strings, lists or other functions.</p>
-     <p>Limits per run · 10,000 steps, 40 printed numbers, integers within ±1 billion. Use Run to experiment. Check answer submits for grading.</p></details>
-    <div class="code-run"><label>Input<input type="text" inputmode="text" maxlength="12" value="${a.cases[0][0]}"></label>
-     <button type="button" data-run>▶ Run</button><button type="button" data-test>Run tests</button></div>
-    <div class="code-console" role="status" aria-live="polite"></div>
-    <small>Practice runs do not affect your score.</small>
-   </div>`
-   const get=q=>box.querySelector(q)
-   const editor=get('textarea'),gutter=get('pre'),consoleBox=get('.code-console'),status=get('[data-save]')
-   editor.value=a.starter
-   status.textContent=draft?'Saved on this device':'Preview only'
-   if(draft)try{editor.value=localStorage.getItem(draft)??a.starter}catch{status.textContent='Storage unavailable'}
-   function refresh(){
-    gutter.textContent=editor.value.split('\n').map((_,i)=>i+1).join('\n')
-    gutter.scrollTop=editor.scrollTop
-    consoleBox.replaceChildren()
-    for(const [n,y] of a.cases){
-     const row=document.createElement('div')
-     row.textContent='Input '+n+' → expected '+y
-     consoleBox.append(row)
-    }
-   }
-   editor.oninput=()=>{
-    refresh()
-    if(draft)try{
-     localStorage.setItem(draft,editor.value)
-     status.textContent='Saved on this device'
-    }catch{status.textContent='Could not save locally'}
-   }
-   editor.onscroll=()=>{gutter.scrollTop=editor.scrollTop}
-   const insert=s=>{
-    editor.setRangeText(s,editor.selectionStart,editor.selectionEnd,'end')
-    editor.focus();editor.oninput()
-   }
-   get('[data-indent]').onclick=()=>insert('    ')
-   editor.onkeydown=e=>{
-    if(e.key!=='Enter'||e.isComposing)return
-    e.preventDefault()
-    if(e.ctrlKey||e.metaKey){get('[data-run]').click();return}
-    const before=editor.value.slice(0,editor.selectionStart).split('\n').at(-1)
-    insert('\n'+before.match(/^ */)[0]+(before.trimEnd().endsWith(':')?'    ':''))
-   }
-   get('[data-reset]').onclick=()=>{
-    if(editor.value!==a.starter&&!confirm('Replace your code with the starter?'))return
-    editor.value=a.starter;editor.oninput();editor.focus()
-   }
-   get('[data-run]').onclick=()=>{
-    try{
-     const raw=get('input').value.trim()
-     guard(/^-?\d+$/.test(raw)&&bounded(Number(raw)),'Use a whole number within ±1 billion.')
-     const {result,log}=run(parse(editor.value),Number(raw))
-     consoleBox.textContent=[...log,'Returned '+result].join('\n')
-    }catch(e){consoleBox.textContent=e.message}
-   }
-   get('[data-test]').onclick=()=>{
-    try{
-     const rows=evaluate(a,editor.value)
-     consoleBox.textContent=rows.filter(r=>r.ok).length+' / '+rows.length+' passed'
-     for(const r of rows){
-      const el=document.createElement('div')
-      el.className=r.ok?'passed':'failed'
-      el.textContent=(r.ok?'✓ ':'✕ ')+r.detail
-      consoleBox.append(el)
-     }
-    }catch(e){consoleBox.textContent=e.message}
-   }
-   get('input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();get('[data-run]').click()}}
-   refresh()
-   return ()=>{get('[data-test]').click();return editor.value}
+   return codeLab(a,box,context,{
+    name:'Python',title:'Python · Integer subset',limit:2400,starter:a.starter,indent:true,
+    help:`<p>Write one function with one integer input. Indent with spaces. Use variables, + − * // %, comparisons, if and else, for i in range(n), while, print(n) and return. Comparisons produce 1 or 0. No imports, strings, lists or other functions.</p>
+     <p>Limits per run · 10,000 steps, 40 printed numbers, integers within ±1 billion. Use Run to experiment. Check answer submits for grading.</p>`,
+    run(source,value,output){
+     guard(/^-?\d+$/.test(value)&&bounded(Number(value)),'Use a whole number within ±1 billion.')
+     const {result,log}=run(parse(source),Number(value))
+     output.textContent=[...log,'Returned '+result].join('\n')
+    },
+    tests:source=>evaluate(a,source)
+   })
   },
   example:{
    task:{q:'Return twice the input. Try a negative number too.',starter:'def double(n):\n    return n',answer,cases:[[3,6],[0,0],[-4,-8]],why:'Adding n to itself gives twice n, including when n is negative.'},

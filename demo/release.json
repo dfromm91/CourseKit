@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-alpha.13",
+  "release": "0.1.0-alpha.14",
   "plugins": {
     "author.course": {
       "version": 1,
@@ -11,7 +11,7 @@
     },
     "code.python": {
       "version": 1,
-      "sha256": "ddd71f44918ecaa12b40b3297efa20ed9d4c835ec624e53f2a58a8573bfb6602"
+      "sha256": "9037c647e910c398821dcfcb295a2d80bab4f998dc9f11d2ed43ff0045ef5dea"
     },
     "data.aggregate": {
       "version": 1,
@@ -77,6 +77,14 @@
       "version": 1,
       "sha256": "39408dcd6d0434ba938bc1b9f50086df8d5728026ea04b8f8da789af7d73933f"
     },
+    "scenario.path": {
+      "version": 1,
+      "sha256": "f95d9f52db5450e2801a6e6543e7fd8ecd0b571b446ea730185e97206cc4572c"
+    },
+    "sequence.build": {
+      "version": 1,
+      "sha256": "a4ba047ff89a95b3bfd994da3614dc500099067f8c5526ea015e0a95ae190ba2"
+    },
     "sequence.dependencies": {
       "version": 1,
       "sha256": "a27b0257ba8c3f43a5eb896dad91707c9f950c7647970cb7b9b2060243fc9ceb"
@@ -84,6 +92,10 @@
     "sets.intersection": {
       "version": 1,
       "sha256": "76bfe85aaf4988a2c9e9c3001371335d8f0eefca39c19e392138f6bb3faea27f"
+    },
+    "text.select": {
+      "version": 1,
+      "sha256": "a51ddc23e01e03a1904fed5b103adfcaefb13d48bfbf216acef08ec4c2247942"
     }
   },
   "widgets": {
@@ -104,8 +116,9 @@
   },
   "courses": {
     "academy": {
-      "version": 4,
+      "version": 5,
       "lock": {
+        "arm.words": 1,
         "author.course": 1,
         "choice": 1,
         "cloze": 1,
@@ -118,12 +131,15 @@
         "number": 1,
         "order": 1,
         "scale.place": 1,
+        "scenario.path": 1,
+        "sequence.build": 1,
         "sets.intersection": 1,
         "text": 1,
+        "text.select": 1,
         "widget:math.plane": 1,
         "widget:math.rows": 1
       },
-      "sha256": "419b1e3099006ff915be4b2c26056b7a4bb98b25da9094b5c61b36d9080442e1"
+      "sha256": "f740c06922ce5ef93fbd0f98774ce01d273556d91b40bbd4bc3f00426502b8f1"
     },
     "discrete": {
       "version": 3,
@@ -167,5 +183,5 @@
       "sha256": "cd61ce11dddc8417486cc0cc2287ccfcd2870c234e34af8f9c3ec5d53e06df7a"
     }
   },
-  "player": "523c80a0021b33ec72608be79e83c8fa0ddbf6c0936a917b3866bcb2a14dd0af"
+  "player": "9c3eb4e2f2bb9c18b09e5e74c01cbde1e6ca30634116f6baba017b444426c7f4"
 }

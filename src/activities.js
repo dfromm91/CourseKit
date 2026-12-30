@@ -101,13 +101,14 @@ register('plan.basket',{
 })
 // A small teaching model. No eval, assembler, memory or external calls.
 export function machine(code, initial=0) {
-  guard(isText(code),'enter instructions')
+  guard(isText(code),'Enter one to ten instructions, up to 5,000 characters.')
+  guard(whole(initial,0,4294967295),'Start with an unsigned 32-bit integer.')
   const lines=code.trim().toLowerCase().split('\n')
   guard(lines.length<=10,'ten lines maximum')
   const r=[initial,0,0,0], trace=[]
-  for (const line of lines) {
+  for (const [i,line] of lines.entries()) {
     const m=/^\s*(mov|add|sub)\s+w([0-3])\s*,\s*(?:w([0-3])\s*,\s*)?(?:#(\d{1,3})|w([0-3]))\s*$/.exec(line)
-    guard(m && (m[1]==='mov')===(m[3]===undefined),'Use mov wD, #N or add/sub wD, wS, wT (or #N).')
+    guard(m && (m[1]==='mov')===(m[3]===undefined),'Line '+(i+1)+': use mov wD, #N or mov wD, wS, or use add/sub with three operands. Registers w0–w3 only.')
     const n=m[4]===undefined?r[m[5]]:Number(m[4])
     r[m[2]]=(m[1]==='mov'?n:r[m[3]]+(m[1]==='add'?n:-n))>>>0
     trace.push([...r])
@@ -118,8 +119,11 @@ register('arm.words',{
   view:'code',fields:['cases','answer'],
   validate(a) {
     guard(Array.isArray(a.cases)&&whole(a.cases.length,2,10)&&a.cases.every(row=>
-      Array.isArray(row)&&row.length===2&&row.every(n=>whole(n,0,4294967295)))&&
-      assess(a,a.answer).correct,'reference program failed')
+      Array.isArray(row)&&row.length===2&&row.every(n=>whole(n,0,4294967295))),'Use 2–10 input and expected pairs from 0 to 4294967295.')
+    for(const [input,expected] of a.cases){
+      const actual=machine(a.answer,input).at(-1)[0]
+      guard(actual===expected,'Reference program returned '+actual+' for '+input+', expected '+expected+'.')
+    }
   },
   grade:(a,v)=>a.cases.every(([x,y])=>machine(v,x).at(-1)[0]===y)
 })

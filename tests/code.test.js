@@ -37,3 +37,15 @@ test('each exercise has a category, third party starters remain discoverable and
  assert.ok(recommends('Python for beginners'))
  assert.ok(!recommends('Learn JavaScript'))
 })
+import {machine} from '../src/activities.js'
+test('ARM lab diagnoses the failed case and preserves unsigned v1 programs',()=>{
+ const arm=registry.get('arm.words')
+ const task={type:'arm.words',cases:[[0,4294967295],[1,0]],answer:'sub w0, w0, #1'}
+ arm.validate(task)
+ assert.equal(assess(task,'mov w3, #1\nsub w0, w0, w3').correct,true)
+ assert.throws(()=>arm.validate({...task,answer:'mov w0, #0'}),/returned 0 for 0, expected 4294967295/)
+ assert.throws(()=>machine('mov w1, #7\nadd w4, w0, w1'),/Line 2/)
+ assert.throws(()=>machine('mov w0, #7',4294967296),/unsigned/)
+ assert.throws(()=>machine('mov w2, #7\n'.repeat(11)),/ten lines/)
+ assert.deepEqual(machine('add w0, w0, #1',4294967295),[[0,0,0,0]])
+})

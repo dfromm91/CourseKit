@@ -1,6 +1,8 @@
-# Alpha 0.1.0-alpha.13
+# Alpha 0.1.0-alpha.14
 
-[CourseKit Academy](academy.md) now opens with an 11-lesson workshop. The full course has 36 lessons and 76 activities. The offline browser walkthrough covers the two labs, Python, the downloadable project and reimport. The original developer lessons retain their IDs.
+[CourseKit Academy](academy.md) now opens with a 12-lesson workshop. The full course has 37 lessons and 81 activities. The offline browser walkthrough covers the two labs, Python, the downloadable project and reimport. The original developer lessons retain their IDs.
+
+The [new practice formats](interactions.md) cover evidence selection, construction with decoys and branching decisions. The ARM lab shows the state of four registers after each step. Existing version 1 exercises use the updated controls. The Academy edition adds five activities and retains all 76 earlier tasks.
 
 The [offline Python exercise](python.md) uses a bounded integer interpreter. The visual editor groups specialist activities by subject. Browser tests covered cancellation, adding a test, reload, loop limits and progress at 360 and 1280 pixels.
 
@@ -8,13 +10,13 @@ The [offline Python exercise](python.md) uses a bounded integer interpreter. The
 
 Daily review schedules individual exercises. Personal notes stay in local storage and travel in version 2 progress backups. Earlier progress files still load. Scratch work is scoped to a tab and lesson. No notes or scratch data are included in shared course packages.
 
-The public library contains three courses with 135 lessons and four reusable modules. Ten built-ins and twenty-one [activity plugins](../plugins/enabled.json) provide 31 graded activity types. Two [lesson widgets](widgets.md) let authors add ungraded exploration. The [standalone player](../demo/CourseKit.html) contains the same catalog and reading font as the site.
+The public library contains three courses with 136 lessons and four reusable modules. Ten built-ins and twenty-four [activity plugins](../plugins/enabled.json) provide 34 graded activity types. Two [lesson widgets](widgets.md) let authors add ungraded exploration. The [standalone player](../demo/CourseKit.html) contains the same catalog and reading font as the site.
 
 [Linear Algebra](https://coursekit.onrender.com/#course/linear-algebra) adds 37 lessons. Personal copies support scoped lesson edits with preview and separate progress. Static builds isolate public courses from earlier local drafts. See the [release notes](../CHANGELOG.md).
 
 The [public selection](../tools/published.js) includes Academy, Discrete Mathematics and Linear Algebra. ArmQuest, Plant Powered and Toolbox can still be built by explicit file path. Personal imports remain in the learner’s library. Studio can search all installed tools, include a compact directory or provide all examples without browsing. Imported course updates require confirmation and preservation of existing tasks. Debug mode is tab scoped and gives no credit.
 
-Verification used Node 24 with 82 passing tests, plugin conformance, clean builds, catalog checks and an offline Chromium walkthrough. [Review findings and the repeatable test plan](usability-alpha11.md) distinguish browser checks from independent user research. Physical phone keyboards, screen readers, learning outcomes and token savings still need evaluation.
+Verification used Node 24 with 92 passing tests, plugin conformance, clean builds, catalog checks and an offline Chromium walkthrough of every Academy activity. The ARM lab, selection, tiles and scenario journeys ran at 360 and 1280 CSS pixels in Chromium. The [guide examples](../tests/interactions.test.js) also compile, round-trip and grade both correct and incorrect submissions. [Review findings and the repeatable test plan](usability-alpha11.md) distinguish browser checks from independent user research. Physical phone keyboards, screen readers, learning outcomes and token savings still need evaluation.
 
 [Backlog](../BACKLOG.md) · [Plugin roadmap](plugin-roadmap.md) · [Prior simulated author audit](usability-audit-alpha6.md)
 

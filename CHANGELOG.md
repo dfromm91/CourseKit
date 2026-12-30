@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.14
+
+- Add selectable passages, tile construction with decoys and branching scenarios to the player, visual editor and generated AI catalog. [Try the examples](docs/interactions.md).
+- Run ARM exercises locally with custom inputs, line diagnostics, saved drafts and register traces. Keep version 1 course files compatible. Share the editor with the Python integer lab.
+- Add a guided repair and an interactive prerequisite decision to Academy. Preserve the original 76 tasks. The public selection still has three courses.
+- Test the author guide, replay complete and invalid paths, check alternate keys and run all 81 Academy activities in offline Chromium.
+
 ## 0.1.0-alpha.13
 
 - Open CourseKit Academy with a hands-on authoring workshop. The updated course includes 36 lessons, 76 activities and a tested mini-course export.

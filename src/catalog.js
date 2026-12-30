@@ -58,6 +58,9 @@ const topics={
  education:/\b(coursekit|teaching|course author|education)\b/i
 }
 const cues={
+ 'scenario.path':/\b(scenarios?|branching|decisions?|troubleshooting|customer service|role play)\b/i,
+ 'text.select':/\b(logs?|debugging|evidence|source analysis|fact|opinion|reading comprehension|bug)\b/i,
+ 'sequence.build':/\b(tiles?|decoys?|syntax|sentences?|grammar|command line|word order)\b/i,
  'code.python':/\b(python|coding|programming|loops?|functions?)\b/i,
  'scale.place':/\b(number line|estimat(?:e|es|ion)|chronology|timeline|temperature)\b/i,
  'math.matrix':/\b(linear algebra|matrices|matrix|vectors?|determinants?|eigen\w*|linear systems?|row reduction|rref)\b/i,
@@ -73,7 +76,7 @@ const cues={
  'graph.route':/\b(shortest|routes?|logistics|graph)\b/i,
  'graph.select':/\b(graph|trees?|connectivity)\b/i,
  'plan.constraints':/\b(budget|grocery|resources?|logistics|planning)\b/i,
- 'arm.words':/\b(arm|assembly|registers?)\b/i,
+ 'arm.words':/\b(arm|arm64|aarch64|assembly|registers?)\b/i,
  'author.course':/\b(coursekit|course author)\b/i,
  'data.contract':/\b(json|api|contracts?|schema)\b/i,
  'logic.table':/\b(logic|boolean|truth table)\b/i,
@@ -131,11 +134,12 @@ export function capabilityInstructions(options={}){
 // A trusted plugin without a curated label remains available in Other.
 const exerciseSections=[
  ['Basics',{choice:'Multiple choice',multi:'Select all that apply',text:'Short answer',number:'Number',cloze:'Fill in the blank',order:'Put in order',match:'Match pairs'}],
+ ['Reading & writing',{'text.select':'Select lines','sequence.build':'Build from tiles'}],
  ['Programming',{'code.python':'Python sandbox · integers','arm.words':'ARM register lab','process.trace':'Trace a program','data.contract':'Repair JSON','author.course':'Build a mini-course'}],
  ['Math & measurement',{'math.operation':'Arithmetic','math.scale':'Multiplication','math.fraction':'Equivalent fractions','math.quantity':'Convert units','scale.place':'Number line','math.range':'Intervals'}],
  ['Algebra',{'math.polynomial':'Polynomials','math.matrix':'Matrix operations'}],
  ['Logic & graphs',{'logic.table':'Truth table','math.congruence':'Modular arithmetic','sets.intersection':'Set intersection','graph.route':'Find a route','graph.select':'Build a graph'}],
- ['Data & planning',{'data.table':'Fill a table','data.aggregate':'Summarize data','classify.groups':'Sort into groups','plan.basket':'Shopping basket','plan.constraints':'Plan with constraints','sequence.dependencies':'Order dependent steps'}]
+ ['Data & planning',{'scenario.path':'Branching scenario','data.table':'Fill a table','data.aggregate':'Summarize data','classify.groups':'Sort into groups','plan.basket':'Shopping basket','plan.constraints':'Plan with constraints','sequence.dependencies':'Order dependent steps'}]
 ]
 export function exerciseGroups(specs=capabilitySpecs()){
  const remaining=new Map(specs.filter(s=>s.example).map(s=>[s.id,s]))

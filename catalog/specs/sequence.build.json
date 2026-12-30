@@ -1,0 +1,96 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.14",
+  "capability": {
+    "id": "sequence.build",
+    "version": 1,
+    "summary": "Build an ordered answer from tiles and distractors.",
+    "fields": [
+      "tiles",
+      "answers"
+    ],
+    "tags": [
+      "language",
+      "grammar",
+      "syntax",
+      "sentences",
+      "ordering",
+      "commands",
+      "formula",
+      "decoys"
+    ],
+    "usage": "tiles: 2–16 [id,label] pairs in bank order, up to 100 characters each. Unique IDs match ^[a-z][a-z0-9-]{0,31}$. answers: 1–8 accepted sequences of 1 or more tile IDs. Each ID usable once. Identical labels interchangeable. Include decoys in the bank.",
+    "example": {
+      "id": "practice",
+      "type": "sequence.build",
+      "q": "Build the command that lists the files in notes, including hidden files. This is a syntax exercise.",
+      "tiles": [
+        [
+          "dir",
+          "notes"
+        ],
+        [
+          "all",
+          "-a"
+        ],
+        [
+          "show",
+          "ls"
+        ],
+        [
+          "size",
+          "-l"
+        ]
+      ],
+      "answers": [
+        [
+          "show",
+          "all",
+          "dir"
+        ]
+      ],
+      "why": "ls lists directory contents. The -a option includes hidden files and notes is the directory."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "show",
+          "all",
+          "dir"
+        ]
+      ],
+      "reject": [
+        null,
+        [],
+        [
+          "dir"
+        ],
+        [
+          "show",
+          "dir",
+          "all"
+        ],
+        [
+          "show",
+          "all",
+          "dir",
+          "size"
+        ],
+        [
+          "show",
+          "show",
+          "dir"
+        ]
+      ],
+      "invalid": {
+        "answers": [
+          [
+            "dir",
+            "dir"
+          ]
+        ]
+      }
+    }
+  }
+}

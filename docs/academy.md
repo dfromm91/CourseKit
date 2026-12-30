@@ -1,6 +1,6 @@
 # CourseKit Academy · field guide
 
-The [36-lesson course](https://coursekit.onrender.com/#course/academy) follows one packing question from a source passage to the learner’s saved review. You can inspect an interface by looking at the data the sender creates, the checks the receiver makes and what survives the handoff.
+The [37-lesson course](https://coursekit.onrender.com/#course/academy) follows one packing question from a source passage to the learner’s saved review. You can inspect an interface by looking at the data the sender creates, the checks the receiver makes and what survives the handoff.
 
 Choose **Read any lesson** from a course page to browse explanations. Locked lessons offer **Try without credit**. The preview runs the same grader without storing attempts, XP or review dates. Return to the learning path for tracked practice.
 
@@ -9,6 +9,8 @@ Choose **Read any lesson** from a course page to browse explanations. Locked les
 **Build a lesson.** Start with [the visual editor walkthrough](https://coursekit.onrender.com/#guide/academy/visual). Keep the [editor](https://coursekit.onrender.com/#editor) in another tab. Use the same two trays in the reading and the first question. Test an incorrect answer as well as a correct one. You can finish the workshop without AI. The optional prompt exercise covers source selection, review and targeted repair.
 
 **Try a lab.** Open [the Python exercise](https://coursekit.onrender.com/#course/academy/python) and run the starter with two trays. Try zero next. Which test distinguishes a correct counting rule from a lucky answer? Compare that with [placing a value](https://coursekit.onrender.com/#course/academy/place) and [exploring a matrix](https://coursekit.onrender.com/#guide/academy/matrix-lab). Decide which mistake each activity exposes.
+
+**Diagnose a mistake.** [Find and repair a faulty instruction](https://coursekit.onrender.com/#course/academy/repair-lab), then compare two inputs by opening their register traces. In [the path lesson](https://coursekit.onrender.com/#course/academy/path), try the third exercise twice, once with an unnecessary prerequisite and once without. [Build your own version](interactions.md) using lines, tiles, test cases and branching decisions.
 
 **Work on CourseKit.** Start at [the first developer lesson](https://coursekit.onrender.com/#guide/academy/identity) to trace each handoff. Finish by exporting and reimporting a mini-course that passes both a positive and a negative test.
 
@@ -76,6 +78,6 @@ Any trusted plugin may provide an artifact(task, response) hook that returns one
 
 ## Verification
 
-`npm test` exercises all 76 Academy activities through the built player with simulated DOM controls. It checks no-credit preview, progression, downloaded bytes, reimport and both grades in the new course. `npm run release:check` compares a clean rebuild to the tracked player.
+`npm test` exercises all 81 Academy activities through the built player with simulated DOM controls. It checks no-credit preview, progression, downloaded bytes, reimport and both grades in the new course. `npm run release:check` compares a clean rebuild to the tracked player.
 
 For an optional real browser check run `npm run build` and then `python3 tests/academy_browser.py` with Python Playwright and Chromium installed. The script operates on the generated local catalog, with networking disabled. It checks narrow and wide viewports, a reload, answers, download and reimport. It requires a browser binary in addition to the Python package.

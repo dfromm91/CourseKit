@@ -12,6 +12,8 @@ test('compare exercises by ID, escape markup and surface key changes',()=>{
  assert.match(html,/Added Lesson one · exercise c/)
  assert.match(html,/Answer key/)
  assert.doesNotMatch(html,/<script>/)
+ const branch=pass=>course([{id:'branch',scenes:[{id:'end',pass}]}])
+ assert.match(reviewChanges(branch(true),branch(false)),/Answer key · scenes/)
 })
 test('lint catches missing explanations and disguised duplicates',()=>{
  const a={type:'choice',options:['Earth',' earth ']}

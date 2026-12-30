@@ -278,11 +278,105 @@ function builderPage(id){
    <optgroup label="Browse by subject">${groups.slice(1).map(g=>`<option value=":${esc(g.name)}">${esc(g.name)}…</option>`).join('')}</optgroup>
   </select></label>`
  }
+ function partFields(t,i){
+  const tiles=t.type==='sequence.build',parts=tiles?t.tiles:t.lines,label=tiles?'Tile':'Line'
+  const target='#exercise-'+i
+  function removePart(j){
+   const id=parts[j][0]
+   if(t.answers.some(key=>key.includes(id))&&!confirm('Remove this '+label.toLowerCase()+' from all accepted answers? Check the remaining answers before saving.'))return
+   parts.splice(j,1)
+   t.answers=t.answers.map(key=>key.filter(v=>v!==id))
+   redraw(target)
+  }
+  return `<fieldset class="part-bank"><legend>${tiles?'Available tiles':'Source lines'}</legend>
+   <p>${tiles?'Put tiles in the order learners should see them. Leave decoys out of your answers.':'Use one sentence, code line or log entry per field. Learners will see line numbers.'}</p>
+   ${parts.map((pair,j)=>`<div class="part-row">${field(pair,1,label+' '+(j+1),label+' text')}
+    <div class="tools">${arrows(parts,pair,label.toLowerCase())}
+    ${parts.length>2?action('×',()=>removePart(j),'mini',`aria-label="Remove ${label.toLowerCase()} ${j+1}"`):''}</div></div>`).join('')}
+   ${parts.length<(tiles?16:24)?action('+ Add '+label.toLowerCase(),()=>{
+    parts.push([freshId(tiles?'tile':'line',parts.map(([id])=>({id}))),''])
+    redraw(target+' .part-row:last-of-type input')
+   },'outline-add'):''}
+   </fieldset>
+   <p>${tiles?'Build each valid answer below. Identical tiles can trade places.':'Mark the lines learners must select together. Use “No lines match” only for a passage with no correct lines.'}</p>
+   ${t.answers.map((_,j)=>`<fieldset class="part-key"><legend>Accepted answer ${j+1}</legend>
+    <div data-key="${j}"></div>
+    ${t.answers.length>1?action('Remove answer '+(j+1),()=>{t.answers.splice(j,1);redraw(target)},'quiet-btn'):''}
+   </fieldset>`).join('')}
+   ${t.answers.length<8?action('+ Alternative answer',()=>{
+    t.answers.push([])
+    redraw(target+' [data-key="'+(t.answers.length-1)+'"] '+(tiles?'button':'input'))
+   },'outline-add'):''}`
+ }
+ // Keep author and learner controls identical. Edits are scoped to the key
+ // being changed and never written to the learner's attempt history.
+ function mountKeys(card){
+  if(!card.querySelector('[data-key]'))return
+  const t=selected().tasks[Number(card.id.slice('exercise-'.length))]
+  const field=t.type==='sequence.build'?'tiles':'lines'
+  const shown={...t,[field]:t[field].map(([id,s],j)=>[id,s.trim()?s:'(empty '+(j+1)+')'])}
+  card.querySelectorAll('[data-key]').forEach(box=>{
+   const j=Number(box.dataset.key)
+   views.get(t.type)(shown,box,esc,{initial:t.answers[j],onChange(ids){
+    t.answers[j]=ids
+    checkTasks()
+    persistDraft()
+   }})
+  })
+ }
+ function scenarioFields(t,i){
+  const scenes=t.scenes
+  const label=s=>s.id+' · '+(s.text.trim().slice(0,45)||'New scene')
+  const starter=select('Starting decision',scenes.filter(s=>s.choices).map(s=>[s.id,label(s)]),t.start,v=>t.start=v)
+  const nextChoice=list=>({id:freshId('option',list),label:'',next:'',feedback:''})
+  function add(ending){
+   const id=freshId(ending?'ending':'decision',scenes)
+   const choices=[nextChoice([])]
+   choices.push(nextChoice(choices))
+   scenes.push(ending?{id,text:'',pass:false}:{id,text:'',choices})
+   redraw('#exercise-'+i+' .scenario-edit:last-of-type textarea')
+  }
+  function removeScene(scene){
+   if(!confirm('Remove this scene? You will need to reconnect any choices that led to it.'))return
+   scenes.splice(scenes.indexOf(scene),1)
+   if(t.start===scene.id)t.start=scenes.find(s=>s.choices).id
+   for(const s of scenes)for(const c of s.choices||[])if(c.next===scene.id)c.next=''
+   redraw('#exercise-'+i)
+  }
+  function sceneFields(scene,j){
+   const destinations=[['','Choose a destination'],...scenes.filter(s=>s!==scene).map(s=>[s.id,label(s)])]
+   const rows=scene.choices
+   const canRemove=scenes.length>3&&scenes.some(s=>s!==scene&&s.choices)
+   return `<fieldset class="scenario-edit" data-scene="${esc(scene.id)}"><legend>${rows?'Decision':'Ending'} · ${esc(scene.id)}</legend>
+    ${field(scene,'text',rows?'Situation':'Outcome','Describe this moment',2)}
+    ${rows?rows.map((c,k)=>`<section class="scene-edge">
+      ${field(c,'label','Choice '+(k+1),'What could the learner do?')}
+      ${select('Go to',destinations,c.next,v=>c.next=v)}
+      ${field(c,'feedback','Feedback','What happens after this choice?',2)}
+      ${rows.length>2?action('Remove choice '+(k+1),()=>{rows.splice(k,1);redraw('#exercise-'+i)},'quiet-btn'):''}
+     </section>`).join(''):select('Result',[['pass','Pass'],['retry','Try again']],scene.pass?'pass':'retry',v=>scene.pass=v==='pass')}
+    <div class="tools">
+     ${rows&&rows.length<5?action('+ Add choice',()=>{
+      rows.push(nextChoice(rows))
+      redraw('#exercise-'+i+' .scenario-edit:nth-of-type('+(j+1)+') .scene-edge:last-of-type input')
+     }):''}
+     ${canRemove?action('Remove scene',()=>removeScene(scene),'quiet-btn'):''}
+    </div>
+   </fieldset>`
+  }
+  return `<div class="scenario-fields">
+   <p>Connect each choice to another decision or an ending. Include a passing route and a route to retry. Every scene must be reachable without looping.</p>
+   ${starter}${scenes.map(sceneFields).join('')}
+   ${scenes.length<16?`<div class="tools">${action('+ Add decision',()=>add(false))}${action('+ Add ending',()=>add(true))}</div>`:''}
+  </div>`
+ }
  function codeFields(t,i){
+  const arm=t.type==='arm.words'
   return `<div class="code-author">
-   <p>Write one function with a single integer input. The solution must pass every test. Leave something for the learner to fix.</p>
+   ${arm?`<p>Start with the input in w0. Return an unsigned 32-bit word in w0 using mov, add and sub. Learners start with a blank editor.</p>
+   ${field(t,'answer','Reference solution','add w0, w0, w0',4)}`:`<p>Write one function with a single integer input. The solution must pass every test. Leave something for the learner to fix.</p>
    ${field(t,'starter','Starter code','def double(n):',4)}
-   ${field(t,'answer','Reference solution','def double(n):',5)}
+   ${field(t,'answer','Reference solution','def double(n):',5)}`}
    <fieldset><legend>Test cases</legend>
    ${t.cases.map((row,j)=>`<div class="case-row">${field(row,0,'Input '+(j+1),'Integer',0,true)}${field(row,1,'Expected '+(j+1),'Integer',0,true)}
     ${t.cases.length>2?action('×',()=>{t.cases.splice(j,1);redraw('#exercise-'+i)},'mini',`aria-label="Remove test ${j+1}"`):''}</div>`).join('')}
@@ -307,7 +401,7 @@ function builderPage(id){
    <div class="type-row">${typePicker(t,replace)}${action('Browse types',()=>activityPicker(replace))}</div>
    ${advanced?`<details><summary>How to configure this activity</summary><p>${esc(spec?.usage||'')}</p></details>`:''}
    ${field(t,'q','Question',t.type==='cloze'?'Use ___ for the missing word':'What would you like to ask?',2)}
-   ${t.type==='code.python'?codeFields(t,i):t.type==='math.matrix'?matrixFields(t):advanced?scalarFields(t,spec?.fields||[]):t.type==='number'?`<div class="field-grid">${field(t,'answer','Correct answer','Enter a number',0,true)}${field(t,'tolerance','Allowed error','0',0,true)}</div>`:optionFields(t,i)}
+   ${['code.python','arm.words'].includes(t.type)?codeFields(t,i):t.type==='math.matrix'?matrixFields(t):t.type==='scenario.path'?scenarioFields(t,i):['sequence.build','text.select'].includes(t.type)?partFields(t,i):advanced?scalarFields(t,spec?.fields||[]):t.type==='number'?`<div class="field-grid">${field(t,'answer','Correct answer','Enter a number',0,true)}${field(t,'tolerance','Allowed error','0',0,true)}</div>`:optionFields(t,i)}
    ${field(t,'why','Explanation','Explain why the answer is correct.',2)}
    <div class="row"><small class="task-state"></small>${action('Try exercise',()=>preview(l,i,true),'quiet-btn')}</div>
   </section>`
@@ -411,6 +505,11 @@ function builderPage(id){
   mountExploration(item)
   if(item.graph)graphLab($('.lab'),item.graph)
   const read=views.get(registry.get(a.type).view)(a,$('#controls'),fmt)
+  $('#controls').oninput=()=>{
+   const note=box.querySelector('.feedback')
+   note.classList.remove('good')
+   note.textContent=''
+  }
   $('#try-task').onsubmit=e=>{
    e.preventDefault()
    const note=box.querySelector('.feedback')
@@ -487,6 +586,7 @@ function builderPage(id){
    <dialog id="builder-popup" aria-label="Course review and preview"></dialog>
   </section>`
   const root=$('.builder')
+  root.querySelectorAll('.practice-card').forEach(mountKeys)
   const toggle=$('.show-outline')
   toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
   root.querySelectorAll('[data-do]').forEach(el=>el.onclick=()=>{
@@ -499,6 +599,11 @@ function builderPage(id){
   })
   root.querySelectorAll('[data-bind]').forEach(el=>el.oninput=()=>{
    handlers[el.dataset.bind](el)
+   if(el.matches('.scenario-edit [data-property=text]')){
+    const id=el.closest('.scenario-edit').dataset.scene
+    for(const o of el.closest('.scenario-fields').querySelectorAll('option'))if(o.value===id)o.textContent=id+' · '+(el.value.trim().slice(0,45)||'New scene')
+   }
+   if(el.closest('.part-bank'))mountKeys(el.closest('.practice-card'))
    $('#builder-error').textContent=''
    root.querySelectorAll('.issue').forEach(n=>n.classList.remove('issue'))
    root.querySelectorAll('[aria-invalid=true]').forEach(n=>{n.removeAttribute('aria-invalid');n.removeAttribute('aria-describedby')})
@@ -506,6 +611,10 @@ function builderPage(id){
   })
   root.querySelectorAll('[data-pick]').forEach(el=>el.onchange=()=>{
    handlers[el.dataset.pick](el)
+   if(el.isConnected){
+    $('#builder-error').textContent=''
+    checkTasks()
+   }
    persistDraft()
   })
   checkTasks();draw()

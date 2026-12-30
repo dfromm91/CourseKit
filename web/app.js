@@ -2,8 +2,8 @@ import {reviewQueue,studyBackup,readStudyBackup,restoreStudy,validateNotes} from
 import {compatibleEdition} from '../src/studio.js'
 import {widgetHost} from '../src/widgets.js'
 import {paint} from './art.js'
-import {esc,mathText,views,graphLab,arrayLab,traceView,flowView} from './views.js'
-import {registry,instance,assess,machine} from '../src/activities.js'
+import {esc,mathText,views,graphLab,arrayLab,flowView} from './views.js'
+import {registry,instance,assess} from '../src/activities.js'
 import {checkSave,record,status,readPackage} from '../src/model.js'
 const $=sel=>document.querySelector(sel),main=$('main')
 const button=(href,label)=>`<a class="btn primary" href="#${href}">${esc(label)} <span class="arrow">→</span></a>`
@@ -227,6 +227,7 @@ function lesson(c,l,index,preview=false,daily=false){
  if(debugging)$('#debug-task').onchange=e=>{lesson(c,l,Number(e.target.value),true);$('#debug-task').focus()}
  const read=views.get(registry.get(a.type).view)(a,$('#controls'),isMathCourse(c)?mathText:esc,{draftKey:preview?null:[c.id,c.version,l.id,t.id].join('/')})
  const note=$('.feedback')
+ $('#controls').oninput=()=>{note.textContent=''}
  $('#exercise').onsubmit=e=>{
   e.preventDefault()
   try{
@@ -242,16 +243,6 @@ function lesson(c,l,index,preview=false,daily=false){
    }
    note.textContent=(result.correct?fresh&&!preview?'Correct! +10 XP':'Correct!':'Try again.')+' '+result.feedback
    if(a.cite&&!document.querySelector('#answer-source'))note.insertAdjacentHTML('afterend','<div id="answer-source">'+reference(c,a.cite,'Answer source')+'</div>')
-   if(a.type==='arm.words'){
-    let trace=$('#trace')
-    if(!trace){
-     note.insertAdjacentHTML('afterend','<div id="trace"></div>')
-     trace=$('#trace')
-    }
-    const sample=a.cases.find(([x,y])=>machine(v,x).at(-1)[0]!==y)??a.cases.at(-1)
-    trace.innerHTML=traceView(v,sample[0],machine)
-    note.textContent+='\n'+a.cases.map(([x,y])=>'Input '+x+' → '+machine(v,x).at(-1)[0]+' (expected '+y+')').join('\n')
-   }
    if(!result.correct){note.scrollIntoView?.({block:'nearest'});return}
    note.classList.add('good')
    $('#controls').querySelectorAll('input,select,textarea,button').forEach(n=>n.disabled=true)
@@ -272,7 +263,7 @@ function lesson(c,l,index,preview=false,daily=false){
      $('.actions').prepend(save)
    }
    $('.actions').firstChild.focus()
-  }catch(err){if($('#trace'))$('#trace').replaceChildren();note.textContent=err.message}
+  }catch(err){note.textContent=err.message}
  }
 }
 function overview(practice){

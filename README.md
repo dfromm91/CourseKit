@@ -4,7 +4,11 @@
 
 [Open CourseKit](https://coursekit.onrender.com) · [Create a course in the browser](https://coursekit.onrender.com/#editor) · [Download the playable alpha](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html) · [Build a course](#make-your-own) · [AI authoring guide](AI.md) · [Tool catalog](catalog/index.json) · [Write a validator](docs/plugins.md) · [MVP checklist](BACKLOG.md) · [Current status](docs/state.md)
 
-## What you can try in Alpha 13
+## What you can try in Alpha 14
+
+**[Find a bug and test the fix](https://coursekit.onrender.com/#course/academy/repair-lab).** A packing report says three trays of six tiles make 15. Pick the faulty line, assemble a replacement from tiles, then write the whole program. Run your own inputs and inspect the registers after each instruction before submitting.
+
+**[Try a branching decision](https://coursekit.onrender.com/#course/academy/path).** In the third exercise, help a packer reach a quoting lesson without having to learn programming first. Review the consequences of your choices and try a different route. The [interaction guide](docs/interactions.md) shows how to build both lessons in the editor and includes four tested JSON examples.
 
 **[Build your first lesson in CourseKit Academy](https://coursekit.onrender.com/#course/academy).** Start in the visual editor, turn one packing problem into several kinds of practice, then check the feedback and share the result. Follow the developer lessons to see how a course becomes a playable file.
 
@@ -18,7 +22,7 @@ Open the [visual course editor](https://coursekit.onrender.com/#editor) to start
 
 Drafts stay in this browser. You can work offline without an AI account. For AI requests, source splitting or existing files, choose [AI & import](https://coursekit.onrender.com/#create). [Read the Studio walkthrough](docs/studio.md).
 
-The [public player](https://coursekit.onrender.com) includes three courses with 135 lessons, 31 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
+The [public player](https://coursekit.onrender.com) includes three courses with 136 lessons, 34 graded activity types, two interactive lesson widgets and four reusable lesson modules. The same tools run in the [single-file player](https://github.com/dfromm91/CourseKit/raw/refs/heads/main/demo/CourseKit.html).
 
 | Try it | What to look for |
 | --- | --- |
@@ -122,7 +126,7 @@ A register exercise should accept different programs that compute the same resul
 
 The expanded Discrete Mathematics course adds [logic.table](plugins/logic.table.js), [math.congruence](plugins/math.congruence.js) and [graph.select](plugins/graph.select.js). Their reusable models generate truth tables from Boolean expressions, accept any valid integer witness and grade graph selections against structural constraints.
 
-**Explore the tools.** [Academy’s opening workshop](https://coursekit.onrender.com/#course/academy) uses 11 lessons to show which learner mistakes different exercise types can reveal. Ten built-in activities and twenty-one independently registered activity plugins share the [generated catalog](catalog/index.json). Two ungraded widgets use a [separate manifest](plugins/widgets.json).
+**Explore the tools.** [Academy’s opening workshop](https://coursekit.onrender.com/#course/academy) uses 12 lessons to show which learner mistakes different exercise types can reveal. Ten built-in activities and twenty-four independently registered activity plugins share the [generated catalog](catalog/index.json). Two ungraded widgets use a [separate manifest](plugins/widgets.json).
 
 Developers register trusted extensions in the project and rebuild the player. Downloaded course files contain data. They cannot install executable plugins. Independently distributed asset packs and a broader plugin ecosystem are future goals. See the [extension guide](docs/authoring.md#extensions).
 
@@ -168,7 +172,7 @@ Download [CourseKit.html](https://github.com/dfromm91/CourseKit/raw/refs/heads/m
 
 | Course | Lessons | Try this |
 | --- | ---: | --- |
-| [CourseKit Academy](docs/academy.md) | 36 | Build a lesson, test a Python exercise and ship your own mini-course |
+| [CourseKit Academy](docs/academy.md) | 37 | Build a lesson, test a Python exercise and ship your own mini-course |
 | [Discrete Mathematics](docs/discrete.md) | 62 | Work through proofs, number theory, counting, probability, recurrence analysis and graph construction |
 | [Linear Algebra](courses/linear-algebra.json) | 37 | Explore transformations, solve systems and test your reasoning in 35 visual labs |
 

@@ -8,7 +8,7 @@ export function changeList(before,after){
  function fields(scope,a,b,skip){
   for(const key of new Set([...Object.keys(a),...Object.keys(b)])){
    if(skip.includes(key)||JSON.stringify(a[key])===JSON.stringify(b[key]))continue
-   const label=['answer','answers','cases','target','rules','expr'].includes(key)?'Answer key · '+key:key
+   const label=['answer','answers','cases','target','rules','expr','start','scenes'].includes(key)?'Answer key · '+key:key
    changes.push([scope+' · '+label,a[key],b[key]])
   }
  }

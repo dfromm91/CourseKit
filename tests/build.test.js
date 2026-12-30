@@ -193,17 +193,18 @@ test('all Academy activities, no-credit preview, course export and reimport',asy
  const c=readPackage(get('dist/academy.coursekit'))
  const script=get('dist/index.html').split('<script type="module">')[1].split('</script>')[0]
  const saved=new Map(),location={hash:''},elements=new Map()
- let render,blob,downloaded,fields,selected,buttons
+ let render,blob,downloaded,fields,selected,buttons,inputs,tiles=[]
  const scale=[{setAttribute(){}},{value:""}]
  const el=k=>{
   if(!elements.has(k))elements.set(k,{
-   classList:{add(){},toggle(){}},focus(){},firstChild:{focus(){}},style:{},
+   classList:{add(){},toggle(){}},children:[],focus(){},firstChild:{focus(){}},style:{},
    querySelector:el,insertAdjacentHTML(){},replaceChildren(){},click(){this.onclick?.()},append(){},prepend(child){this.save=child},
    querySelectorAll(sel){
     if(sel===':checked')return selected
     if(sel==='select')return fields
     if(sel==='button')return buttons
-    if(sel==='input')return scale
+    if(sel==='input')return inputs??scale
+    if(sel==='[data-tile]')return tiles
     return []
    }
   })
@@ -219,6 +220,12 @@ test('all Academy activities, no-credit preview, course export and reimport',asy
  function submit(){el('#exercise').onsubmit({preventDefault(){}})}
  function complete(l,preview=false){
    buttons=[{},{}]
+   // The next activity renders immediately upon Continue. Prepare its bank first.
+   function prepare(a){
+    inputs=a?.lines?.map(([value])=>({value})).concat({value:''})
+    tiles=(a?.tiles||[]).map(([tile,textContent])=>({dataset:{tile},textContent,focus(){}}))
+   }
+   prepare(l.tasks[0])
    go('#'+(preview?'preview':'course')+'/academy/'+l.id)
    assert.match(el('main').innerHTML,/Check answer/)
    for(const [j,a] of l.tasks.entries()){
@@ -228,6 +235,17 @@ test('all Academy activities, no-credit preview, course export and reimport',asy
     else if(a.type==='multi')selected=a.answer.map(value=>({value}))
     else if(a.type==='sets.intersection')selected=[{value:'1'},{value:'2'}]
     else if(['order','match'].includes(a.type))fields=a.answer.map(value=>({value}))
+    else if(a.type==='scenario.path'){
+     for(const route of ['check','count']){
+      controls.onclick({target:{closest:()=>({dataset:{route},hasAttribute:()=>false})}})
+     }
+    }
+    else if(a.type==='arm.words')el('textarea').value=a.answer
+    else if(a.type==='text.select'){
+     for(const b of inputs)b.checked=a.answers[0].length?a.answers[0].includes(b.value):!b.value
+    }else if(a.type==='sequence.build'){
+     for(const id of a.answers[0])tiles.find(b=>b.dataset.tile===id).onclick()
+    }
     else if(a.type==='scale.place')scale[1].value=String(a.target)
     else if(['data.contract','author.course','code.python'].includes(a.type)){
       assert.equal(el('textarea').value,a.starter)
@@ -244,6 +262,7 @@ test('all Academy activities, no-credit preview, course export and reimport',asy
     submit()
     assert.match(el('.feedback').textContent,/Correct!/,l.id+' '+a.id+' '+el('.feedback').textContent)
     if(preview)assert.doesNotMatch(el('.feedback').textContent,/XP/)
+    prepare(l.tasks[j+1])
     if(j+1<l.tasks.length)el('.actions button').onclick()
    }
  }

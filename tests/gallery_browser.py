@@ -18,7 +18,7 @@ with sync_playwright() as p:
  page.get_by_role("button",name="Browse types").first.click()
  ids=page.locator("[data-hit]").evaluate_all("els=>els.map(el=>el.dataset.hit)")
  page.get_by_role("button",name="Cancel",exact=True).click()
- assert len(ids)>=31 and len(set(ids))==len(ids)
+ assert len(ids)>=34 and len(set(ids))==len(ids)
  for v in ids[7:]:
   page.get_by_role("button",name="Browse types").first.click()
   page.locator(f'[data-hit="{v}"]').click()

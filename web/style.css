@@ -470,3 +470,46 @@ a.stop:hover{border-color:var(--accent)}
 .code-console{background:var(--paper);border:1px solid var(--line);padding:14px;margin:8px 0;white-space:pre-wrap;font:15px/1.65 ui-monospace,monospace;border-radius:10px;max-height:260px;overflow:auto}
 .code-console .passed{color:var(--accent)}
 .code-console .failed{color:var(--bad)}
+.code-console:has(details[open]){max-height:none}
+.code-console details{white-space:normal;margin:6px 0 12px}
+.code-console .trace{margin:4px 0}
+.code-console .trace caption{font-size:13px}
+.code-console .trace th,.code-console .trace td{padding:5px}
+.code-console summary{padding:10px 0;min-height:44px}
+
+/* Evidence and construction exercises */
+.ck-lines,.ck-tiles,.part-bank,.part-key{min-width:0;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px}
+.ck-lines legend,.part-bank legend,.part-key legend{font-weight:700;padding:0 6px}
+.ck-lines label{display:flex;align-items:baseline;gap:10px;cursor:pointer;min-height:44px;padding:10px 8px;border:1px solid transparent;border-radius:8px}
+.ck-lines label:has(:checked){background:var(--tint);border-color:var(--accent)}
+.ck-lines input{margin:0;align-self:flex-start}
+.ck-lines b{font:14px monospace;color:var(--tone);min-width:2ch;text-align:right}
+.ck-lines span{white-space:pre-wrap;min-width:0;overflow-wrap:anywhere}
+.ck-lines label:last-child{font-weight:600;margin-top:8px}
+.ck-tiles button,.part-bank button,.part-key button{min-height:44px;min-width:44px}
+.tile-bank,.ck-tiles li,.ck-tiles li div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tile-bank{margin-bottom:16px}
+.tile-bank button{background:var(--tint);border-color:var(--accent);color:var(--accent);white-space:pre-wrap;text-align:left;overflow-wrap:anywhere}
+.tile-bank button:disabled{border-color:transparent;text-decoration:line-through}
+.ck-tiles ol{padding:0;margin:8px 0;list-style:none}
+.ck-tiles li{background:var(--paper);padding:6px 8px;border-radius:10px;justify-content:space-between;margin-bottom:6px}
+.ck-tiles li span{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ck-tiles li button{padding:6px;font-size:18px}
+.part-bank .part-row{display:flex;align-items:end;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.part-bank .part-row label{flex:1 1 160px;min-width:0;margin:0}
+.part-bank .tools{gap:4px;margin:0}
+.part-bank .mini{font-size:17px}
+.part-key .ck-lines,.part-key .ck-tiles{padding:0;border:none}
+.part-key .ck-lines legend{font-size:14px}
+.tile-preview:not(:empty){font-weight:700;color:var(--accent);margin:12px 0;padding:10px;border-left:4px solid var(--accent);background:var(--tint)}
+.ck-scenario{padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:10px 0 18px}
+.ck-scenario .choice{font-size:16px;justify-content:flex-start}
+.ck-scenario .scene-reply{border-left:3px solid var(--accent);padding-left:12px}
+.ck-scenario summary,.ck-scenario button{min-height:44px}
+.ck-scenario summary{padding:10px 0}
+.ck-scenario details{margin:0 0 6px}
+.ck-scenario .scene-prompt{padding:5px;margin-bottom:8px}
+.scenario-edit{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:10px;min-width:0}
+.scenario-edit legend{font-weight:700;padding:0 6px}
+.scenario-edit .scene-edge{padding:10px;background:var(--paper);border-radius:8px;margin:10px 0}
+.scenario-fields select{width:100%;text-overflow:ellipsis}

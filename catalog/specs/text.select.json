@@ -1,0 +1,82 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.14",
+  "capability": {
+    "id": "text.select",
+    "version": 1,
+    "summary": "Select the lines or sentences that support a claim or reveal a bug.",
+    "fields": [
+      "lines",
+      "answers"
+    ],
+    "tags": [
+      "language",
+      "programming",
+      "evidence",
+      "logs",
+      "reading",
+      "debugging",
+      "fact",
+      "opinion"
+    ],
+    "usage": "lines: 2–24 [id,text] pairs in reading order, each up to 500 characters. Unique IDs match ^[a-z][a-z0-9-]{0,31}$. answers: 1–8 acceptable arrays of distinct line IDs. Order ignored. Use [[]] alone for no matches.",
+    "example": {
+      "id": "practice",
+      "type": "text.select",
+      "q": "Which log lines show failed attempts?",
+      "lines": [
+        [
+          "begin",
+          "09:00  Started"
+        ],
+        [
+          "retry",
+          "09:01  Timeout"
+        ],
+        [
+          "done",
+          "09:02  Connected"
+        ]
+      ],
+      "answers": [
+        [
+          "retry"
+        ]
+      ],
+      "why": "Only the timeout records a failed attempt. The connection recovered."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "retry"
+        ]
+      ],
+      "reject": [
+        null,
+        [],
+        [
+          "done"
+        ],
+        [
+          "retry",
+          "retry"
+        ],
+        [
+          "begin",
+          "retry"
+        ],
+        [
+          "absent"
+        ]
+      ],
+      "invalid": {
+        "answers": [
+          [
+            "lost"
+          ]
+        ]
+      }
+    }
+  }
+}

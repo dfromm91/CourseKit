@@ -18,6 +18,9 @@
   "plan.constraints": 1,
   "process.trace": 1,
   "scale.place": 1,
+  "scenario.path": 1,
+  "sequence.build": 1,
   "sequence.dependencies": 1,
-  "sets.intersection": 1
+  "sets.intersection": 1,
+  "text.select": 1
 }

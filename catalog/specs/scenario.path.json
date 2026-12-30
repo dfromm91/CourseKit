@@ -1,0 +1,111 @@
+{
+  "catalogFormat": 1,
+  "courseFormat": 1,
+  "release": "0.1.0-alpha.14",
+  "capability": {
+    "id": "scenario.path",
+    "version": 1,
+    "summary": "Navigate a branching scenario with decisions, feedback and endings.",
+    "fields": [
+      "start",
+      "scenes"
+    ],
+    "tags": [
+      "troubleshooting",
+      "business",
+      "branching",
+      "decision",
+      "customer service",
+      "role play"
+    ],
+    "usage": "start is a scene ID. scenes: 3–16 reachable, acyclic {id,text,choices:[{id,label,next,feedback}]} or {id,text,pass:boolean} endings. Include pass and retry endings. Use 2–5 choices per decision, next = scene ID. IDs unique per list, ^[a-z][a-z0-9-]{0,31}$. Text ≤600, distinct labels ≤140, feedback ≤300 characters.",
+    "example": {
+      "id": "practice",
+      "type": "scenario.path",
+      "q": "Help a reader find a missing download.",
+      "start": "ask",
+      "scenes": [
+        {
+          "id": "ask",
+          "text": "A reader saved a lesson but cannot find it. What do you do first?",
+          "choices": [
+            {
+              "id": "look",
+              "label": "Check the browser’s download list",
+              "next": "found",
+              "feedback": "The entry shows a completed download."
+            },
+            {
+              "id": "redo",
+              "label": "Download more copies",
+              "next": "retry",
+              "feedback": "The reader now has several copies."
+            }
+          ]
+        },
+        {
+          "id": "found",
+          "text": "The file is listed. What next?",
+          "choices": [
+            {
+              "id": "show",
+              "label": "Show the file in its folder",
+              "next": "open",
+              "feedback": "The reader sees the saved location."
+            },
+            {
+              "id": "guess",
+              "label": "Guess a different folder",
+              "next": "retry",
+              "feedback": "The guessed location is empty."
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "text": "The reader can now reopen the lesson.",
+          "pass": true
+        },
+        {
+          "id": "retry",
+          "text": "The location is still unknown. Use the completed download entry.",
+          "pass": false
+        }
+      ],
+      "why": "The download list records the location of the actual file."
+    },
+    "conformance": {
+      "accept": [
+        [
+          "look",
+          "show"
+        ]
+      ],
+      "reject": [
+        [],
+        [
+          "look"
+        ],
+        [
+          "redo"
+        ],
+        [
+          "look",
+          "guess"
+        ],
+        [
+          "look",
+          "show",
+          "extra"
+        ],
+        [
+          "show"
+        ],
+        null
+      ],
+      "invalid": {
+        "start": "unknown"
+      }
+    }
+  }
+}

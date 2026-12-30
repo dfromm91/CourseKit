@@ -57,6 +57,21 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             fits()
             if kind == "scale.place":
                 controls.locator("input.answer").fill(str(task["target"]))
+            elif kind == "scenario.path":
+                for decision in ['check','count']:
+                    controls.locator(f'[data-route="{decision}"]').click()
+            elif kind == "text.select":
+                if not task["answers"][0]:
+                    controls.locator('input[value=""]').check()
+                for line in task["answers"][0]:
+                    controls.locator(f'input[value="{line}"]').check()
+            elif kind == "sequence.build":
+                for tile in task["answers"][-1]:
+                    controls.locator(f'[data-tile="{tile}"]').click()
+            elif kind == "arm.words":
+                controls.locator("textarea").fill(key)
+                controls.locator("[data-test]").click()
+                expect(controls.locator(".code-console")).to_contain_text("5 / 5 passed")
             elif kind == "code.python":
                 controls.locator("[data-test]").click()
                 expect(controls.locator(".code-console")).to_contain_text("1 / 5 passed")

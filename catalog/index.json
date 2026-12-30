@@ -1,7 +1,7 @@
 {
   "catalogFormat": 1,
   "courseFormat": 1,
-  "release": "0.1.0-alpha.13",
+  "release": "0.1.0-alpha.14",
   "description": "Installed capabilities; retrieve only the specifications needed.",
   "capabilities": [
     {
@@ -316,6 +316,36 @@
       "spec": "specs/scale.place.json"
     },
     {
+      "id": "scenario.path",
+      "version": 1,
+      "summary": "Navigate a branching scenario with decisions, feedback and endings.",
+      "tags": [
+        "troubleshooting",
+        "business",
+        "branching",
+        "decision",
+        "customer service",
+        "role play"
+      ],
+      "spec": "specs/scenario.path.json"
+    },
+    {
+      "id": "sequence.build",
+      "version": 1,
+      "summary": "Build an ordered answer from tiles and distractors.",
+      "tags": [
+        "language",
+        "grammar",
+        "syntax",
+        "sentences",
+        "ordering",
+        "commands",
+        "formula",
+        "decoys"
+      ],
+      "spec": "specs/sequence.build.json"
+    },
+    {
       "id": "sequence.dependencies",
       "version": 1,
       "summary": "Order steps respecting a partial order; accept any topological ordering.",
@@ -347,6 +377,22 @@
         "general"
       ],
       "spec": "specs/text.json"
+    },
+    {
+      "id": "text.select",
+      "version": 1,
+      "summary": "Select the lines or sentences that support a claim or reveal a bug.",
+      "tags": [
+        "language",
+        "programming",
+        "evidence",
+        "logs",
+        "reading",
+        "debugging",
+        "fact",
+        "opinion"
+      ],
+      "spec": "specs/text.select.json"
     }
   ],
   "widgets": "widgets.json",

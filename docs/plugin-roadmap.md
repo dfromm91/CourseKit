@@ -1,10 +1,10 @@
 # Plugin and media roadmap
 
-Alpha 7 ships PL08 and PL16. It also adds two ungraded [lesson widgets](widgets.md). The [backlog](../BACKLOG.md#post-alpha-6--plugin-and-media-ecosystem) tracks the remaining stories and the broader PL19 review gate. Check the generated [activity catalog](../catalog/index.json) and [widget catalog](../catalog/widgets.json) before authoring.
+Alpha 14 includes all four originally proposed interactions. [Try lines, tiles and scenarios](interactions.md) or [place a value on a number line](https://coursekit.onrender.com/#course/academy/place). The [backlog](../BACKLOG.md) tracks the remaining work, including independent accessibility review and offline audio. Use the generated [activity catalog](../catalog/index.json) and [widget catalog](../catalog/widgets.json) when authoring.
 
 ## 1. Inventory and reconciliation
 
-The original [Alpha 6 inventory](https://github.com/dfromm91/CourseKit/commit/bd6c2b1eb8553438cf4571dc5daba2679d41db95) covered 28 activities. Alpha 7 has ten built-ins and twenty [activity plugins](../plugins/enabled.json). A separate [widget manifest](../plugins/widgets.json) registers math.plane and math.rows. Every current entry is version 1. The palindrome example remains an optional tutorial.
+The original [Alpha 6 inventory](https://github.com/dfromm91/CourseKit/commit/bd6c2b1eb8553438cf4571dc5daba2679d41db95) covered 28 activities. Alpha 14 has 34 graded types across ten built-ins and twenty-four [activity plugins](../plugins/enabled.json). A separate [widget manifest](../plugins/widgets.json) registers math.plane and math.rows. Every current entry is version 1. The palindrome example remains an optional tutorial.
 
 | Existing capability group | Installed IDs | Reuse before adding |
 | --- | --- | --- |
@@ -12,22 +12,24 @@ The original [Alpha 6 inventory](https://github.com/dfromm91/CourseKit/commit/bd
 | Arithmetic and quantities | math.scale, math.operation, math.fraction, math.congruence, math.polynomial, math.quantity, math.range, math.matrix, scale.place | Seeded arithmetic, exact fractions, modular witnesses, expanded integer polynomials, affine unit conversion, numeric bounds, exact matrix operations and number lines |
 | Structure and data | classify.groups, data.table, data.aggregate, data.contract, sets.intersection | Classification, missing cells, statistics, exact JSON repair, intersection |
 | Logic and graphs | logic.table, graph.select, graph.route, sequence.dependencies | Truth tables, graph construction and constrained routes, topological ordering |
-| State and planning | process.trace, plan.basket, plan.constraints, arm.words | Bounded integer traces, quantities and resource feasibility, closed register-machine interpreter |
+| Reading and construction | text.select, sequence.build | Select lines by position, build answers from tiles with alternative keys |
+| State and planning | process.trace, plan.basket, plan.constraints, scenario.path | Integer traces, quantities and resource feasibility, branching scenarios |
+| Programming | arm.words, code.python | Four-register teaching machine and bounded integer Python interpreter with a shared local editor |
 | Projects | author.course | One fixed-task mini-course with positive and negative tests and an explicit artifact download |
 
-| Proposed capability | Closest existing tool / actual gap |
+| Proposed capability | Implementation or remaining work |
 | --- | --- |
-| text.select (original suggestion named ext.select) | multi can select choices, but lacks ordered source passages, stable line/span IDs, contextual display and selection feedback. Adopt one proposed ID, not an alias. |
+| text.select (originally ext.select) | Shipped as text.select in Alpha 14. Select ordered source lines by stable ID. Alternatives and explicit no-match controls are supported. |
 | scale.place | number, math.range, math.quantity grade values; math.scale means multiplication, NOT a number line. Alpha 7 ships number-line placement with units, range, step and tolerance. |
-| sequence.build | order and sequence.dependencies require existing items/steps. Tile construction must select a subset, reject distractors, permit deliberate repeated labels and accept alternate sequences. |
-| scenario.path | graph.route and process.trace grade constrained paths/updates, not narrative branching with staged decisions and end states. flow is a reading walkthrough, not a state machine. |
-| audio.play/speech/synthesize/record | No shared media contract, asset manifest, audio playback or recording in Alpha 6. These are reusable presentation/input services rather than graders. |
+| sequence.build | Shipped in Alpha 14. Build a sequence, skip decoys and accept equivalent labels or different valid orders. Use order for a fixed permutation. |
+| scenario.path | Shipped in Alpha 14. A bounded acyclic graph gives immediate feedback at each decision. The grader replays the complete route. |
+| audio.play/speech/synthesize/record | Open. First define a shared asset contract and local playback lifecycle. Recording needs separate consent, storage and cleanup decisions. |
 | audio.identify/transcribe/compare | choice/multi/text/cloze can often grade the answers; add media composition recipes first. Only create a new activity ID if there is a distinct grading/interaction contract. |
 | audio.pitch/rhythm | No performance signal capture/analysis. Requires recording/analysis infrastructure and careful limitations. |
 | image.hotspot, image.label | Existing pixel art, graph renderers and match are not an asset-backed region-selection/labeling tool. |
 | table.edit, math.matrix | data.table fills known blanks, data.aggregate computes statistics. PL16 ships a matrix grid and exact operations. General table editing remains open. |
 | answer.expression | math.polynomial and math.fraction deliberately handle restricted equivalence. Do not build a universal symbolic equivalence checker; add only well-specified domains not already covered. |
-| error.detect, timeline.build, hints, project.checkpoint | Reuse text.select/data.contract, order/scale.place/sequence.dependencies, existing feedback and author.course respectively. Add new contracts only for the uncovered behavior. |
+| error.detect, timeline.build, hints, project.checkpoint | Academy’s repair lesson combines text.select, sequence.build and arm.words. The other proposals remain open. Try order, scale.place, sequence.dependencies, existing feedback and author.course before adding a contract. |
 | Remaining domain and pedagogy proposals | No installed capability for them; use existing types/self-check writing where they suffice. |
 
 ## 2. Architecture decisions to resolve before implementation
@@ -36,9 +38,9 @@ The original [Alpha 6 inventory](https://github.com/dfromm91/CourseKit/commit/bd
 
 Today a plugin is a trusted self-contained factory loaded by tools/plugins.js, explicitly enabled at an exact version, and installed by src/plugins.js. The compile/build process and standalone player share the activity registry. The descriptor declares fields, configuration validation, grade, optionally generate/reference/artifact, an existing view or render returning a synchronous reader, and a conformance example. assess normalizes score and feedback; only full correctness earns completion. Imported packages contain data, cannot install plugins or execute supplied code. Source records refer to evidence, not downloadable executable asset paths.
 
-Preserve that contract for the four immediate interaction plugins. PL01 is a design spike: factor *shared services* only where useful (e.g., media presentation, input normalization, a cell grid). Do not force all existing plugins to migrate or introduce a second DSL. Composition needs explicit versioned field projection and exact locks; it must not imply arbitrary dynamic plugin loading or a course-controlled callback. A simple activity should remain as simple as it is today.
+The four original interactions fit API 1. The [scenario lifecycle](interactions.md#extension-and-verification-notes) keeps decisions in the mounted control and reads a synchronous array of choice IDs. Lines and tiles share ID validation. The ARM and Python activities share an editor. PL01 remains open for a cancellable media lifecycle with explicit field projection, version locks and cleanup. Preserve existing synchronous controls and keep all callback code in the trusted build.
 
-### Media as a framework capability, not an audio plugin for every question type
+### Shared media services for lessons and exercises
 
 Proposed boundaries:
 
@@ -53,13 +55,13 @@ Proposed boundaries:
 
 ### Dependency map and execution order
 
-PL01–PL03 are cross-cutting foundation decisions; PL04–PL06 use them. PL07–PL10 can proceed in parallel with media research as ordinary API-1 data plugins (PL10 may need a small lifecycle design). PL11–PL13 demonstrate composition after PL04. PL14–PL15 share asset and keyboard-access infrastructure. PL16–PL18 reuse existing validators and grid/number parsing; no media required. PL19 is a release gate, not a mandate to ship every P0 story together: ship small independently verified increments. PL20–PL22 must wait for a separate permission/capture and measurement decision. PL26–PL27 are gated on execution security (S11), not part of the static/offline MVP; no untrusted code execution until a reviewed isolation design and explicit authorization. PL36–PL42 coordinate with S6 and the progress/schema contracts.
+PL07–PL10 and PL16 are available. PL19 still requires independent review. PL01–PL03 establish the contract, packaging and controls for PL04–PL06. PL11–PL13 build on playback. PL14–PL15 share asset and keyboard-access infrastructure. PL17–PL18 can reuse existing validators and grid or number parsing. PL20–PL22 depend on separate permission, capture and measurement decisions. Keep any executable engine under PL26–PL27 behind the S11 review. PL36–PL42 coordinate with S6 and the progress and schema contracts.
 
 Suggested vertical slices:
 
-1. **Interaction toolbox:** PL07, PL08, PL09 and PL10; original fixtures across language, math, history and troubleshooting; ship through PL19.
+1. **Review the interaction toolbox.** Test PL07–PL10 on physical devices and with novice authors under PL19. Validate focus, touch and feedback with the new Academy exercises.
 2. **Local media:** PL01–PL06; embed small authorized audio/images, support playback and basic local stimuli, then PL11–PL15. A valid text-only fallback and evidence from a real browser are release conditions. Speech voice availability is device-specific.
-3. **Math and structured data:** PL16–PL18, then PL23–PL25 and other domain tools. PL16 now supplies math.matrix for linear algebra authors.
+3. **Math and structured data.** Reuse PL16 for matrix operations. Review PL17–PL18 before adding PL23–PL25.
 4. **Advanced input and pedagogy:** PL20–PL22, PL26–PL35, PL36–PL42 only once foundations and independent usability findings justify them.
 
 ## 3. Story-level acceptance and validation
@@ -79,7 +81,7 @@ The individual PL stories, their priorities, dependencies and minimum acceptance
 
 - **text.select:** use stable IDs for selectable lines/sentences/spans; keep surrounding context, whitespace and code formatting, escape content; multiple select and keyboard toggles, distinct item IDs, configurable exact or bounded scoring that penalizes extras, feedback linked to selected vs missed IDs. Verify duplicate label text with distinct IDs, empty selection behavior, wrong line, extra line, canonical selection in different order, no executable source. Demonstrate log analysis and fact/opinion with original data.
 - **scale.place:** author specifies domain, linear tick spacing, optional discrete step/unit, target or allowed interval, inclusive/exclusive boundaries, documented tolerance and reachable witness. Reject NaN/infinite, invalid domains, impossible step/tolerance and out-of-range response. Numeric entry and arrow keys provide equivalent input; display units and selected value. Demonstrate an approximate square root and historical chronology without implying dates always map to arbitrary linear scales.
-- **sequence.build:** tile IDs independent from display text, finite uses or explicit repeats, distractors, one or more accepted sequences or clearly bounded declarative constraints. Click/keyboard add, reorder/remove/reset, readable output; reject extra, omitted and duplicated unavailable tiles. Test repeated glyphs with separate IDs, alternative order and equivalent valid answers. SQL syntax illustration uses known query text, not execution.
+- **sequence.build:** tile IDs independent from display text, finite uses or explicit repeats, distractors, one or more accepted sequences or clearly bounded declarative constraints. Click/keyboard add, reorder/remove/reset, readable output; reject extra, omitted and duplicated unavailable tiles. Test repeated glyphs with separate IDs, alternative order and equivalent valid answers. The command syntax example treats each tile as inert text.
 - **scenario.path:** bounded declarative state graph, stable node and option IDs; reject missing targets, duplicates, unreachable endings and cycles in first implementation (future loops require explicit maximum). Reader returns chosen transition IDs; grade replays from start and verifies terminal outcome, rather than trusting a client-provided score or claimed ending; multiple acceptable endings can be declared. Give per-choice feedback and clear restart/undo policy, ensure navigational preview does not persist XP. No arbitrary predicates, external calls or claims of real-world procedural certification. Include troubleshooting and a nontechnical decision scenario.
 - **math.matrix:** begin with a bounded matrix cell response (dimensions, integer or rational arithmetic; explicit tolerance only for approximate tasks) and computable operations such as transpose, multiplication, determinant for small square matrices. Reference outcomes computed by code from inputs, not redundant author answer keys; independent oracle and dimension/overflow errors. Later semantic results like row equivalence or alternative bases must be separate modes with actual algebraic tests.
 - **audio:** start with playback of one small authorized recording, with choice/text attached to the same asset descriptor. No need for a separate plugin for every audio question. Test replay, mute/volume controls, failed decoding, offline import, asset size limit, teardown and fallback. Then local device speech and bounded oscillator/noise synthesis, not preservation or reproduction of protected melodies.
@@ -88,6 +90,6 @@ The individual PL stories, their priorities, dependencies and minimum acceptance
 
 Build each media/interaction fixture once and use it in two unrelated subjects to validate API generality. Compare explicit author JSON against reused templates, generators and module references at identical objective and grader quality (K01–K10). Measure source UTF-8 bytes **and** actual model input/output/cached usage, retries and repair costs when available; count media asset bytes, hosting/bandwidth, local storage and setup/maintenance time separately. Do not claim that a smaller JSON representation necessarily saves model tokens. Require independent correctness, interoperability, and learner feedback before claiming learning gains. Aim for compact reusable descriptors; keep media blobs, private sources and full tool inventories out of normal AI prompt context.
 
-## 5. Out of scope for planning update
+## 5. Current release boundaries
 
-No plugin files, enabled manifest, generated capability catalog, player, package format, theme engine, runtime inference, assets, Render configuration, or existing course content are changed. This roadmap describes desired work, not functionality available in Alpha 6. CourseKit's existing MVP, accessibility, independent reviews, security and research tasks remain open where previously open.
+The Alpha 14 player can run two closed teaching interpreters. It cannot load course-supplied JavaScript, execute native code, play embedded audio or record microphone input. The new controls use format 1 and require a player with their exact registered versions. See [current verification and gaps](state.md) for browser coverage and research still required.

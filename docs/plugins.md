@@ -32,6 +32,10 @@ This walkthrough is exercised in [the build tests](../tests/build.test.js). Work
 
 [math.fraction](../plugins/math.fraction.js) uses the ordinary input renderer. It accepts signed integer fractions up to six digits per component. It validates the course answer before build, checks learner input independently and compares cross products exactly within those bounds. Zero denominators receive a specific hint. Plant Powered uses the same rule to teach ratios.
 
+The trusted factory receives shared helpers for the [interactive exercises](interactions.md). Use `checkParts(parts, answers, ordered)` for author validation and `validSelection(parts, ids)` to reject unknown and reused IDs before grading. Set `ordered` for tiles. The grader still decides whether a submission matches a key. Compare [line selection](../plugins/text.select.js) and [tile construction](../plugins/sequence.build.js).
+
+The [shared code editor](../web/views.js) exposes `codeLab(task, box, context, options)`. Forward the fourth renderer argument as `context` so previews omit local draft storage. Supply trusted display settings, starter text, syntax help, a bounded `run(source, input, output)` and `tests(source)` returning rows with `ok`, `detail` and an optional trace element. See the [Python exercise](../plugins/code.python.js). Use text nodes for learner results. Submit the program text to an independent grader. Course data cannot supply these functions.
+
 ## Provide a control
 
 [sets.intersection](../plugins/sets.intersection.js) renders checkboxes and computes the correct set from two supplied lists. It accepts any order, awards fractional credit for a proper nonempty subset and flags extraneous selections. Only a full solution earns XP. The same renderer supports math problems and course-planning examples. The current validator requires at least one common member.

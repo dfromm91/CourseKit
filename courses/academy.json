@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "version": 4,
+  "version": 5,
   "id": "academy",
   "title": "CourseKit Academy",
   "category": "Authoring",
   "description": "Build your first lesson, test a Python exercise and share a playable course. Then see how the editor, plugins and player work together.",
   "level": "Beginner",
-  "minutes": 195,
+  "minutes": 205,
   "author": "CourseKit",
   "rights": "Original CourseKit content • 0BSD",
   "cover": "castle",
@@ -228,6 +228,34 @@
       "rights": "Repository reference",
       "url": "https://github.com/dfromm91/CourseKit/blob/main/CONTRIBUTING.md",
       "edition": "Alpha 13"
+    },
+    {
+      "id": "parts",
+      "title": "CourseKit · docs/interactions.md",
+      "edition": "Alpha 14",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/docs/interactions.md"
+    },
+    {
+      "id": "evidence",
+      "title": "CourseKit · plugins/text.select.js",
+      "edition": "Alpha 14",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/text.select.js"
+    },
+    {
+      "id": "sequence",
+      "title": "CourseKit · plugins/sequence.build.js",
+      "edition": "Alpha 14",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/plugins/sequence.build.js"
+    },
+    {
+      "id": "machine",
+      "title": "CourseKit · src/activities.js",
+      "edition": "Alpha 14",
+      "rights": "Repository reference",
+      "url": "https://github.com/dfromm91/CourseKit/blob/main/src/activities.js"
     }
   ],
   "units": [
@@ -631,6 +659,168 @@
           ]
         },
         {
+          "id": "repair-lab",
+          "title": "Spot the bug, rebuild the rule, test the fix",
+          "goal": "Choose an exercise that distinguishes finding a mistake from fixing it.",
+          "body": "A learner sees a packing report for three trays. It says 15 tiles. They know the correct answer is 18. Can they find the line that went wrong? Can they replace it? Can they make the solution work for other tray counts?\n\nUse three short activities to answer those questions. Start with a deliberately faulty example. Then offer a few candidate pieces for the repair. Finally remove the pieces and let the learner write a program. Each step asks for a little more independence.",
+          "ref": "parts",
+          "locator": "A guided repair",
+          "sections": [
+            {
+              "title": "Read the instructions",
+              "text": "In this small ARM teaching model w0 holds the tray count n. Think of w1, w2 and w3 as temporary boxes that start at zero. Read add w1, w0, w0 as “add the two values on the right and store the result on the left.” A # marks a literal number. The last write to w0 gives the result.\n\nHere is a working rule for a different pack size. Trace it with n = 3. The first line makes 6. The second adds the original 3. This version packs three tiles per tray.",
+              "example": "add w1, w0, w0\nadd w0, w1, w0"
+            },
+            {
+              "title": "Separate recognition from construction",
+              "text": "For six tiles per tray, twice the input plus four times the input makes the total. The first exercise has a deliberate bug. Look for the first place where the calculation stops matching the plan. In the next exercise, choose only the useful tiles. Adding two quantities works in either order. A single rigid answer key would reject one good repair."
+            },
+            {
+              "title": "Try an input that can disagree",
+              "text": "In the register lab, enter one instruction per line. Omit labels, comments and ret. Try Run with zero and then three. If the result is off, open a trace and look for the first unexpected value. Run tests checks every example. Only Check answer records an attempt during graded practice.\n\nTo build a version of your own, choose Browse types, then Reading & writing for lines and tiles or Programming for the ARM register lab. Keep the original line IDs attached to the same meaning when reordering a passage."
+            }
+          ],
+          "writing": [
+            {
+              "prompt": "Adapt the three stages for an editing class. How would you check that a learner is not simply selecting something every time?",
+              "solution": "Ask learners to locate an unsupported claim, rebuild the sentence from the observations and a few decoys, then write a claim about new evidence. Include a passage in which all claims are supported. Provide a rubric for the open response."
+            }
+          ],
+          "tasks": [
+            {
+              "id": "locate",
+              "type": "text.select",
+              "q": "Deliberate bug. The plan is to store 2n in w1, 4n in w2, then 6n in w0. Select the faulty line.",
+              "lines": [
+                [
+                  "twice",
+                  "add w1, w0, w0"
+                ],
+                [
+                  "four",
+                  "add w2, w1, w1"
+                ],
+                [
+                  "total",
+                  "add w0, w2, w0"
+                ]
+              ],
+              "answers": [
+                [
+                  "total"
+                ]
+              ],
+              "why": "The last line adds n to 4n, so the result is only 5n. The saved 2n in w1 is still available.",
+              "cite": {
+                "ref": "evidence",
+                "locator": "Selection by line ID"
+              }
+            },
+            {
+              "id": "assemble",
+              "type": "sequence.build",
+              "q": "Build the replacement instruction. w1 holds 2n and w2 holds 4n. Write 6n to w0. Leave out the decoy.",
+              "tiles": [
+                [
+                  "twice",
+                  "w1"
+                ],
+                [
+                  "bad",
+                  "sub w0,"
+                ],
+                [
+                  "comma",
+                  ","
+                ],
+                [
+                  "four",
+                  "w2"
+                ],
+                [
+                  "dest",
+                  "add w0,"
+                ]
+              ],
+              "answers": [
+                [
+                  "dest",
+                  "twice",
+                  "comma",
+                  "four"
+                ],
+                [
+                  "dest",
+                  "four",
+                  "comma",
+                  "twice"
+                ]
+              ],
+              "why": "The destination comes first. Either source can come next because addition is commutative.",
+              "cite": {
+                "ref": "sequence",
+                "locator": "Accepted sequences"
+              }
+            },
+            {
+              "id": "test-rule",
+              "type": "arm.words",
+              "q": "Write the complete program for six tiles per tray. Start with the number of trays in w0 and return the total in w0.",
+              "cases": [
+                [
+                  3,
+                  18
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  12
+                ],
+                [
+                  17,
+                  102
+                ]
+              ],
+              "answer": "add w1, w0, w0\nadd w2, w1, w1\nadd w0, w2, w1",
+              "why": "One solution doubles the input into w1, doubles that into w2 and adds w1 to w2. A different program passes if it gives the same results on all test inputs.",
+              "cite": {
+                "ref": "machine",
+                "locator": "machine and arm.words"
+              }
+            },
+            {
+              "id": "audit",
+              "type": "text.select",
+              "q": "Audit the new packing report. Select any rows inconsistent with six tiles per tray.",
+              "lines": [
+                [
+                  "first",
+                  "4 trays → 24 tiles"
+                ],
+                [
+                  "second",
+                  "8 trays → 48 tiles"
+                ],
+                [
+                  "third",
+                  "11 trays → 66 tiles"
+                ]
+              ],
+              "answers": [
+                []
+              ],
+              "why": "All three rows follow the rule. A clean example checks whether a learner can recognize when no repair is needed."
+            }
+          ]
+        },
+        {
           "id": "path",
           "title": "Design a path with an optional detour",
           "goal": "Use prerequisites to control access without forcing an unnecessary sequence.",
@@ -672,12 +862,75 @@
                 "ref": "studio",
                 "locator": "Revise a course · prerequisites and undo"
               }
+            },
+            {
+              "id": "choose-training",
+              "type": "scenario.path",
+              "start": "start",
+              "q": "Help a new packer learn to quote a tray order without requiring programming.",
+              "scenes": [
+                {
+                  "id": "start",
+                  "text": "The packer knows how to count trays. The quote lesson is locked behind a coding lab.",
+                  "choices": [
+                    {
+                      "id": "move",
+                      "label": "Move the quote lesson up the outline",
+                      "next": "blocked",
+                      "feedback": "The lesson now appears earlier, but its prerequisite has not changed."
+                    },
+                    {
+                      "id": "check",
+                      "label": "Inspect the prerequisites for Quoting",
+                      "next": "design",
+                      "feedback": "Quoting currently requires Automation. The job only requires Counting."
+                    }
+                  ]
+                },
+                {
+                  "id": "design",
+                  "text": "Which skill should unlock Quoting?",
+                  "choices": [
+                    {
+                      "id": "count",
+                      "label": "Counting alone",
+                      "next": "ready",
+                      "feedback": "Learners who can count trays can start quoting."
+                    },
+                    {
+                      "id": "both",
+                      "label": "Counting and Automation",
+                      "next": "blocked",
+                      "feedback": "Automation would still be required."
+                    }
+                  ]
+                },
+                {
+                  "id": "blocked",
+                  "text": "The packer cannot begin Quoting yet. Check the skills that unlock it.",
+                  "pass": false
+                },
+                {
+                  "id": "ready",
+                  "text": "The packer can start Quoting and still choose to learn Automation.",
+                  "pass": true
+                }
+              ],
+              "why": "Prerequisites control access independently of the order of lessons on the page.",
+              "cite": {
+                "ref": "parts",
+                "locator": "Branching decisions"
+              }
             }
           ],
           "sections": [
             {
               "title": "Check a route deliberately",
               "text": "Use Library settings → Unlock all courses for debugging to inspect a later activity. Turn it off to test the actual learner path. Debug mode skips the locks and awards no credit, so success there cannot establish that the normal path opens correctly."
+            },
+            {
+              "title": "Branch inside a question",
+              "text": "A prerequisite determines which lesson is available. A branching scenario lets learners make decisions within one exercise. Use Data & planning → Branching scenario in the editor. Start with the desired outcome, add a plausible mistake and explain the consequence of each choice. Connect every decision to an ending. More than one route can succeed.\n\nUse Restart scenario to try another route. Check answer submits only a finished path. Test one successful route and one retry route before sharing."
             }
           ],
           "writing": [
@@ -2301,7 +2554,11 @@
     "data.contract": 1,
     "author.course": 1,
     "code.python": 1,
-    "scale.place": 1
+    "scale.place": 1,
+    "text.select": 1,
+    "sequence.build": 1,
+    "arm.words": 1,
+    "scenario.path": 1
   },
   "templates": {
     "repair": {
